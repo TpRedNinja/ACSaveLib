@@ -95,6 +95,8 @@ public static class AcodCli
         Console.WriteLine($"inventory items: {g.InventoryItems.Count}, item locks: {g.ItemLocks.Count}, world states: {g.WorldStates.Count} ({g.WorldStates.Count(w => w.Active)} active), tutorials: {g.Tutorials.Count} ({g.Tutorials.Count(t => t.WasPlayed)} played)");
         Console.WriteLine($"statistics: player {g.PlayerStatistics.Count}, hero {g.HeroStatistics.Count}; discovered icons {g.DiscoveredIcons.Count}; present day file entries {g.NewPresentDayFileEntries.Count}");
         foreach (var w in g.Exploration) Console.WriteLine($"exploration world 0x{w.World:X}: {w.DiscoveredTerritories.Count} territories, {w.SynchronizedRhps.Count} synchronized RHPs, {w.LocationCount} locations");
+        Console.WriteLine($"progression: initialized {g.Progression.DataInitialized}, selected character 0x{g.Progression.SelectedProgressionCharacter:X}, unicity counter {g.Progression.InventoryItemUnicityCounter}");
+        foreach (var c in g.Progression.Characters) Console.WriteLine($"  character 0x{c.Character:X}: loadout {c.Loadout.Count}, inventory {c.Inventory.Count}, perk challenges {c.PerkChallenges.Count} ({c.PerkChallenges.Count(x => x.Unlocked)} unlocked)");
         Console.WriteLine($"quest flows: {g.QuestFlows.Count}, quests: {g.QuestFlows.Sum(f => f.Quests.Count)}");
         foreach (var f in g.QuestFlows) Console.WriteLine($"  flow 0x{f.QuestFlow:X}: {f.Quests.Count} quests, {f.CompletedCheckpointCount} completed / {f.InProgressCheckpointCount} in progress checkpoints, tracked 0x{f.TrackedQuest:X}");
     }

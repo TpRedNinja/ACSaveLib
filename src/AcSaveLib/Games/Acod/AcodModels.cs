@@ -104,6 +104,8 @@ namespace AcSaveLib.Games.Acod
         public ulong PlayerRodeCumulatedDistance { get; private set; }
         public ulong PlayerRanCumulatedDistance { get; private set; }
         public List<AcodAccomplishment> Accomplishments { get; private set; } = new();
+        /// <summary>The ProgressionSaveData object that holds data (the copy inside AssassinSaveGameData is empty).</summary>
+        public AcodPlayerProgression Progression { get; private set; } = new();
         public List<AcodInventoryItem> InventoryItems { get; private set; } = new();
         public List<AcodStatistic> PlayerStatistics { get; private set; } = new();
         public List<AcodStatistic> HeroStatistics { get; private set; } = new();
@@ -143,6 +145,7 @@ namespace AcSaveLib.Games.Acod
                             r.Accomplishments.Add(new AcodAccomplishment { ObjectId = e.U64("ObjectID"), Inactive = e.Bool("Inactive"), Completed = e.Bool("Completed"), CurrentCount = e.U32("CurrentCount") });
                         break;
                     case "ProgressionSaveData" when n.Kind == NodeKind.Object:
+                        { var pr = AcodPlayerProgression.From(n); if (pr.Characters.Count > 0 || pr.DataInitialized) r.Progression = pr; }
                         foreach (var e in p.Obj("InventoryItemDataRepository").Elements("InventoryItemDataList"))
                             r.InventoryItems.Add(new AcodInventoryItem { Item = e.U64("Item"), New = e.Bool("New"), Acknowledged = e.Bool("Acknowledged"), CollectableState = e.Enum("CollectableState") });
                         break;
