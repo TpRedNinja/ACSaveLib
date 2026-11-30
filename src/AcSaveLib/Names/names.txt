@@ -2202,3 +2202,12 @@ TargetItem
 QuestCategory
 ShowQuestGiverIcon
 ObjectInstanceSaveData
+# Quest objectives, checkpoints, persistent unit plan (CRC32 of the name, confirmed in ACViewer); viewer-only hashes from war, death handler and naval dialogue
+CompletionCount
+CandidateUnit
+DominoOperatorID
+Property_0x680388B1
+Property_0x15727B6D
+Property_0xA3DA89A4
+Property_0xFD3C2823
+Property_0xACE8E63F
