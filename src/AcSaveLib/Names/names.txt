@@ -2719,3 +2719,10 @@ MeteorBoostSaveData
 ConditionalWatchedZoneSaveData
 WatchedZoneObjects
 AIObjectListSaveDataS4_U1
+# Mirage (ACViewer screenshots of AssassinSaveGameData)
+PersistentTimerManagerSaveData
+ConditionalEventComponentsSaveData
+RiverRaidGameModeSaveData
+AssaultStatesSaveData
+GameActivityContainerSaveData
+SystemicWeatherSaveData
