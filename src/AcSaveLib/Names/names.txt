@@ -2752,3 +2752,5 @@ AttributeID
 # Mirage (ACViewer screenshots of GameActivityContainerSaveData)
 GameActivitySaveData
 GameActivityTaskSaveData
+# Mirage (ACViewer screenshots of AIObjectListSaveDatas)
+LootedCargos

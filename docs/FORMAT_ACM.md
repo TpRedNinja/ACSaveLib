@@ -38,4 +38,5 @@ Reader: `Games/Acm/AcmSaveFile.cs` (read-only: key recovery, decryption, decompr
 - 5 keys are named from ACViewer screenshots of `BountyManagerSaveData` and `OnlineGameSaveData` (the CRC32 of the name equals the key): `SponsorLocations`, `LocationPosition`, `LocalThreat`, `AssociatedObjectId`, `DataPlatformAttributesSaveData`. [confirmed]
 - `AttributeID` is named by CRC32 as the first field of the `AttributesString[]` entries, next to `AttributeValue` (the viewer shows the array collapsed). [likely]
 - 2 keys are named from ACViewer screenshots of `GameActivityContainerSaveData` (the CRC32 of the name equals the key): `GameActivitySaveData`, `GameActivityTaskSaveData`. [confirmed]
-- 87 distinct keys across the fourteen saves have no name: 2 in the options save (`62063809` in `DLCLockSaveData`, `6ea9d726`), 12 in the account save (the viewer lists only its header), the rest in game saves. [confirmed]
+- `LootedCargos` is named from ACViewer screenshots of `RaidCargoSaveData` (the CRC32 of the name equals the key `6d98918e`). [confirmed]
+- 86 distinct keys across the fourteen saves have no name: 2 in the options save (`62063809` in `DLCLockSaveData`, `6ea9d726`), 12 in the account save (the viewer lists only its header), the rest in game saves. [confirmed]
