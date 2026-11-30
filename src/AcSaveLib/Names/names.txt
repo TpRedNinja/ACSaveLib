@@ -2185,3 +2185,20 @@ Property_0x34C054CA
 Property_0x5B9028CE
 Property_0x7D9BA745
 Property_0xD711470F
+# Procedural quest combination items and ephemeral station data (CRC32 of the name, confirmed by ACViewer showing the name)
+Host
+Layout
+LoadingBehavior
+MetaAISpawnerBehavior
+ReleaseBehavior
+ReleaseDelay
+ReservationSaveData
+EphemeralStationInstanceSaveData
+MetaAISpawnerSaveDatas
+MetaAICageSaveDatas
+PropsDestructibleSaveData
+TaskItem
+TargetItem
+QuestCategory
+ShowQuestGiverIcon
+ObjectInstanceSaveData
