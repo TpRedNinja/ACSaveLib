@@ -1472,3 +1472,15 @@ Property_0xE8D89EF3
 Property_0x60755405
 Property_0x05CD66FD
 Property_0x4F29E887
+# Origins (ACO): more keys ACViewer shows as Property_0x<HASH> on a game save (the viewer has no name for them, so this is their name)
+Property_0xC6842B34
+Property_0x1B33BB92
+Property_0x488AB2F6
+Property_0xB20B7F71
+Property_0xC2306CC6
+Property_0xA6A3F2E2
+Property_0x43B97FF4
+Property_0x23C9958A
+Property_0x1B54FD37
+Property_0xD9E425AB
+Property_0x09F922A4
