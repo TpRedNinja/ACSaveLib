@@ -38,11 +38,11 @@ Reader: `Games/Acod/AcodSaveFile.cs` (read-only: key recovery, decryption, decom
 - 415 keys are named from `ACViewer/schema/ACD.schema` (the CRC32 of a name equals the key). [confirmed]
 - 24 more are CRC32 matches of variants of schema names (a `SaveData`, `Data` or `Entry` ending added or dropped, plurals). [likely]
 - 11 names and 3 `Property_0x<HASH>` keys (`776922C4`, `EFFC402F`, `B019AE3E`) come from ACViewer screenshots of the options save; `Unused3` and `Unused7` are CRC32 matches of the `Unused<N>` series. [likely for the two]
-- 33 names (CRC32 of the name equals the key) and 10 `Property_0x<HASH>` keys (the nine in `AssassinSaveGameMetaDataTU9` and `215E537C`) come from ACViewer screenshots of the game save `2.save`. [confirmed]
+- 71 names (CRC32 of the name equals the key) and 32 `Property_0x<HASH>` keys (nine in `AssassinSaveGameMetaDataTU9`, `215E537C` and 22 inside `AssassinSaveGameData`) come from ACViewer screenshots of the game save `2.save`. [confirmed]
 - `6a2b7f24` (`SynchronizedRHPs`) is also a key in Origins saves; it is named there too, by the same CRC32 match [likely].
 - The exe has no property name strings: `ACOdyssey.exe` holds about 9.6 thousand identifier strings and none matches an unnamed key.
 
 ## Open
-- 192 distinct keys are unnamed over the nine saves (`acod <file> unknown`; 3 in the options save). ACViewer opens the options save (`1.save`) and the game save `2.save` (AutoSave01); screenshots cover most of the top-level objects of `AssassinSaveGameData` and the header, see `docs/FIELDS_ACOD.md`.
+- 132 distinct keys are unnamed over the nine saves (`acod <file> unknown`; 3 in the options save). ACViewer opens the options save (`1.save`) and the game save `2.save` (AutoSave01); screenshots cover most of the top-level objects of `AssassinSaveGameData` and the header, see `docs/FIELDS_ACOD.md`.
 - Typed models for the game and options data (the header is typed).
 - Two raw blobs in game saves: `PointOfInterestComponentsSaveData` (1.3 MB in `8.save`, 6 KB in `2.save`) and `ProceduralQuestManagerSaveData` (36 KB in `8.save`, 21 KB in `2.save`); the viewer shows `ProceduralQuestManagerSaveData` with `QuestGroupUniversalSaveData.QuestGroupSaveDatas` (264 entries), `ObjectHistorySaveData.Items` and `NextCombinationInstanceUniqueID`.
