@@ -2759,3 +2759,6 @@ LootedCargos
 AcquiredSkillUpgrades
 SelectedLoadoutIndex
 EquippedAssassinTool
+
+# Mirage (likely: CRC32 of a name in AC_Shadows_1_1_10.schema, key inside EquipmentSortSaveDatas)
+SortingType

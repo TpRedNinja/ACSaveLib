@@ -40,4 +40,5 @@ Reader: `Games/Acm/AcmSaveFile.cs` (read-only: key recovery, decryption, decompr
 - 2 keys are named from ACViewer screenshots of `GameActivityContainerSaveData` (the CRC32 of the name equals the key): `GameActivitySaveData`, `GameActivityTaskSaveData`. [confirmed]
 - `LootedCargos` is named from ACViewer screenshots of `RaidCargoSaveData` (the CRC32 of the name equals the key `6d98918e`). [confirmed]
 - `AcquiredSkillUpgrades`, `SelectedLoadoutIndex` and `EquippedAssassinTool` in `ProgressionSaveData` are named from ACViewer screenshots (CRC32 of the name equals the key). [confirmed]
-- 83 distinct keys across the fourteen saves have no name: 2 in the options save (`62063809` in `DLCLockSaveData`, `6ea9d726`), 12 in the account save (the viewer lists only its header), the rest in game saves. [confirmed]
+- `SortingType` in `UIMenuEquipmentPageSaveData/EquipmentSortSaveDatas` is named by CRC32 from `AC_Shadows_1_1_10.schema`; ACViewer was not seen showing it. [likely]
+- 82 distinct keys across the fourteen saves have no name: 2 in the options save (`62063809` in `DLCLockSaveData`, `6ea9d726`), 12 in the account save (the viewer lists only its header), the rest in game saves. [confirmed]
