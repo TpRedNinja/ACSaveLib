@@ -2715,3 +2715,7 @@ UIMenuSaveDataTU8
 SavedPlayerPositionInWorlds
 SkillsToCelebrate
 MeteorBoostSaveData
+# Mirage (ACViewer screenshots of the S4_U1 entry)
+ConditionalWatchedZoneSaveData
+WatchedZoneObjects
+AIObjectListSaveDataS4_U1
