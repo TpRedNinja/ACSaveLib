@@ -1467,13 +1467,13 @@ Property_0x69DFDE03
 # Origins (ACO): keys ACViewer shows as Property_0x<HASH> on a game save (it has no name for them, so this is their name)
 Property_0x356F4423
 Property_0x5CDC1702
-Property_0xD1A2C88B
+StepWaitForTimeData
 Property_0xE8D89EF3
-Property_0x60755405
-Property_0x05CD66FD
-Property_0x4F29E887
+QuestManagerSaveData
+TargetsSaveData
+VehicleRaceData
 # Origins (ACO): more keys ACViewer shows as Property_0x<HASH> on a game save (the viewer has no name for them, so this is their name)
-Property_0xC6842B34
+JunoEventSaveDataEntries
 Property_0x1B33BB92
 Property_0x488AB2F6
 Property_0xB20B7F71
@@ -1500,9 +1500,16 @@ Property_0x87AF7838
 Property_0x46B37045
 Property_0x68D7CDAD
 Property_0xB8F1D301
-Property_0xAB950BF4
+JunoEventId
 Property_0x77440E30
 Property_0xC4EBBECE
 Property_0x32E74463
 Property_0xDFB05958
 Property_0x672D7AE9
+# Origins (ACO): names found by CRC32 matches of class-name variants and word pairs (likely)
+UIMemoryContextDatas
+NewFileEntries
+MissionSavedInventory
+ItemLockSaveDataEntry
+ProgressionSavedInventory
+UITargetSaveData
