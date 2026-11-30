@@ -16,7 +16,7 @@ Names come from CRC32 matches to property keys; ACViewer screenshots of the no-p
 - AccomplishmentManagerData: AccomplishmentEntries (ObjectID, Inactive, Completed, CurrentCount).
 
 ## Open
-- Unnamed keys in game saves: 00000012, 0900aa54, 4f436d86, 55c432c6, 9ed74287, d99bbfde, dfaa4e68, ead92d83; in the options file 11 more (see `FORMAT_ACB.md`).
+- Unnamed keys in game saves: 00000012, 0900aa54, 4f436d86, 55c432c6, 9ed74287, d99bbfde, dfaa4e68, ead92d83; in the options file 2 more, `4dbc7da7` and `6f88b05b` (see `FORMAT_ACB.md`); `2a4e8a90` BonusEntityBuilderSkinJustUnlocked, `3b546966` UPlayHasBeenPromoted and `5b95f10b` HasSeenMultiplayerIntro are named from ACViewer's schema files.
 - Step and ContractAssignment handles.
 
 ## GameStatsSaveData against the in-game Stats menu

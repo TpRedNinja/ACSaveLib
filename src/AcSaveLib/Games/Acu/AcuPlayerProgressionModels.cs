@@ -106,7 +106,7 @@ namespace AcSaveLib.Games.Acu
         public List<AcuInventoryItemEntry> ItemListA { get; init; } = new();
         /// <summary>Property_0xBFA174B0, same layout.</summary>
         public List<AcuInventoryItemEntry> ItemListB { get; init; } = new();
-        /// <summary>Property_0x83F9AC79, same layout.</summary>
+        /// <summary>ConsumedBoosters (ACViewer shows the key as Property_0x83F9AC79), same layout.</summary>
         public List<AcuInventoryItemEntry> ItemListC { get; init; } = new();
         public AcuAvatarLoadout MainAvatarLoadout { get; init; } = new();
         public List<ulong> TagAIAction { get; init; } = new();
@@ -126,7 +126,7 @@ namespace AcSaveLib.Games.Acu
             var c = new AcuProgressionCharacter
             {
                 Inventory = AcuInventoryState.From(p), Backup = AcuInventoryState.From(p.Obj("BackupInventoryItems")),
-                ItemListA = Entries(p.Obj("Property_0x7063A919")), ItemListB = Entries(p.Obj("Property_0xBFA174B0")), ItemListC = Entries(p.Obj("Property_0x83F9AC79")),
+                ItemListA = Entries(p.Obj("Property_0x7063A919")), ItemListB = Entries(p.Obj("Property_0xBFA174B0")), ItemListC = Entries(p.Obj("ConsumedBoosters")),
                 MainAvatarLoadout = AcuAvatarLoadout.From(p.Obj("MainAvatarLoadout")),
                 TagAIAction = p.Packed("TagAIAction"), BrokenHealth = p.Bool("BrokenHealth"),
                 Life = p.U32("Life"), MaxLife = p.U32("MaxLife"), AvatarSkills = p.U64("AvatarSkills"), AvatarSkillsUnlock = p.U64("AvatarSkillsUnlock"),

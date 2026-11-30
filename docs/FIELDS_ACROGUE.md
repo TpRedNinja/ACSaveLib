@@ -17,12 +17,13 @@ Layout, key and containers are in `FORMAT_ACROGUE.md`. The reader is `Games/Acro
 - `PlayerProgSaveData` holds `SupplyCampSaveData` (between `NavalConvoySaveData` and `KillInfoSaveData`), an `ItemArray` of `Camp` (64-bit handle) and `Discovered` entries; 12 entries in the 100% save, each an object of class `SupplyCampSaveDataItem` (confirmed). `SupplyCampSaveData` is confirmed in ACViewer, `Camp` is a likely CRC32 word match. [confirmed / likely]
 - `KillInfoSaveData` holds `WeaponKills` (4), `ToolKills` (4) and an array shown as `Property_0xBDE923E9` (6), each entry a `KillItemSaveData` with `OasisWeaponName` (S32) and `KillCount` (U32). [confirmed]
 - `EventsSaveData` holds `PoppedEvents`, a JSON string (`gameSessionId`, `playerSessionId`, `areEventsOnline`, `eventsList`). [confirmed]
-- `cd986d96` (0 in all 45 mission entries) and `c3a87f61` (resource entries) are not shown by ACViewer; they may be enums. [guess]
+- `cd986d96` HelpType (0 in all 45 mission entries) and `c3a87f61` ResourceId (resource entries) are not shown by ACViewer; the names come from its `ACC` schema file. [confirmed names, meaning of the values not known]
 
 ## Profile save
 - Header container, then a global profile container (`PlayerOptionsSaveData`, `AccomplishmentManagerData`) and last `SinglePlayerOptionsSaveData`. See `FORMAT_ACROGUE.md`.
 
 ## Open
-- Unnamed keys: 2 in the 100% game save (`cd986d96` in each fleet mission entry, `c3a87f61` in each resource entry), 1 in the two test saves (`c3a87f61`), 18 in the options save (the profile containers have not been opened in ACViewer). ACViewer shows `0xD44828A8`, `0x56BDD03A`, `0x9AC35A61`, `0x5D9984AF`, `0x2FD9481C`, `0x93E7E001`, `0xDD74D4AC`, `0xBDE923E9`, `0x510BDEDB`, `0x1C011834` as `Property_0x<HASH>`, so they count as named (types: U8, U64, Bool, Bool, Bool[5], U32, array of PresentDayTargetEntityState).
+- Unnamed keys: 0 in game saves (`cd986d96` is HelpType and `c3a87f61` is ResourceId, from the `ACC` schema file of ACViewer's folder), 8 in the options save (`01b4354d`, `0f90ea50`, `5616caee`, `5f4f960f`, `8d0b0bfc`, `e3917477`, `e44763cd`, `e71c08c5`; the profile containers have not been opened in ACViewer). ACViewer shows `0xD44828A8`, `0x9AC35A61`, `0x5D9984AF`, `0x2FD9481C`, `0x93E7E001`, `0xDD74D4AC`, `0xBDE923E9`, `0x510BDEDB`, `0x1C011834` as `Property_0x<HASH>`, so they count as named (types: U8, U64, Bool, Bool, Bool[5], U32, array of PresentDayTargetEntityState).
 - Layouts of fields that are empty in the samples (MapFogInfo and others, as in Black Flag).
 - ID meaning tables, TimePlayed unit.
+- `56BDD03A` is LastMissionID (CRC32 word match, likely); ACViewer shows it as `Property_0x56BDD03A`.
