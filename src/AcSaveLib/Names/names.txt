@@ -2707,3 +2707,11 @@ PermaDeathStat4
 PermaDeathBool1
 PermaDeathBool5
 PermaDeathFloat3
+
+# Mirage (ACViewer screenshots of the TU and perma death entries; MeteorBoostSaveData by CRC32 next to MeteorBoostSaveData2)
+ConflictCount
+RebelMissionSystemSaveData
+UIMenuSaveDataTU8
+SavedPlayerPositionInWorlds
+SkillsToCelebrate
+MeteorBoostSaveData
