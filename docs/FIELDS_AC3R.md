@@ -34,5 +34,5 @@ Same property stream as `FIELDS_AC3.md`; the Remastered saves contain every unna
 - `3.save` is a Tyranny of King Washington save (the owner's reading: its `NarrativeMissionHistory` holds a fourth group, `Group` 14226381405 with missions 26011386201 and 17743176200, that the other saves lack). [likely]
 
 ## Unnamed keys
-- `ac3r <file> unknown` lists them: 0 in game saves, 11 in the slot -1 profile save (5 fields under `C2/3e2c66d9` and 6 under `C2/5586b7fe`).
+- `ac3r <file> unknown` lists them: 0 in game saves, 1 (`4ea88eb5`) in the slot -1 profile save; the other 10 keys are named from ACViewer's `AC3HD` schema files (see `FORMAT_AC3.md`).
 - Every key still unnamed in the original saves is also present in the Remastered saves.

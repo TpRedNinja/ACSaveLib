@@ -20,11 +20,11 @@ Reader: `Games/Aco/AcoSaveFile.cs` (read-only: key recovery, decryption, decompr
 - Each container is a property stream with items starting at offset 26 (`PropertyReader`), as in Unity. [confirmed]
 
 ## Header
-- Items: `Version` (44), `MagicNumber` (`0x00FEDBAC`), `DLCPackagesBits`, `CodeChangelist`, `SaveGameID`, `IsOptions`, `TimePlayed`, `PlayerLevel`, `SaveGameDate`, plus unnamed keys `3154b4b9`, `5004b713`, `69dfde03`, `509c70d2`, `ff94fb9f`, `00000019`. [confirmed]
+- Items: `Version` (44), `MagicNumber` (`0x00FEDBAC`), `DLCPackagesBits`, `CodeChangelist`, `SaveGameID`, `IsOptions`, `TimePlayed`, `PlayerLevel`, `SaveGameDate`, plus `IsBoosted` (`ff94fb9f`) and unnamed keys `3154b4b9`, `5004b713`, `69dfde03`, `509c70d2`, `00000019`. [confirmed]
 - `DLCPackagesBits` is `0x2200000` in all ten saves. `CodeChangelist` is 6896179 in the older folder and 8722302 in the `4923` folder (game patch level). `SaveGameDate` is Unix seconds in UTC and matches the title time. [confirmed]
 - Options saves have `SaveGameID` 8, `IsOptions` 1 and `PlayerLevel`, `TimePlayed` and `SaveGameDate` of 0. [confirmed]
 - `PlayerLevel` is 49 in `100% 1.save` and 42 in the other game saves. Not yet compared with the level the game shows. [guess]
 
 ## Open
-- 189 distinct keys are unnamed over the ten saves (`aco <file> unknown`), 142 in a game save and 53 in an options save. ACViewer screenshots are needed to name more.
+- 89 distinct keys are unnamed over the ten saves (`aco <file> unknown`): 73 in a game save and 21 in an options save. Screenshots of ACViewer on an Origins save would show whether it names more of them.
 - The key derivation function and the container writer in `ACOrigins.exe` have not been looked at; the IDA database has the module loaded. Property names are not stored as strings in the exe.

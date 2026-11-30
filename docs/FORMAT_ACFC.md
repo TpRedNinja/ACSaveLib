@@ -10,7 +10,7 @@ Saves are read by the existing AC4 reader (`Games/Ac4`, CLI `ac4`).
 ## Format
 - Both saves decrypt with the same 16 byte key recovered from known plaintext, and decompress and parse with the AC4 reader with no changes. [confirmed]
 - The game save has 0 unknown keys with the current `names.txt`. [confirmed]
-- The profile save has 11 unknown keys left (of 19): `921b3ca7`, `fb6f6396`, `d5ebf0e5`, `2fd79414`, `fa124f25`, `5616caee` (a per-item flag next to `IsFound` and `IsCompleted`, always 0) and the five hashes `5b95f10b`, `2a4e8a90`, `e2fd32bc`, `82768a63`, `832dff4e`. [confirmed]
+- The profile save has 1 unknown key left: `5616caee` (a per-item flag next to `IsFound` and `IsCompleted`, always 0). The other 10 are named from the `AC4` schema files of ACViewer's folder (the CRC32 of the name equals the key): `921b3ca7` IsAFSTutorialsDisabledByMenu, `fb6f6396` IsNavalSailStateDisabledByMenu, `d5ebf0e5` IsPlayerStateDisabledByMenu, `2fd79414` OptimizeHUDForDRC, `fa124f25` CompletedCommunityChallenges, `5b95f10b` HasSeenMultiplayerIntro, `2a4e8a90` BonusEntityBuilderSkinJustUnlocked, `e2fd32bc` VitaConnectionDone, `82768a63` ModulesDisabledByMenu, `832dff4e` IsAFSDisabledByMenu. [confirmed]
 - The five options hashes are the same as in the AC3R profile `SinglePlayerOptionsSaveData` (see `docs/FIELDS_AC3R.md`). [confirmed]
 
 ## Profile names

@@ -28,6 +28,6 @@ Layout, key and containers are in `FORMAT_ACU.md`. The reader is `Games/Acu` (re
 
 ## Open
 - `50c0d32d` in the game save `Any% start 1` (an object list inside each PlayerCharacterItemsDelta entry) is `PlayerCharacterConsumableQuantity`, the name ACViewer shows for the same key on a Syndicate save. [confirmed on Syndicate, likely on Unity]
-- Unnamed keys: five keys in each options save (`5b95f10b`, `e2fd32bc`, `82768a63`, `ceecf865`, `832dff4e` in SinglePlayerOptionsSaveData). They stay unnamed because ACViewer does not show them.
+- Unnamed keys: none. The five keys of SinglePlayerOptionsSaveData are `5b95f10b` HasSeenMultiplayerIntro, `e2fd32bc` VitaConnectionDone, `82768a63` ModulesDisabledByMenu, `ceecf865` ModulesDisabledByMenu2 and `832dff4e` IsAFSDisabledByMenu: names found in a schema file of the owner's ACViewer folder (`ACViewer/schema/*.schema`, the CRC32 of the name equals the key) [confirmed]. ACViewer does not show them in the UI.
 - Layouts of fields that are empty in the samples (MapFogInfo, MDMessages, ArmorStates, BoosterPurchaseHistory), the PlayerCharacterItemsDelta entries, `CustomContacts` and `PlayerProgressionCharacterCustomization`.
 - Meaning of HighestSynchronization values, ID meaning tables, TimePlayed unit.

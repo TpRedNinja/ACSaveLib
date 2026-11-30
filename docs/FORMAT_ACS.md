@@ -28,5 +28,5 @@ Reader: `Games/Acs/AcsSaveFile.cs` (read-only: key recovery, decryption, decompr
 - The options saves have `SaveGameID` 3, `IsOptions` 1 and `SaveGameName` `Options`; their `TimePlayed` and `SaveGameDate` are 0. [confirmed]
 
 ## Open
-- 6 distinct keys are unnamed over the six saves (`acs <file> unknown`): 4 in an options save, 2 in the game saves; the 2 are `Property_0x` keys in ACViewer. See `FIELDS_ACS.md`.
+- 2 distinct keys are unnamed over the six saves (`acs <file> unknown`), both in the game saves; they are `Property_0x` keys in ACViewer. The 4 options keys are named from ACViewer's schema files. See `FIELDS_ACS.md`.
 - Layouts of fields that are empty in the samples; the key derivation function in `ACS.exe`.
