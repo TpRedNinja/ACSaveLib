@@ -46,6 +46,41 @@ namespace AcSaveLib.Crypto
             return key;
         }
 
+        /// <summary>
+        /// Like <see cref="RecoverKey(byte[], (int, byte[])[], int)"/> but allows ONE key position to be left uncovered by the known plaintext:
+        /// all 256 values are tried for it and the first one that <paramref name="validate"/> accepts is used (validate gets the full candidate key).
+        /// </summary>
+        public static byte[] RecoverKeyWithSearch(byte[] file, (int Offset, byte[] Plaintext)[] pieces, int keyLength, Func<byte[], bool> validate)
+        {
+            var key = new byte[keyLength];
+            var known = new bool[keyLength];
+            foreach (var (offset, plain) in pieces)
+            {
+                if (offset + plain.Length > file.Length) throw new ArgumentException("File too short.");
+                for (int j = 0; j < plain.Length; j++)
+                {
+                    int idx = Mod(offset + j - file.Length, keyLength);
+                    byte k = (byte)(file[offset + j] ^ plain[j]);
+                    if (known[idx] && key[idx] != k) throw new ArgumentException("Known plaintext pieces disagree.");
+                    key[idx] = k; known[idx] = true;
+                }
+            }
+            int unknown = -1;
+            for (int i = 0; i < keyLength; i++)
+            {
+                if (known[i]) continue;
+                if (unknown >= 0) throw new ArgumentException("More than one key position is not covered by the known plaintext.");
+                unknown = i;
+            }
+            if (unknown < 0) return validate(key) ? key : throw new ArgumentException("The recovered key was rejected.");
+            for (int v = 0; v < 256; v++)
+            {
+                key[unknown] = (byte)v;
+                if (validate(key)) return key;
+            }
+            throw new ArgumentException("No value for the uncovered key position was accepted.");
+        }
+
         /// <summary>Returns a decrypted copy; bytes before <paramref name="start"/> are copied unchanged.</summary>
         public static byte[] Apply(byte[] file, int start, byte[] key)
         {
