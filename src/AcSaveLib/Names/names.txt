@@ -1452,3 +1452,15 @@ VisitedLocations
 ConsumedMissions
 AddonsCount
 EquipmentsCount
+# Origins (ACO): names seen in ACViewer on the options save (confirmed)
+ShowDamageDealtNumber
+DisplaySubtitlesCharacter
+HUDPerformanceAnalyzerDisplayMode
+SafeFrameModifier
+OwnedEquipmentsCount
+CanChangePortal
+UIProfileSaveData
+# Origins (ACO): keys ACViewer shows as Property_0x<HASH> on the options save (it has no name for them, so this is their name)
+Property_0x3154B4B9
+Property_0x5004B713
+Property_0x69DFDE03
