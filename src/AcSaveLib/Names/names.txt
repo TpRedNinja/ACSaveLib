@@ -1513,3 +1513,8 @@ MissionSavedInventory
 ItemLockSaveDataEntry
 ProgressionSavedInventory
 UITargetSaveData
+# Origins (ACO): names found as ACOrigins.exe strings by CRC32 (likely)
+DiscoveryCharacterSaveDatas
+DiscoveryTourSaveDatas
+InventoryItemCategoryDataList
+ExtendedProgressionPlayerData_TU6
