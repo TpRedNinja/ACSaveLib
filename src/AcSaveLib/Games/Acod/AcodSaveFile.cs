@@ -71,7 +71,7 @@ namespace AcSaveLib.Games.Acod
                         var dec = XorTailCipher.Apply(file, EncryptedStart, key);
                         var list = ChunkContainer.ReadAll(dec, ContainersStart, allowStoredChunks: true);
                         if (list.Count < 2) return false;
-                        foreach (var c in list) PropertyReader.Parse(c, ItemsStart, c.Length);
+                        foreach (var c in list) PropertyReader.Parse(c, ItemsStart, c.Length, false, true);
                         containers = list;
                         return true;
                     }
@@ -83,10 +83,10 @@ namespace AcSaveLib.Games.Acod
             if (r.Decrypted[EncryptedStart] != FormatVersion || BitConverter.ToUInt32(r.Decrypted, EncryptedStart + 4) != 0x00FEDBAC)
                 throw new InvalidDataException("Not an Odyssey save: the stream does not start with version 49 and the magic 0x00FEDBAC.");
             r.Containers = containers!;
-            r.HeaderProperties = PropertyReader.Parse(r.HeaderStream, ItemsStart, r.HeaderStream.Length);
+            r.HeaderProperties = PropertyReader.Parse(r.HeaderStream, ItemsStart, r.HeaderStream.Length, false, true);
             for (int i = 1; i < r.Containers.Count; i++)
             {
-                var items = PropertyReader.Parse(r.Containers[i], ItemsStart, r.Containers[i].Length);
+                var items = PropertyReader.Parse(r.Containers[i], ItemsStart, r.Containers[i].Length, false, true);
                 r.ContainerRoots.Add(items); r.Root.AddRange(items);
             }
             r.Header = AcodHeader.From(r.HeaderProperties);

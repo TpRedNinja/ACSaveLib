@@ -1978,3 +1978,49 @@ Property_0xB019AE3E
 # Odyssey (ACOd): members of the Unused series (CRC32 match, likely)
 Unused3
 Unused7
+# Odyssey (ACOd): names ACViewer shows in a game save (CRC32 of the name equals the key, confirmed)
+PlaythroughIteration
+IsEligibleForNewGamePlus
+PlayerGlobalMatrix
+QuestSystemSaveData
+CommunitySaveData
+TutorialSystemSaveData
+IsOnPlayerMount
+MountObjectiveNode
+Unused2UbiU8
+SwapCharacterOverride
+SynchedXpBoostMultiplier
+TemporaryMoneyBoostTimeElapsedSeconds
+LiveEventsGameSaveData
+FilterOutEventIDs
+SynchronizedRHPs
+UnusedAlive1UbiU8
+UnusedManagedObject
+StaticArraySize
+AssociatedClass
+VariableDefinitionID
+# Odyssey (ACOd): keys ACViewer shows as Property_0x<HASH> in a game save (the viewer has no name for them)
+Property_0xEFA56748
+Property_0x95D6271B
+Property_0x0CDF76A1
+Property_0x7BD84637
+Property_0xE5BCD394
+Property_0xD926C980
+Property_0x402F983A
+Property_0x3728A8AC
+Property_0xA94C3D0F
+Property_0x215E537C
+# Odyssey (ACOd): names ACViewer shows inside the header MetaData and the tutorial data of a game save (CRC32 of the name equals the key, confirmed)
+RichPresence
+RichPresenceParam
+HasAcquiredPlayerBoat
+SelectedCharacter
+PlaythroughID
+GlobalTimePlayed
+TutorialSaveData
+Tutorial
+WasPlayed
+TutorialReminderSaveData
+RemainingReminderTime
+CurrentReminderCount
+TutorialStateSaveData
