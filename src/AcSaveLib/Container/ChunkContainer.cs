@@ -8,7 +8,7 @@ namespace AcSaveLib.Container
     /// <summary>
     /// Ubisoft compressed-buffer container: signature 33 AA FB 57 99 FA 04 10, 7 header bytes,
     /// then repeated { 0x01 marker, u32 compressedSize, u32 uncompressedSize, u32 checksum, data }.
-    /// The header holds u16 version, u8 codec id (0 = LZO1x in AC4, 2 = LZO2A in Brotherhood) and u32 chunk size.
+    /// The header holds u16 version, u8 codec id (0 = LZO1x in AC4, 2 = LZO2A in Brotherhood, 5 = Oodle Kraken in Mirage) and u32 chunk size.
     /// </summary>
     public static class ChunkContainer
     {
@@ -41,7 +41,7 @@ namespace AcSaveLib.Container
             {
                 if (d[q] == 0)
                 {
-                    // Stored chunk (Odyssey): marker 0, u32 size, then the bytes themselves.
+                    // Stored chunk (Odyssey, Mirage): marker 0, u32 size, then the bytes themselves.
                     uint size = BitConverter.ToUInt32(d, q + 1);
                     if ((long)q + 5 + size > limit) break;
                     ms.Write(d, q + 5, (int)size);
@@ -60,6 +60,7 @@ namespace AcSaveLib.Container
                     block = Lzo2a.Decompress(d, q + 12, (int)cs, (int)us, out int blockEnd);
                     if (blockEnd != q + 12 + (int)cs) throw new InvalidDataException("LZO2A block did not consume its stated compressed size.");
                 }
+                else if (codec == 5) block = Kraken.Decompress(d, q + 12, (int)cs, (int)us);
                 else block = Lzo1x.Decompress(d, q + 12, (int)cs, (int)us);
                 ms.Write(block, 0, block.Length);
                 q += 12 + (int)cs;
