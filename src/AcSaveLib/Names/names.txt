@@ -2754,3 +2754,8 @@ GameActivitySaveData
 GameActivityTaskSaveData
 # Mirage (ACViewer screenshots of AIObjectListSaveDatas)
 LootedCargos
+
+# Mirage (ACViewer screenshots of ProgressionSaveData)
+AcquiredSkillUpgrades
+SelectedLoadoutIndex
+EquippedAssassinTool
