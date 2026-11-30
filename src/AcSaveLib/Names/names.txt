@@ -2139,3 +2139,13 @@ Resource
 UIInfoInstance
 # Odyssey game save 2.save (keys ACViewer shows as Property_0x<HASH>)
 Property_0xD9C78749
+# Odyssey game save 2.save (keys ACViewer shows as Property_0x<HASH>)
+Property_0xEB823D94
+Property_0xFF02598A
+Property_0x7DFFACEE
+Property_0xC2B287B1
+Property_0xE47A05B0
+Property_0x5AB61101
+Property_0xE842DCC6
+Property_0xE587D0DD
+Property_0x907C3D83
