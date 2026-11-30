@@ -14,7 +14,7 @@
 | 10 | ACU | Assassin's Creed Unity | DONE: key recovered from known plaintext, decrypt, decompress, property stream and typed models by `Games/Acu` (see FORMAT_ACU.md, FIELDS_ACU.md) | 0 |
 | 11 | ACS | Assassin's Creed Syndicate | DONE for the named fields: key recovered from known plaintext (MD5 of the account id, confirmed), decrypt, decompress, property stream and typed models by `Games/Acs` (see FORMAT_ACS.md, FIELDS_ACS.md) | 2 (both Property_0x keys in ACViewer, in game saves) |
 | 12 | ACO | Assassin's Creed Origins | DONE for the named fields: key recovered from known plaintext (MD5 of the account id, confirmed), decrypt, decompress, property stream and typed models by `Games/Aco` (see FORMAT_ACO.md, FIELDS_ACO.md) | 16 distinct (7 to 8 in a game save, 9 in an options save) |
-| 13 | ACOd | Assassin's Creed Odyssey | PARTIAL: key recovered from known plaintext (MD5 of the account id, confirmed), decrypt, decompress (including stored chunks), property stream, typed header with MetaData by `Games/Acod` (see FORMAT_ACOD.md, FIELDS_ACOD.md); no typed game or options models yet | 90 distinct over 9 saves |
+| 13 | ACOd | Assassin's Creed Odyssey | PARTIAL: key recovered from known plaintext (MD5 of the account id, confirmed), decrypt, decompress (including stored chunks), property stream, typed header with MetaData by `Games/Acod` (see FORMAT_ACOD.md, FIELDS_ACOD.md); no typed game or options models yet | 86 distinct over 9 saves |
 | 14 | ACV | Assassin's Creed Valhalla | not started | - |
 | 15 | ACM | Assassin's Creed Mirage | not started | - |
 | 16 | ACShadows | Assassin's Creed Shadows | not started | - |

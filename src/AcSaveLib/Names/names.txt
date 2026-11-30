@@ -2133,3 +2133,9 @@ RangedSpecialAbilities
 RangedWeaponSpeed
 WeaponMeleeDamage
 AdrenalinPoints
+# Odyssey game save 2.save, AssassinQuestSaveData ACViewer batch (CRC32 matches)
+CurrentQuestFlow
+Resource
+UIInfoInstance
+# Odyssey game save 2.save (keys ACViewer shows as Property_0x<HASH>)
+Property_0xD9C78749
