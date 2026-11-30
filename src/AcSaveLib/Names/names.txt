@@ -2086,3 +2086,18 @@ Property_0xFBE995B5
 Property_0x98430054
 Property_0x1EFFF6ED
 Property_0xB23974C3
+# Odyssey game save 2.save, third ACViewer batch (CRC32 matches; Employment is shown as Property_0xF0559F48 in the viewer, likely)
+Bonuses
+Employment
+EnterDialogueFinished
+NameFormatting
+SpawningSeed
+WeaponTags
+# Odyssey game save 2.save (keys ACViewer shows as Property_0x<HASH>)
+Property_0x045CF5EE
+Property_0x0480D09D
+Property_0x0F1CBF2E
+Property_0x1BA91243
+Property_0x8BF5B177
+Property_0x56D861AE
+Property_0x9D79D6FB
