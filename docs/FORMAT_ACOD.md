@@ -43,6 +43,6 @@ Reader: `Games/Acod/AcodSaveFile.cs` (read-only: key recovery, decryption, decom
 - The exe has no property name strings: `ACOdyssey.exe` holds about 9.6 thousand identifier strings and none matches an unnamed key.
 
 ## Open
-- 18 distinct keys are unnamed over the nine saves (`acod <file> unknown`; 3 in the options save). ACViewer opens the options save (`1.save`) and the game save `2.save` (AutoSave01); screenshots cover the header and all 25 objects, see `docs/FIELDS_ACOD.md`.
+- 16 distinct keys are unnamed over the nine saves (`acod <file> unknown`; 3 in the options save). ACViewer opens the options save (`1.save`) and the game save `2.save` (AutoSave01); screenshots cover the header and all 25 objects, see `docs/FIELDS_ACOD.md`.
 - Typed models for the game and options data (the header is typed).
 - Two raw blobs in game saves: `PointOfInterestComponentsSaveData` (1.3 MB in `8.save`, 6 KB in `2.save`) and `ProceduralQuestManagerSaveData` (36 KB in `8.save`, 21 KB in `2.save`); the viewer shows `ProceduralQuestManagerSaveData` with `QuestGroupUniversalSaveData.QuestGroupSaveDatas` (264 entries), `ObjectHistorySaveData.Items` and `NextCombinationInstanceUniqueID`.

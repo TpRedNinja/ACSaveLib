@@ -2211,3 +2211,6 @@ Property_0x15727B6D
 Property_0xA3DA89A4
 Property_0xFD3C2823
 Property_0xACE8E63F
+# OSrvDamagePair and crew member registration (viewer)
+ID
+Property_0xD3177BEC
