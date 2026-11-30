@@ -2700,3 +2700,10 @@ ReservedFloatOption12
 ReservedFloatOption16
 PendingOnboarding
 SaveData
+
+# Mirage (gap-filled by position, CRC32 equals key)
+IsPlaygoCompleted
+PermaDeathStat4
+PermaDeathBool1
+PermaDeathBool5
+PermaDeathFloat3
