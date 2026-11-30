@@ -26,5 +26,5 @@ Reader: `Games/Aco/AcoSaveFile.cs` (read-only: key recovery, decryption, decompr
 - `PlayerLevel` is 49 in `100% 1.save` and 42 in the other game saves. Not yet compared with the level the game shows. [guess]
 
 ## Open
-- 89 distinct keys are unnamed over the ten saves (`aco <file> unknown`): 73 in a game save and 21 in an options save. Screenshots of ACViewer on an Origins save would show whether it names more of them.
+- 76 distinct keys are unnamed over the ten saves (`aco <file> unknown`): 62 in a game save and 19 in an options save. Screenshots of ACViewer on an Origins save would show whether it names more of them.
 - The key derivation function and the container writer in `ACOrigins.exe` have not been looked at; the IDA database has the module loaded. Property names are not stored as strings in the exe.

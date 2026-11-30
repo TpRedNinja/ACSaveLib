@@ -1438,3 +1438,17 @@ TimesCompleted
 UITarget
 UnlockMask
 UseCurrent
+# Origins (ACO): CRC32 matches of two words from ACE.schema, not themselves in a schema (likely)
+IsDaily
+LifeRatio
+BossType
+RestrictedData
+HieroglyphKnowledge
+PackageID
+TaggedUnits
+StatGoal
+DesyncConverted
+VisitedLocations
+ConsumedMissions
+AddonsCount
+EquipmentsCount
