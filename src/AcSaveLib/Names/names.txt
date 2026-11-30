@@ -2116,3 +2116,20 @@ Property_0xEE156E8D
 Property_0x1FDD26F7
 Property_0x6F1D6410
 Property_0x0C8F6120
+# Odyssey game save 2.save, AssassinProgressionSaveData ACViewer batch (CRC32 matches)
+BaseArmor
+BaseMeleeDamage
+BasePoisonDamage
+CriticalChance
+CriticalDamage
+FireAfflictionDurationIncrease
+FireDamageResistance
+InventoryStashData
+ItemPerkChallengeProgression
+MeleeSpecialAbilities
+MeleeWeaponSpeed
+PoisonDamageMultiplier
+RangedSpecialAbilities
+RangedWeaponSpeed
+WeaponMeleeDamage
+AdrenalinPoints
