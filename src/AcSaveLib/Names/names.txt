@@ -949,7 +949,7 @@ IcebreakerState
 
 # Rogue game save (keys ACViewer shows as Property_0x<HASH>; the viewer has no name for them)
 Property_0xD44828A8
-Property_0x56BDD03A
+LastMissionID
 Property_0x9AC35A61
 Property_0x5D9984AF
 Property_0x2FD9481C
@@ -1133,7 +1133,7 @@ Property_0x521DD66A
 Property_0x98CF025E
 Property_0x7063A919
 Property_0xBFA174B0
-Property_0x83F9AC79
+ConsumedBoosters
 # Unity options and profile containers (confirmed in ACViewer)
 HUDPuppeteerHidden
 RankRewardID
