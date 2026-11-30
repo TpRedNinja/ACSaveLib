@@ -31,4 +31,5 @@ Reader: `Games/Acm/AcmSaveFile.cs` (read-only: key recovery, decryption, decompr
 - 3 keys are named from ACViewer screenshots of the `AssassinSaveGameDataS4_U1` entry (the CRC32 of the name equals the key): `ConditionalWatchedZoneSaveData`, `WatchedZoneObjects`, `AIObjectListSaveDataS4_U1`. [confirmed]
 - `MeteorBoostSaveData` is named by CRC32 as the sibling of `MeteorBoostSaveData2`. [likely]
 - 6 keys are named from ACViewer screenshots of the top level of `AssassinSaveGameData` (the CRC32 of the name equals the key): `PersistentTimerManagerSaveData`, `ConditionalEventComponentsSaveData`, `RiverRaidGameModeSaveData`, `AssaultStatesSaveData`, `GameActivityContainerSaveData`, `SystemicWeatherSaveData`. [confirmed]
-- 106 distinct keys across the fourteen saves have no name: 2 in the options save (`62063809` in `DLCLockSaveData`, `6ea9d726`), 12 in the account save (the viewer lists only its header), the rest in game saves. [confirmed]
+- 2 keys are named from ACViewer screenshots of `ExplorationSaveData` (the CRC32 of the name equals the key): `Territories`, `RHPs`. [confirmed]
+- 104 distinct keys across the fourteen saves have no name: 2 in the options save (`62063809` in `DLCLockSaveData`, `6ea9d726`), 12 in the account save (the viewer lists only its header), the rest in game saves. [confirmed]

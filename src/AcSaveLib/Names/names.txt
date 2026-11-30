@@ -2726,3 +2726,6 @@ RiverRaidGameModeSaveData
 AssaultStatesSaveData
 GameActivityContainerSaveData
 SystemicWeatherSaveData
+# Mirage (ACViewer screenshots of ExplorationSaveData)
+Territories
+RHPs
