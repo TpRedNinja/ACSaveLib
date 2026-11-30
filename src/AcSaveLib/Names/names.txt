@@ -2741,3 +2741,11 @@ PathNodes
 Index
 MatchAllConditions
 ConditionPropertyID
+# Mirage (ACViewer screenshots of BountyManagerSaveData and OnlineGameSaveData)
+SponsorLocations
+LocationPosition
+LocalThreat
+AssociatedObjectId
+DataPlatformAttributesSaveData
+# Mirage (CRC32 of a word next to AttributeValue, likely)
+AttributeID
