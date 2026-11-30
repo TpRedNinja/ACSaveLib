@@ -46,6 +46,10 @@ namespace AcSaveLib.Games.Acod
         public List<byte[]> Containers { get; private set; } = new();
         public byte[] HeaderStream => Containers[0];
         public AcodHeader Header { get; private set; } = new();
+        /// <summary>Typed game data of a game save (empty for an options save).</summary>
+        public AcodGameData Game { get; private set; } = new();
+        /// <summary>Typed options of an options save (empty for a game save).</summary>
+        public AcodOptionsData Options { get; private set; } = new();
         public bool IsOptions => Header.IsOptions;
         public List<Node> HeaderProperties { get; private set; } = new();
         /// <summary>Property items of every container after the header, in file order (index 0 is container 1).</summary>
@@ -90,6 +94,8 @@ namespace AcSaveLib.Games.Acod
                 r.ContainerRoots.Add(items); r.Root.AddRange(items);
             }
             r.Header = AcodHeader.From(r.HeaderProperties);
+            if (r.IsOptions) r.Options = AcodOptionsData.From(r.Root);
+            else r.Game = AcodGameData.From(r.Root);
             return r;
         }
     }

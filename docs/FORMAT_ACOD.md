@@ -1,6 +1,6 @@
 # Assassin's Creed Odyssey (PC) save format
 
-Reader: `Games/Acod/AcodSaveFile.cs` (read-only: key recovery, decryption, decompression, property stream, typed header), CLI verb `acod <file> summary|header|tree [depth] [name]|flat|unknown`. Typed game and options models are not written yet; the data is reachable through `tree` and `flat`.
+Reader: `Games/Acod/AcodSaveFile.cs` (read-only: key recovery, decryption, decompression, property stream, typed header, typed game and options models), CLI verb `acod <file> summary|models|header|tree [depth] [name]|flat|unknown`. Fields without a typed model (the raw blobs, `CommunitySaveData`, `MetaAISaveDatas`, `AIObjectListSaveDatas`, `PersistentCharacterManagerSaveData`, `AdditionalSaveDatas`, unnamed keys) are reachable through `tree` and `flat`.
 
 ## Files
 - Nine saves read, from the game's Ubisoft `savegames\<account id>\5092` folder: `1.save` (options), `2.save` to `6.save` (AutoSave01 to AutoSave05) and `7.save` to `9.save` (ManualSave01 to ManualSave03). [confirmed from the titles]
@@ -44,5 +44,5 @@ Reader: `Games/Acod/AcodSaveFile.cs` (read-only: key recovery, decryption, decom
 
 ## Open
 - 16 distinct keys are unnamed over the nine saves (`acod <file> unknown`; 3 in the options save). ACViewer opens the options save (`1.save`) and the game save `2.save` (AutoSave01); screenshots cover the header and all 25 objects, see `docs/FIELDS_ACOD.md`.
-- Typed models for the game and options data (the header is typed).
+- Typed models for `CommunitySaveData`, `MetaAISaveDatas`, `AIObjectListSaveDatas`, `PersistentCharacterManagerSaveData`, `AdditionalSaveDatas` and the other objects not listed under "Typed models" in `docs/FIELDS_ACOD.md`.
 - Two raw blobs in game saves: `PointOfInterestComponentsSaveData` (1.3 MB in `8.save`, 6 KB in `2.save`) and `ProceduralQuestManagerSaveData` (36 KB in `8.save`, 21 KB in `2.save`); the viewer shows `ProceduralQuestManagerSaveData` with `QuestGroupUniversalSaveData.QuestGroupSaveDatas` (264 entries), `ObjectHistorySaveData.Items` and `NextCombinationInstanceUniqueID`.
