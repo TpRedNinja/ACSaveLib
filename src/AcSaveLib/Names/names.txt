@@ -2101,3 +2101,18 @@ Property_0x1BA91243
 Property_0x8BF5B177
 Property_0x56D861AE
 Property_0x9D79D6FB
+# Odyssey game save 2.save, TU2 to AssassinCommunitySaveData ACViewer batch (CRC32 matches)
+HasScriptedBehaviour
+IsCollectable
+Member
+UnusedUniqueMetaAI2
+UnusedUniqueMetaAI2UbiU8
+UnusedUniqueMetaAI6
+UnusedUniqueNPC4
+# Odyssey game save 2.save (keys ACViewer shows as Property_0x<HASH>)
+Property_0xA1D2877E
+Property_0x2C5E2669
+Property_0xEE156E8D
+Property_0x1FDD26F7
+Property_0x6F1D6410
+Property_0x0C8F6120
