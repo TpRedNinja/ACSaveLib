@@ -2749,3 +2749,6 @@ AssociatedObjectId
 DataPlatformAttributesSaveData
 # Mirage (CRC32 of a word next to AttributeValue, likely)
 AttributeID
+# Mirage (ACViewer screenshots of GameActivityContainerSaveData)
+GameActivitySaveData
+GameActivityTaskSaveData
