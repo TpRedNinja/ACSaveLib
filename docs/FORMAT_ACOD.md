@@ -26,17 +26,20 @@ Reader: `Games/Acod/AcodSaveFile.cs` (read-only: key recovery, decryption, decom
 - Game save container 0 (header) is 8597 bytes and the main data containers are 0.8 MB to 4.2 MB each.
 
 ## Header
-- Items: `FileModifiedTime`, `CodeChangelist`, `DataChangelist`, `SoundChangelist`, `IsOptions`, `DebugContextObject`, `MetaData` and three unnamed keys (`723b2fc3` is 34, `75b4eb5a` is 42, `6cb7e873` is 0). [confirmed]
-- `FileModifiedTime` is Unix seconds in UTC and matches the time in the title. [confirmed]
+- Items (ACViewer calls the object `SaveGameFile`): `FileModifiedTime`, `GameVersion`, `CodeChangelist`, `DataChangelist`, `SoundChangelist`, `IsOptions`, `DLCDependencies`, `DebugContext`, `DebugContextObject`, `MetaData`. Names and types confirmed in ACViewer on the options save.
+- `FileModifiedTime` is Unix seconds in UTC and matches the time in the title in game saves; it is 0 in the options save. [confirmed]
+- `GameVersion` is 34 in all game saves and 0 in the options save. [confirmed]
 - `CodeChangelist`, `DataChangelist` and `SoundChangelist` are 0 in all nine saves. [confirmed]
-- `MetaData` is 3 in the options save and 0 in game saves. [confirmed]
+- `DLCDependencies` is a list of 42 `SaveGameDLCDependency` objects in all nine saves: `DLCPackageID` (u32), `DLCName` (a `UIString` with `OasisLineID` and an empty `TempString`) and `DLCNameValue` (the English name). The first is package 3, line 2446794, "Legacy of the First Blade: Episode 1", as the viewer shows. [confirmed]
+- `MetaData` is an `ObjectPtr<SaveGameMetaData>` that the viewer shows as NotValid in the options save; the stored value is 3 in the options save and 0 in game saves. [confirmed]
 
 ## Names
 - 415 keys are named from `ACViewer/schema/ACD.schema` (the CRC32 of a name equals the key). [confirmed]
 - 24 more are CRC32 matches of variants of schema names (a `SaveData`, `Data` or `Entry` ending added or dropped, plurals). [likely]
+- 11 names and 3 `Property_0x<HASH>` keys (`776922C4`, `EFFC402F`, `B019AE3E`) come from ACViewer screenshots of the options save; `Unused3` and `Unused7` are CRC32 matches of the `Unused<N>` series. [likely for the two]
 - The exe has no property name strings: `ACOdyssey.exe` holds about 9.6 thousand identifier strings and none matches an unnamed key.
 
 ## Open
-- 199 distinct keys are unnamed over the nine saves (`acod <file> unknown`). ACViewer has not been tried on Odyssey saves.
-- Typed models for the game and options data.
+- 183 distinct keys are unnamed over the nine saves (`acod <file> unknown`). ACViewer opens the options save (`1.save`); game saves have not been opened in it.
+- Typed models for the game and options data (the header is typed).
 - Three raw blobs in game saves: `PointOfInterestComponentsSaveData` (1.3 MB), `ProceduralQuestManagerSaveData` (36 KB) and `626cb350` (27 KB).

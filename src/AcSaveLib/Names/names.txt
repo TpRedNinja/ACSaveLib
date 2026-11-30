@@ -1959,3 +1959,22 @@ InteriorSettingsSaveData
 PushableObjectComponentSaveData
 InquiryCaseSaveData
 WarSystemSavegameDatas
+# Odyssey (ACOd): names confirmed in ACViewer on an options save (CRC32 of the name equals the key)
+GameVersion
+DLCDependencies
+DebugContext
+DLCPackageID
+DLCNameValue
+EnableHUDUpdates
+EnableTargetLock
+EnableDetectionFeedback
+LiveEventsProfileSaveData
+PendingOnlineRewards
+OnlineUnlocks
+# Odyssey (ACOd): keys ACViewer shows as Property_0x<HASH> on an options save (the viewer has no name for them)
+Property_0x776922C4
+Property_0xEFFC402F
+Property_0xB019AE3E
+# Odyssey (ACOd): members of the Unused series (CRC32 match, likely)
+Unused3
+Unused7

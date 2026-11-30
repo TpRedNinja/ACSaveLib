@@ -17,7 +17,7 @@ public static class AcodCli
             case "summary":
                 Console.WriteLine($"title: {save.Title}");
                 Console.WriteLine($"header id: {save.HeaderId}");
-                { var h = save.Header; Console.WriteLine($"header: options={h.IsOptions} modified={DateTimeOffset.FromUnixTimeSeconds(h.FileModifiedTime):u} changelists code={h.CodeChangelist} data={h.DataChangelist} sound={h.SoundChangelist} metaData={h.MetaData}"); }
+                { var h = save.Header; Console.WriteLine($"header: options={h.IsOptions} modified={DateTimeOffset.FromUnixTimeSeconds(h.FileModifiedTime):u} gameVersion={h.GameVersion} changelists code={h.CodeChangelist} data={h.DataChangelist} sound={h.SoundChangelist} metaData={h.MetaData}"); Console.WriteLine($"dlc dependencies: {h.DlcDependencies.Count}"); foreach (var d in h.DlcDependencies) Console.WriteLine($"  {d.PackageId,3} line {d.NameLineId} {d.Name}"); }
                 Console.WriteLine($"key:   {BitConverter.ToString(save.Key)}");
                 Console.WriteLine($"containers: {save.Containers.Count} [{string.Join(", ", save.Containers.Select(c => c.Length))}]");
                 break;
