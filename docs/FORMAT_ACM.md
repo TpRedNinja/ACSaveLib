@@ -33,4 +33,5 @@ Reader: `Games/Acm/AcmSaveFile.cs` (read-only: key recovery, decryption, decompr
 - 6 keys are named from ACViewer screenshots of the top level of `AssassinSaveGameData` (the CRC32 of the name equals the key): `PersistentTimerManagerSaveData`, `ConditionalEventComponentsSaveData`, `RiverRaidGameModeSaveData`, `AssaultStatesSaveData`, `GameActivityContainerSaveData`, `SystemicWeatherSaveData`. [confirmed]
 - 2 keys are named from ACViewer screenshots of `ExplorationSaveData` (the CRC32 of the name equals the key): `Territories`, `RHPs`. [confirmed]
 - 2 keys are named from ACViewer screenshots of `CommunitySaveData` (the CRC32 of the name equals the key): `NPCRulesetTreeAddon`, `IsPrisoner`. [confirmed]
-- 102 distinct keys across the fourteen saves have no name: 2 in the options save (`62063809` in `DLCLockSaveData`, `6ea9d726`), 12 in the account save (the viewer lists only its header), the rest in game saves. [confirmed]
+- 2 keys are named from ACViewer screenshots of `MetaAISaveDatas` (the CRC32 of the name equals the key): `HasPlayerLaunchedPatrol` in `SpawnerData[]`, `ScriptedFaction` in `AliveUnits[]`. [confirmed]
+- 100 distinct keys across the fourteen saves have no name: 2 in the options save (`62063809` in `DLCLockSaveData`, `6ea9d726`), 12 in the account save (the viewer lists only its header), the rest in game saves. [confirmed]

@@ -2732,3 +2732,6 @@ RHPs
 # Mirage (ACViewer screenshots of CommunitySaveData)
 NPCRulesetTreeAddon
 IsPrisoner
+# Mirage (ACViewer screenshots of MetaAISaveDatas)
+HasPlayerLaunchedPatrol
+ScriptedFaction
