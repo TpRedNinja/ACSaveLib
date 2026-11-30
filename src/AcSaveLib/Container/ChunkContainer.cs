@@ -29,7 +29,7 @@ namespace AcSaveLib.Container
         }
 
         /// <summary>Reads one container starting at <paramref name="pos"/>; returns the concatenated uncompressed blocks.</summary>
-        public static byte[] Read(byte[] d, int pos, out int endPos)
+        public static byte[] Read(byte[] d, int pos, out int endPos, bool allowStoredChunks = false)
         {
             if (!HasSignature(d, pos)) throw new InvalidDataException($"No container signature at {pos}.");
             int q = pos + HeaderLength;
@@ -37,8 +37,18 @@ namespace AcSaveLib.Container
             int nextSig = IndexOfSignature(d, pos + 8);
             int limit = nextSig >= 0 ? nextSig : d.Length;
             using var ms = new MemoryStream();
-            while (q + 13 <= limit && d[q] == 1)
+            while (q + 5 <= limit && (d[q] == 1 || (allowStoredChunks && d[q] == 0)))
             {
+                if (d[q] == 0)
+                {
+                    // Stored chunk (Odyssey): marker 0, u32 size, then the bytes themselves.
+                    uint size = BitConverter.ToUInt32(d, q + 1);
+                    if ((long)q + 5 + size > limit) break;
+                    ms.Write(d, q + 5, (int)size);
+                    q += 5 + (int)size;
+                    continue;
+                }
+                if (q + 13 > limit) break;
                 uint cs = BitConverter.ToUInt32(d, q + 1), us = BitConverter.ToUInt32(d, q + 5);
                 // A trailer byte after the last block can equal the 0x01 marker; reject blocks that do not fit before the next container.
                 if (cs == 0 || us == 0 || (long)q + 13 + cs > limit) break;
@@ -59,13 +69,13 @@ namespace AcSaveLib.Container
         }
 
         /// <summary>Reads every container in the file, in order.</summary>
-        public static List<byte[]> ReadAll(byte[] d, int start)
+        public static List<byte[]> ReadAll(byte[] d, int start, bool allowStoredChunks = false)
         {
             var list = new List<byte[]>();
             int p = IndexOfSignature(d, start);
             while (p >= 0)
             {
-                list.Add(Read(d, p, out int end));
+                list.Add(Read(d, p, out int end, allowStoredChunks));
                 p = IndexOfSignature(d, end);
             }
             return list;

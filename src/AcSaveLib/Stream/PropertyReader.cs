@@ -14,8 +14,9 @@ namespace AcSaveLib.Stream
         /// <summary>
         /// <paramref name="ac2Layout"/> enables the AC2 variants: objects whose second key copy sits at body+23 (children from body+35)
         /// and fixed packed arrays of type 0x..17 / 0x..97 (u32 count, then count elements of 1, 2, 4 or 8 bytes).
+        /// <paramref name="type14Objects"/> enables objects of item type 0x14 (Odyssey): the object id copy sits at body+28 and children start at body+40.
         /// </summary>
-        public static List<Node> Parse(byte[] d, int start, int end, bool ac2Layout)
+        public static List<Node> Parse(byte[] d, int start, int end, bool ac2Layout, bool type14Objects = false)
         {
             var list = new List<Node>();
             int p = start;
@@ -53,7 +54,7 @@ namespace AcSaveLib.Stream
                         if (q + 12 > aend) break;
                         uint ek = BitConverter.ToUInt32(d, q), size = BitConverter.ToUInt32(d, q + 4), l2 = BitConverter.ToUInt32(d, q + 8);
                         var el = new ArrayElement { Key = ek };
-                        el.Children.AddRange(Parse(d, q + 12, (int)Math.Min((long)q + 12 + l2, aend), ac2Layout));
+                        el.Children.AddRange(Parse(d, q + 12, (int)Math.Min((long)q + 12 + l2, aend), ac2Layout, type14Objects));
                         node.Elements.Add(el);
                         q += 8 + (int)size;
                     }
@@ -131,9 +132,19 @@ namespace AcSaveLib.Stream
                     if (len >= copyAt + 12 && zeros && d[b + 12] == 0x0b && (type == 0x13 || type == 0x16) && SameFour(d, b + 4, b + copyAt))
                     {
                         var node = new Node { Key = key, Kind = NodeKind.Object, TypeId = type, Offset = p, Value = BitConverter.ToUInt32(d, b + 4) };
-                        node.Children.AddRange(Parse(d, b + copyAt + 12, b + len, ac2Layout));
+                        node.Children.AddRange(Parse(d, b + copyAt + 12, b + len, ac2Layout, type14Objects));
                         list.Add(node); p = b + len; goto next;
                     }
+                }
+
+                // Object of type 0x14 (seen: the inlined MetaData in the Odyssey header): the object id copy is at body+28, then size and length;
+                // size is the item length minus 36 and length is size minus 8.
+                if (type14Objects && type == 0x14 && zeros && len >= 40 && d[b + 12] == 0x0b
+                    && BitConverter.ToUInt32(d, b + 32) == (uint)(len - 36) && BitConverter.ToUInt32(d, b + 36) == (uint)(len - 44))
+                {
+                    var node = new Node { Key = key, Kind = NodeKind.Object, TypeId = type, Offset = p, Value = BitConverter.ToUInt32(d, b + 4) };
+                    node.Children.AddRange(Parse(d, b + 40, b + len, ac2Layout, type14Objects));
+                    list.Add(node); p = b + len; continue;
                 }
 
                 if (zeros && d[b + 12] == 0x0b && len - 13 <= 12)
