@@ -1464,3 +1464,11 @@ UIProfileSaveData
 Property_0x3154B4B9
 Property_0x5004B713
 Property_0x69DFDE03
+# Origins (ACO): keys ACViewer shows as Property_0x<HASH> on a game save (it has no name for them, so this is their name)
+Property_0x356F4423
+Property_0x5CDC1702
+Property_0xD1A2C88B
+Property_0xE8D89EF3
+Property_0x60755405
+Property_0x05CD66FD
+Property_0x4F29E887
