@@ -2735,3 +2735,9 @@ IsPrisoner
 # Mirage (ACViewer screenshots of MetaAISaveDatas)
 HasPlayerLaunchedPatrol
 ScriptedFaction
+# Mirage (ACViewer screenshots of GameStatsManagerSaveData and PersistenceManagerSaveData)
+BreakablesRanThroughDuringSprintBash
+PathNodes
+Index
+MatchAllConditions
+ConditionPropertyID
