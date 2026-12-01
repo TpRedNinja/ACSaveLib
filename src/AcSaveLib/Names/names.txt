@@ -2762,3 +2762,44 @@ EquippedAssassinTool
 
 # Mirage (likely: CRC32 of a name in AC_Shadows_1_1_10.schema, key inside EquipmentSortSaveDatas)
 SortingType
+
+# Mirage (ACViewer screenshots of AssassinSaveGameMetaData, Arena, Armory, Equipment, CustomDifficulty, NewGamePlus, item AttributesData)
+LocalizedString
+UnlocalizedString
+Modifiers
+CompletedModifiers
+ScenariosSaveData
+ArmorTintSaveDatas
+ArmorySaveData
+ArmoryProgressionSaveDatas
+SkipPrologue
+BrushWithDeathDurationSetting
+PerfectDodgeTimingSetting
+
+# Mirage (likely: CRC32 of the enum name ItemQuality, key inside the Attack and Impact stat objects of item AttributesData)
+ItemQuality
+
+# Mirage (ACViewer screenshot of ProgressionSaveData)
+ProgressionCharacterWorldSnapshot
+
+# Mirage (likely: CRC32 of a name in the ACViewer schema files, key at a matching spot, row not seen in ACViewer)
+QuestID
+TryCount
+ReplaySaveData
+ReplayMissionSaveData
+AccountRewards
+PlayedDialogues
+LockIds
+TerritoryPanelSaveData
+SkillsPageSaveData
+SmokeFireZoneSaveData
+PersistenceObject
+BurnBoxes
+BountyDifficulty
+SearchDifficulty
+Loadouts
+AttackResistance
+CriticalBonus
+SourceInfo
+GlobalPosition
+ExplorationState
