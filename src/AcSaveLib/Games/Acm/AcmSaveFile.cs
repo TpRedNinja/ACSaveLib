@@ -43,6 +43,12 @@ namespace AcSaveLib.Games.Acm
         public List<List<Node>> ContainerRoots { get; private set; } = new();
         /// <summary>Items of all containers, concatenated.</summary>
         public List<Node> Root { get; private set; } = new();
+        /// <summary>Header fields (first container) and the save metadata.</summary>
+        public AcmHeader Header { get; private set; } = new();
+        /// <summary>Typed game data of a game save (and the replay data of the account save); null for the options save.</summary>
+        public AcmGameData? Game { get; private set; }
+        /// <summary>Typed options of an options save; null otherwise.</summary>
+        public AcmOptionsData? Options { get; private set; }
 
         public static AcmSaveFile Load(string path) => Parse(File.ReadAllBytes(path));
 
@@ -77,6 +83,9 @@ namespace AcSaveLib.Games.Acm
                 var items = PropertyReader.Parse(c, ItemsStart, c.Length, false, true);
                 r.ContainerRoots.Add(items); r.Root.AddRange(items);
             }
+            r.Header = AcmHeader.From(r.Root);
+            if (r.Header.IsOptions) r.Options = AcmOptionsData.From(r.Root);
+            else r.Game = AcmGameData.From(r.Root);
             return r;
         }
     }

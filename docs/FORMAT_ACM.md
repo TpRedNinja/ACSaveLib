@@ -1,6 +1,6 @@
 # Assassin's Creed Mirage (PC) save format
 
-Reader: `Games/Acm/AcmSaveFile.cs` (read-only: key recovery, decryption, decompression, property stream), CLI verb `acm <file> summary|tree [depth] [name]|flat|unknown`. There are no typed models yet; every field is reachable through `tree` and `flat`.
+Reader: `Games/Acm/AcmSaveFile.cs` (read-only: key recovery, decryption, decompression, property stream, typed models), typed models in `AcmHeader.cs`, `AcmModels.cs`, `AcmProgressionModels.cs`, `AcmOptionsModels.cs` (see `docs/FIELDS_ACM.md`), CLI verb `acm <file> summary|tree [depth] [name]|flat|unknown`. There are no typed models yet; every field is reachable through `tree` and `flat`.
 
 ## Files
 - Fourteen saves read, from the game's Ubisoft `savegames\<account id>\6100` folder: `ACMirage[AutoSave01..05].save`, `ACMirage[ManualSave01..07].save`, `ACMirage[Options].save`, `ACMirage[AccountSave01].save`. [confirmed]

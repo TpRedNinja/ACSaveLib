@@ -18,6 +18,22 @@ public static class AcmCli
                 Console.WriteLine($"header id: {save.HeaderId}");
                 Console.WriteLine($"key:   {BitConverter.ToString(save.Key)}");
                 Console.WriteLine($"containers: {save.Containers.Count} [{string.Join(", ", save.Containers.Select(c => c.Length))}]");
+                var h = save.Header;
+                Console.WriteLine($"header: version {h.Version}, modified {h.FileModifiedTime} ({DateTimeOffset.FromUnixTimeSeconds(h.FileModifiedTime):u}), options {h.IsOptions}, DLC {h.DlcDependencies.Count}");
+                if (save.Game is { } gr && gr.ReplayMissions.Count > 0) Console.WriteLine($"replay missions: {gr.ReplayMissions.Count} ({gr.ReplayMissions.Count(m => m.IsCompleted)} completed), challenges: {gr.ReplayChallenges.Count}");
+                if (save.Game is { } g && g.HasGameData)
+                {
+                    Console.WriteLine($"meta: level {h.PlayerLevel}, power {h.PlayerPower}, time played {h.TimePlayed}, global {h.GlobalTimePlayed}, difficulty {h.DifficultyMode}, location line {h.Location.OasisLineId}");
+                    Console.WriteLine($"iteration {g.PlaythroughIteration}, kills {g.KillCount}, conflicts {g.ConflictCount}, permadeath {g.IsPermaDeathSave}");
+                    Console.WriteLine($"accomplishments: {g.Accomplishments.Count} ({g.Accomplishments.Count(a => a.Completed)} completed)");
+                    Console.WriteLine($"territories: {g.Territories.Count} ({g.Territories.Count(t => t.Discovered)} discovered), locations: {g.Locations.Count}, RHPs: {g.RhpCount}, intels: {g.IntelCount}");
+                    Console.WriteLine($"quests: {g.QuestOperators.Count} ({g.QuestOperators.Count(q => q.Status == 4)} completed)");
+                    Console.WriteLine($"progression: power {g.Progression.ProgressionPower}, characters {g.Progression.Characters.Count}, collected items {g.Progression.CollectedItems.Count}");
+                    foreach (var c in g.Progression.Characters)
+                        Console.WriteLine($"  character {c.Character:X}: skills {c.AcquiredSkills.Count}, points {c.AcquiredSkillPoints}, inventory {c.Inventory.Count}, max life {c.MaxLife}, xp {c.Xp}");
+                }
+                if (save.Options is { } o)
+                    Console.WriteLine($"options: subtitles {o.DisplaySubtitles}, master {o.MasterVolume}, music {o.MusicVolume}, brightness {o.Brightness}, hdr {o.EnableHdr}, difficulty {o.DifficultyMode}");
                 break;
             case "tree":
             {
