@@ -3591,3 +3591,7 @@ PeriodicContinuousModifierProgressTime
 RequestSaveDataList
 Property_0xAED62872
 Property_0xDF18907A
+InteractableSaveDataList
+RemainingPersistencyTime
+SpawningBehavior
+Property_0x14C0E207
