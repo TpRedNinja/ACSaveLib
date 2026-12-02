@@ -49,6 +49,10 @@ namespace AcSaveLib.Games.Acsh
         public AcshQuestSystem Quests => AcshQuestSystem.From(new Props(Root));
         public AcshExploration Exploration => AcshExploration.From(new Props(Root));
         public AcshProgression Progression => AcshProgression.From(new Props(Root));
+        /// <summary>Accomplishments, statistics, notoriety, season, smuggling and world logic completion (game saves).</summary>
+        public AcshGameData GameData => AcshGameData.From(Root);
+        /// <summary>Typed options (options save).</summary>
+        public AcshOptionsData Options => AcshOptionsData.From(Root);
 
         public static AcshSaveFile Load(string path) => Parse(File.ReadAllBytes(path));
 

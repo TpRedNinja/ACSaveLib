@@ -25,6 +25,16 @@ public static class AcshCli
                     Console.WriteLine($"territories: {ex.Territories.Count}  locations: {ex.Locations.Count} (completed {ex.CompletedLocations})");
                     Console.WriteLine($"characters: {pr.Characters.Count}  current 0x{pr.CurrentCharacter:x}");
                     foreach (var c in pr.Characters) Console.WriteLine($"  0x{c.Character:x}: items {c.Items.Count}+{c.GainedItems.Count} skills {c.AcquiredSkills.Count} points {c.AcquiredSkillPoints} loadout {c.Loadout.Count}");
+                    var g = save.GameData;
+                    Console.WriteLine($"accomplishments: {g.Accomplishments.Count} (completed {g.Accomplishments.Count(a => a.Completed)})  notoriety entries: {g.Notoriety.Count}  smuggling: {g.Smuggling.Count}");
+                    Console.WriteLine($"season: 0x{g.Season:x} progression {g.SeasonProgression}  mode {g.SeasonProgressionMode}  world logic objects: {g.WorldLogicCompletions.Sum(w => w.CompletedObjects.Count)}  icons: {g.IconOwners.Count}");
+                    Console.WriteLine($"distance: {g.Statistics.PlayerCumulatedDistance}  ran {g.Statistics.PlayerRanCumulatedDistance}  rode {g.Statistics.PlayerRodeCumulatedDistance}  swam {g.Statistics.PlayerSwamCumulatedDistance}");
+                }
+                else
+                {
+                    var o = save.Options;
+                    Console.WriteLine($"option values: {o.OptionValueCount}  accomplishments: {o.Accomplishments.Count}  unlocked dlc ids: {string.Join(",", o.UnlockedDlcIds)}");
+                    Console.WriteLine($"boot flow: video {o.LastSeenVideoVersion}  first time done {o.FirstTimeUserExperienceDone}  prologue done {o.NarrativePrologueDone}");
                 }
                 var h = save.Header;
                 Console.WriteLine($"options: {h.IsOptions}  build: {h.BuildVersion}  modified: {DateTimeOffset.FromUnixTimeSeconds(h.FileModifiedTime):u}");

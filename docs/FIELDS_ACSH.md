@@ -1,6 +1,6 @@
 # Assassin's Creed Shadows fields
 
-Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `.Exploration`, `.Progression`). Everything else stays in `AcshSaveFile.Root` (`acsh <file> tree|flat`). Format and names: `docs/FORMAT_ACSH.md`.
+Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `.Exploration`, `.Progression`, `.GameData`, `.Options`). Everything else stays in `AcshSaveFile.Root` (`acsh <file> tree|flat`). Format and names: `docs/FORMAT_ACSH.md`.
 
 ## Header (`AcshHeader`)
 - Fields: `FileModifiedTime` (Unix seconds, UTC; matches the file time of each save), `Platform`, `BuildVersion` (`Code`, `Data`, `Version` 11 or 15, `VersionString`), `IsOptions`, `World`, `CanChangePortal`, `IsFullInstallationRequired`, `IsEligibleForNewGamePlus`, `TimePlayed`, `GlobalTimePlayed`, `Playthrough` (`CurrentIteration`, `TotalSaveCount`, `BuildHistory`), `DLCDependencies`, `CurrentChapter`, `PlayerLevel`, `PlayerPower`, `DifficultyMode` (enum), `KnowledgeLevel`, `LocationValue`, `TrackedQuestValue`, `AppPlayTimes`. [confirmed]
@@ -29,8 +29,21 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 ## Options
 - The options save has `PlayerOptionsSaveData`-style objects; the option list is `48071ad4/PropertyValues[]` with `55345fc6` (option id hash) and `721754d3` (value), 380 entries. Not typed; names unknown. [guess]
 
+## Game data (`AcshGameData`, `AcshGameModels.cs`)
+- `Accomplishments`: `AccomplishmentManagerData.AccomplishmentEntries` (`ObjectID`, `Inactive`, `Completed`, `CurrentCount`, `MonitorEntries`); 704 entries in `ManualSave01`, 95 completed. [confirmed]
+- `Statistics`: `GameStatsManagerSaveData` cumulated distances (total, swam, rode, ran, sled, swam on horse), eagle time, breakables, `TimePlayed` 48190, `ShotTerritories`; units of the distances are not verified. [confirmed]
+- `Notoriety`: `NotorietySystemSaveData.NotorietySaveData` (59 entries: `Notoriety` handle, `CurrentNotorietyValue`, `CurrentNotorietyState` enum, three timestamps). [confirmed]
+- `Season`, `SeasonProgression` (float, 0.285542 in `ManualSave01`, as in the viewer) and `ProgressionMode` (0 = Play). [confirmed]
+- `Smuggling`: `SmugglingSystemSaveData.SmugglingSaveData` (`StockpileEntityID`, `SmugglingType`, `RewardDefinitions`); the `SmugglingType` data driven enum is not typed. [confirmed]
+- `WorldLogicCompletions`: `UniverseSaveData.WorldSaveDataList[n].CompletedObjectSaveDataList` (`CompletedObjectID`, `CompletedObjectProgressTime`); 18 objects in the first world of `ManualSave01`. [confirmed]
+- `PrimaryStoreItemCount`, `SecondaryStoreItemCount` (online store inventories) and `IconOwners` (packed object ids, 1323 in `ManualSave01`). [confirmed]
+
+## Options (`AcshOptionsData`, `AcshOptionsModels.cs`)
+- Options save only: boot flow flags (`LastSeenVideoVersion`, `FirstTimeUserExperienceDone`, `NarrativePrologueDone`), Ubisoft Connect and store profile values, `OnlineUnlocks`, `StoreSaveData` counts, `SecondaryStoreProfileSaveData`, the 380 `OptionsSaveData.PropertyValues` option ids (counted and listed, values not typed), `CustomizeControlData` (an XML string of control options), `DLCLockingSaveData.UnlockedIDs` and the 2 accomplishment entries. [confirmed]
+- The reader decodes `UnlockedIDs` as 49 and 77 (two bytes); ACViewer shows two U32 entries 12544 and 19712 for the same bytes, so the id width is not verified. [guess]
+
 ## Not typed
-- Accomplishments, statistics, settlement, community members, ally/associate data, universe and world data stay in the node tree.
+- Settlement, community members, ally/associate data, encyclopedia and the other universe and world data stay in the node tree.
 
 ## Unnamed keys
 17 distinct keys over the seven saves (not counting the keys `00000016`, `00000019` and `0000002d`, which are raw blobs inside variable values and are not named), with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
@@ -53,4 +66,4 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `d2f94d03` | 1 | `(only in other saves)` |
 | `d40731c4` | 1 | `(only in other saves)` |
 | `de7722a5` | 1 | `(only in other saves)` |
-| `fe5efc6c` | 1 | `(only in other saves)` |
+| `fe5efc6c` | 1 | `/fe5efc6c[0]` (options save, array of 3 `ModifierSetterContainerPhotoModeItemSetting`) |
