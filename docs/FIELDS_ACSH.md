@@ -33,7 +33,7 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 - Accomplishments, statistics, settlement, community members, ally/associate data, universe and world data stay in the node tree.
 
 ## Unnamed keys
-96 distinct keys over the seven saves, with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
+92 distinct keys over the seven saves, with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
 
 | key | count | example path |
 | --- | --- | --- |
@@ -55,7 +55,6 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `3fd5ddda` | 1 | `/ExplorationWorldSaveData[0]/ExplorationSaveData[1]/3fd5ddda = packed[0]` |
 | `41a2a906` | 1 | `/41a2a906/Entities[0]/Entity = 2289612697422` |
 | `468d57a2` | 18 | `/UniverseSaveData/WorldSaveDataList[0]/CompletedObjectSaveDataList[0]/468d57a2 = 2178804098294` |
-| `46f776bd` | 3311 | `/SettlementManagerSaveData/SettlementManagerDatas[0]/ElementsSaveData[0]/ElementFallbackSaveData/46f776bd = 10` |
 | `4719c88c` | 229 | `/UIEncyclopediaSaveData/ItemsSaveData[0]/6fb2825d[0]/4719c88c = 0` |
 | `47c55cff` | 41 | `/UniverseSaveData/WorldSaveDataList[0]/RuntimeSaveDataList[0]/47c55cff = 0` |
 | `48071ad4` | 1 | `/48071ad4/PropertyValues[0]/55345fc6 = 3891440868` |
@@ -63,10 +62,8 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `48477ca4` | 42 | `/UniverseSaveData/WorldSaveDataList[0]/InstanceSaveDataList[0]/ExtraSaveData/48477ca4 = packed[0]` |
 | `487f52aa` | 1 | `/Playthrough/487f52aa = 0` |
 | `493c2b8f` | 8 | `/UniverseSaveData/WorldSaveDataList[0]/ContextContainerSaveDataList[0]/6fb74772[0]/493c2b8f = 0` |
-| `49438e57` | 3439 | `/SettlementManagerSaveData/SettlementManagerDatas[0]/ElementsSaveData[0]/49438e57 = 4` |
 | `4a50ff1d` | 7 | `/AllyAssociateSaveDataArray[0]/4a50ff1d = 15034129468815835137` |
 | `4a78f412` | 1 | `/4a78f412 = 0` |
-| `4b0f86be` | 1 | `/SettlementManagerSaveData/4b0f86be = 3562` |
 | `4bae58a9` | 1 | `/4bae58a9/OasisLineID = 12438107875066500908` |
 | `4c870b14` | 1 | `/SaveData/4c870b14/RegisteredIcons = packed[72]` |
 | `4dbc7768` | 2 | `(only in other saves)` |
@@ -87,7 +84,6 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `62a7f9cb` | 3 | `/ProgressionSaveData/Data[1]/ProgressionData/ChildrenData[0]/Entries[0]/62a7f9cb = 2352614206968` |
 | `62f6ac22` | 1 | `(only in other saves)` |
 | `64ddff21` | 1 | `/SlotSaveData/SlotsEntrySaveDataArray[0]/64ddff21 = 3375639258` |
-| `661558d4` | 4 | `/SettlementManagerSaveData/SettlementManagerDatas[0]/661558d4 = 2172252680182` |
 | `670a2b66` | 42 | `/UniverseSaveData/WorldSaveDataList[0]/InstanceSaveDataList[0]/ReservationData/670a2b66 = 18127506039430447104` |
 | `68f6b550` | 1 | `/68f6b550 = 1` |
 | `69735ecb` | 1 | `(only in other saves)` |

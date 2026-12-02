@@ -3565,3 +3565,7 @@ EphemeralWorldSaveData
 PlayerDeedSaveData
 SumiESaveData
 ULCSaveData
+UIDGenerator
+GridLength
+AssociatedManagerData
+CurrentLevelIdx
