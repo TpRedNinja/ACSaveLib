@@ -3038,3 +3038,26 @@ RogueLikeZoneSpecificTrackedData
 QuestActivitySaveData
 QuestTransportObjectiveSaveData
 UIMenuQuestLogCategorySaveData
+
+# Valhalla (names found by CRC32 of words combined from the exe's strings and the other names; the first 6 match a class name in ACValhalla.exe and the position; likely)
+GameFlowSaveData
+TrackerSaveData
+ZoneSpecificData
+RetrievedAbilities
+RetrievedItems
+ContainerType
+
+# Valhalla (same search; fit the position but no source string or viewer row; guess)
+CurrentZone
+RunSeed
+DifficultyBackup
+CurrentRunData
+CurrentSessionData
+SessionHistory
+SessionTrackers
+RunHistory
+CompletedEncounters
+EncounterRewards
+ObjectIDs
+TotalDeaths
+Cooldown
