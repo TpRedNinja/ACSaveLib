@@ -3569,3 +3569,6 @@ UIDGenerator
 GridLength
 AssociatedManagerData
 CurrentLevelIdx
+Modificators
+DefinitionObjectID
+Property_0x6AAC8540

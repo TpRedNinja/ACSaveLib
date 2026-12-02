@@ -33,7 +33,7 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 - Accomplishments, statistics, settlement, community members, ally/associate data, universe and world data stay in the node tree.
 
 ## Unnamed keys
-92 distinct keys over the seven saves, with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
+89 distinct keys over the seven saves, with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
 
 | key | count | example path |
 | --- | --- | --- |
@@ -55,7 +55,6 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `3fd5ddda` | 1 | `/ExplorationWorldSaveData[0]/ExplorationSaveData[1]/3fd5ddda = packed[0]` |
 | `41a2a906` | 1 | `/41a2a906/Entities[0]/Entity = 2289612697422` |
 | `468d57a2` | 18 | `/UniverseSaveData/WorldSaveDataList[0]/CompletedObjectSaveDataList[0]/468d57a2 = 2178804098294` |
-| `4719c88c` | 229 | `/UIEncyclopediaSaveData/ItemsSaveData[0]/6fb2825d[0]/4719c88c = 0` |
 | `47c55cff` | 41 | `/UniverseSaveData/WorldSaveDataList[0]/RuntimeSaveDataList[0]/47c55cff = 0` |
 | `48071ad4` | 1 | `/48071ad4/PropertyValues[0]/55345fc6 = 3891440868` |
 | `480ac0dd` | 1 | `/SaveData/480ac0dd = 1842962400` |
@@ -89,14 +88,12 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `69735ecb` | 1 | `(only in other saves)` |
 | `6a613a22` | 83 | `/UniverseSaveData/WorldSaveDataList[0]/InstanceSaveDataList[0]/6a613a22 = 46` |
 | `6a7b943e` | 1 | `(only in other saves)` |
-| `6aac8540` | 1033 | `/CommunitySaveData/UniqueMembers[0]/6aac8540 = 0` |
 | `6bc91322` | 2 | `/4934c2a2/ULCsSaveData[0]/6bc91322[0]/ObjectID = 2240850728508` |
 | `6c057fd7` | 114 | `(only in other saves)` |
 | `6c0aa0f8` | 666 | `/AllyExplorationWorldSaveDataArray[0]/AllyExplorationSaveDataArray[0]/OpportunitySaveDataArray[0]/6c0aa0f8 = 0` |
 | `6d0e8278` | 1 | `/6d0e8278 = 0` |
 | `6e4543b6` | 1 | `(only in other saves)` |
 | `6ec6c1d7` | 8 | `/QuestSystemSaveData/QuestSaveData[3]/QuestObjectives[4]/6ec6c1d7 = 0` |
-| `6fb2825d` | 173 | `/UIEncyclopediaSaveData/ItemsSaveData[0]/6fb2825d[0]/4719c88c = 0` |
 | `6fb74772` | 12 | `/UniverseSaveData/WorldSaveDataList[0]/ContextContainerSaveDataList[0]/6fb74772[0]/Tag = raw 37` |
 | `700f307f` | 1 | `/700f307f = raw 29` |
 | `70c52007` | 186 | `/SaveEntries[0]/ProceduralQuestSaveData/AdditionalSaveData[0]/QuestUISaveData/QuestObjectives[0]/70c52007 = 0` |
