@@ -2941,3 +2941,5 @@ ItemLevel
 
 # Valhalla (ACViewer screenshot of AssassinSaveGameData, AIObjectListSaveDatas)
 StackingStonesSaveData
+EntityObjectID
+LastCompleteLayers
