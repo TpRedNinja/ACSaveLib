@@ -11,7 +11,7 @@ Typed models in `src/AcSaveLib/Games/Acv/` (`AcvSaveFile.Header`, `.Game`, `.Opt
 
 ## Game data (`AcvGameData`)
 - `AccomplishmentManagerData.AccomplishmentEntries`: `ObjectID`, `Inactive`, `Completed`, `CurrentCount`; 305 entries (72 completed in `ManualSave01`). [likely]
-- `ExplorationSaveData`: `Territories` (71; `Territory`, `Allegiance`, `Discovered`, `ProgressState`, `Completions`), `Locations` (1542 in `ManualSave01`; `Location`, `State`, `Activities`, `Trust`), `RHPs` (63), `Intels` (1671; counted only). [likely]
+- `ExplorationSaveData`: `Territories` (71; `Territory`, `Allegiance`, `Discovered`, `ProgressState`, `Completions`), `Locations` (1542 in `ManualSave01`; `Location`, `State`, `Activities`, `Trust`), `RHPs` (63; `RHPEntity`, `Synchronized`, `KnownTerritoryCompletionsSynced`), `Intels` (1671; `Entity`, `EntityPosition` as raw bytes). [likely]
 - `QuestSystemSaveData`: `QuestFlowSaveData[].QuestOperators` (774 in `ManualSave01`; `QuestOperator`, `QuestSaveData.Quest`, `Status` enum with 4 = Completed, `IsNew`, `StartTimeStamp`, `CelebratedTimeStamp`), `CurrentQuest`, `CurrentQuestFlow`, `LastCompletedQuest`. 231 operators have status 4 in `ManualSave01`. [likely]
 - `SettlementManagerSaveData.AreasSaveData`: 24 entries of `Area`, `Data`, `StructureSlotsSaveData` and `CosmeticSlotsSaveData`. [likely]
 - `CrewManagerSaveData.Units`: 23 `CrewUnitSaveData` entries of `UnitData`, `DefaultRole`, `RiverRaidRole`, `IsRecruited`, `IsNew`, `UniqueID`, `Username`, `CustomziationData`, `ProfileID`, `ExpGameModes`, `LoyaltyValue` (50 in the entries read). [likely]
@@ -27,3 +27,4 @@ Typed models in `src/AcSaveLib/Games/Acv/` (`AcvSaveFile.Header`, `.Game`, `.Opt
 
 ## Not typed
 - Everything else stays in the node tree; 40 distinct keys are unnamed in the ten game saves (34 property names and 6 tiny value keys).
+- Typed models: quests in `AcvQuestModels.cs` (`AcvQuestSystem`, `AcvQuestOperator` with completed and in-progress checkpoint counts), collectibles in `AcvCollectibleModels.cs` (`AcvExploration`: territories with each completion and its exploration state, locations with activities, intels with entity and raw position, RHPs; `AcvCollectedItem`). [confirmed]

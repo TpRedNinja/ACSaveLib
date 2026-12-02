@@ -11,7 +11,7 @@ Typed models in `src/AcSaveLib/Games/Acm/` (`AcmSaveFile.Header`, `.Game`, `.Opt
 
 ## Game data (`AcmGameData`)
 - `AccomplishmentManagerData.AccomplishmentEntries`: `ObjectID`, `Inactive`, `Completed`, `CurrentCount`; 156 entries in `ManualSave` saves, 182 in `AutoSave` saves. [confirmed]
-- `ExplorationSaveData`: `Territories` (`Territory`, `Allegiance`, `Discovered`, `ProgressState`, `Completions` of `CompletionObject` and `ExplorationState`), `Locations` (`Location`, `State`, `Activities`, `Trust`), `RHPs`, `Intels` (counted only). [confirmed]
+- `ExplorationSaveData`: `Territories` (`Territory`, `Allegiance`, `Discovered`, `ProgressState`, `Completions` of `CompletionObject` and `ExplorationState`), `Locations` (`Location`, `State`, `Activities`, `Trust`), `RHPs` (`RHPEntity`, `Synchronized`, `KnownTerritoryCompletionsSynced`), `Intels` (`Entity`, `EntityPosition` as raw bytes). [confirmed]
 - `QuestSystemSaveData`: `QuestFlowSaveData[].QuestOperators` (`QuestOperator`, `QuestSaveData.Quest`, `Status` enum with 4 = Completed, `IsNew`, `StartTimeStamp`, `CelebratedTimeStamp`), `CurrentQuest`, `CurrentQuestFlow`, `LastCompletedQuest`. [confirmed]
 - `CustomDifficultySettings`: 11 enum settings (`BrushWithDeathTimingSetting`, `BrushWithDeathDurationSetting`, `DetectionEscape`, `DetectionWhileAiming`, `NPCDamageModifierSetting`, `PlayerDamageModifierSetting`, `HealRationRatioSetting`, `AdrenalineRationRatioSetting`, `ParryTimingWindowSetting`, `PerfectDodgeTimingSetting`, `PerfectDodgeDurationSetting`), stored as the low 32 bits. [confirmed]
 - `MeteorBoostSaveData` (`IsActive`, `IsApplied`) and `MeteorBoostSaveData2.StatsBoostingSkillLevel`; `SkipPrologue`, `SaveDataMergeDone`, `DLCPlaythroughSaveData.DLCPlaythroughStatus`. [confirmed]
@@ -30,3 +30,4 @@ Typed models in `src/AcSaveLib/Games/Acm/` (`AcmSaveFile.Header`, `.Game`, `.Opt
 
 ## Not typed
 - Everything else stays in the node tree; 47 distinct keys are unnamed.
+- Typed models: quests in `AcmQuestModels.cs` (`AcmQuestSystem`, `AcmQuestOperator` with completed and in-progress checkpoint counts), collectibles in `AcmCollectibleModels.cs` (`AcmExploration`: territories with each completion and its exploration state, locations with activities, intels with entity and raw position, RHPs; `AcmCollectedItem`). [confirmed]

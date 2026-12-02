@@ -72,17 +72,6 @@ namespace AcSaveLib.Games.Acv
         public uint AdrenalinPoints { get; init; }
     }
 
-    /// <summary>An InventoryItemData entry (collectable bookkeeping per item).</summary>
-    public sealed class AcvCollectedItem
-    {
-        public ulong Item { get; init; }
-        public bool New { get; init; }
-        public bool Acknowledged { get; init; }
-        public bool AlreadyPossessed { get; init; }
-        /// <summary>Low 32 bits of the CollectableState enum.</summary>
-        public uint CollectableState { get; init; }
-    }
-
     /// <summary>ProgressionSaveData.</summary>
     public sealed class AcvProgression
     {

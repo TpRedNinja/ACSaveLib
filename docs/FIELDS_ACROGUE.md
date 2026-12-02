@@ -4,7 +4,8 @@ Layout, key and containers are in `FORMAT_ACROGUE.md`. The reader is `Games/Acro
 
 ## Game save, main container
 - Top-level items: ContextID, NarrativeMissionHistory, SideMissionHistory, CurrentMission, World, PlayerPortal, AnimusDatabaseData, MapIconData, MapFogData, MessagingDatabaseData, UITutorialData, PresentEmailsData, PresentRewardSaveData, AccomplishmentManagerData, GameStatsSaveData, CommunityChallengeSaveData, PlayerProgSaveData, SnapshotPlayerProgSaveData, SnapshotPlayerProgressionDelta, FleetSaveGameData, plus unnamed items. [confirmed on the 100% save]
-- Same object names as Black Flag; the models are separate copies of the Black Flag layout. Not present in Rogue: `IsFirstGameCompletedBocce`, `OnlineMissionIDs`, `QuestItemsCollectedAmounts`. [confirmed on the 100% save]
+- Same object names as Black Flag; the models are separate copies of the Black Flag layout. Not present in Rogue: `IsFirstGameCompletedBocce`, `OnlineMissionIDs`. [confirmed on the 100% save]
+- `QuestItemsCollectedAmounts` is present (an empty packed array) in `PlayerProgSaveData` and `SnapshotPlayerProgSaveData` of 4 of the 6 any% starter saves and is read into `PlayerProgression.QuestItemsCollectedAmounts`. [confirmed]
 - The 100% save reads as: Narrative 16 groups, 69 missions, 69 completed; Side 27 groups, 312 missions, 268 completed; 1293 accomplishment entries (1150 completed); 475 stat entries; 230 Animus entries; 25 captured boats; money 5163944. [confirmed against the file, not against a viewer]
 
 ## Fleet (Rogue only)

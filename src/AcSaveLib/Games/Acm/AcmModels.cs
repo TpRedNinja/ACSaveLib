@@ -11,54 +11,6 @@ namespace AcSaveLib.Games.Acm
         public uint CurrentCount { get; init; }
     }
 
-    public sealed class AcmTerritory
-    {
-        public ulong Territory { get; init; }
-        public ulong Allegiance { get; init; }
-        public bool Discovered { get; init; }
-        public ulong ProgressState { get; init; }
-        /// <summary>Number of TerritoryCompletionSaveData entries; each holds a CompletionObject and an ExplorationState enum.</summary>
-        public int CompletionCount { get; init; }
-        public int CompletedCount { get; init; }
-    }
-
-    public sealed class AcmLocation
-    {
-        public ulong Location { get; init; }
-        /// <summary>Low 32 bits of the LocationSaveData State enum.</summary>
-        public uint State { get; init; }
-        public int ActivityCount { get; init; }
-        public uint Trust { get; init; }
-    }
-
-    /// <summary>One entry of QuestFlowSaveData.QuestOperators.</summary>
-    public sealed class AcmQuestOperator
-    {
-        public ulong QuestOperator { get; init; }
-        public ulong Quest { get; init; }
-        /// <summary>Low 32 bits of the QuestStatus enum (4 = Completed).</summary>
-        public uint Status { get; init; }
-        public bool IsNew { get; init; }
-        public uint StartTimeStamp { get; init; }
-        public uint CelebratedTimeStamp { get; init; }
-    }
-
-    /// <summary>The ReplayMissionSaveData block of the account save: replayable missions and their challenges.</summary>
-    public sealed class AcmReplayMission
-    {
-        public ulong QuestId { get; init; }
-        public bool IsCompleted { get; init; }
-        public bool IsNew { get; init; }
-        public uint TryCount { get; init; }
-    }
-
-    public sealed class AcmReplayChallenge
-    {
-        public ulong MissionId { get; init; }
-        public ulong ChallengeId { get; init; }
-        public bool IsCompleted { get; init; }
-    }
-
     /// <summary>Typed view of the named top-level fields of a Mirage game save. Fields that are not typed stay in <see cref="AcmSaveFile.Root"/>.</summary>
     public sealed class AcmGameData
     {
@@ -75,6 +27,8 @@ namespace AcSaveLib.Games.Acm
         public int RhpCount { get; private set; }
         public List<AcmLocation> Locations { get; private set; } = new();
         public int IntelCount { get; private set; }
+        public List<AcmIntel> Intels { get; private set; } = new();
+        public List<AcmRhp> Rhps { get; private set; } = new();
         public AcmProgression Progression { get; private set; } = new();
         public List<AcmQuestOperator> QuestOperators { get; private set; } = new();
         public ulong CurrentQuest { get; private set; }
@@ -116,26 +70,14 @@ namespace AcSaveLib.Games.Acm
                             r.Accomplishments.Add(new AcmAccomplishment { ObjectId = e.U64("ObjectID"), Inactive = e.Bool("Inactive"), Completed = e.Bool("Completed"), CurrentCount = e.U32("CurrentCount") });
                         break;
                     case "ExplorationSaveData" when n.Kind == NodeKind.Object:
-                        foreach (var e in p.Elements("Territories"))
-                        {
-                            int done = 0, total = 0;
-                            var t = e.Get("Completions");
-                            if (t != null) foreach (var c in t.Elements) { total++; if ((new Props(c.Children).Enum("ExplorationState")) == 7) done++; }
-                            r.Territories.Add(new AcmTerritory { Territory = e.U64("Territory"), Allegiance = e.U64("Allegiance"), Discovered = e.Bool("Discovered"), ProgressState = e.U64("ProgressState"), CompletionCount = total, CompletedCount = done });
-                        }
-                        r.RhpCount = p.ElementCount("RHPs"); r.IntelCount = p.ElementCount("Intels");
-                        foreach (var e in p.Elements("Locations"))
-                            r.Locations.Add(new AcmLocation { Location = e.U64("Location"), State = e.Enum("State"), ActivityCount = e.ElementCount("Activities"), Trust = e.U32("Trust") });
+                        var ex = AcmExploration.From(p);
+                        r.Territories = ex.Territories; r.Locations = ex.Locations; r.Intels = ex.Intels; r.Rhps = ex.Rhps;
+                        r.RhpCount = ex.Rhps.Count; r.IntelCount = ex.Intels.Count;
                         break;
                     case "ProgressionSaveData": r.Progression = AcmProgression.From(n); break;
                     case "QuestSystemSaveData" when n.Kind == NodeKind.Object:
-                        r.CurrentQuest = p.U64("CurrentQuest"); r.CurrentQuestFlow = p.U64("CurrentQuestFlow"); r.LastCompletedQuest = p.U64("LastCompletedQuest");
-                        foreach (var f in p.Elements("QuestFlowSaveData"))
-                            foreach (var o in f.Elements("QuestOperators"))
-                            {
-                                var q = o.Obj("QuestSaveData");
-                                r.QuestOperators.Add(new AcmQuestOperator { QuestOperator = o.U64("QuestOperator"), Quest = q.U64("Quest"), Status = q.Enum("Status"), IsNew = q.Bool("IsNew"), StartTimeStamp = q.U32("StartTimeStamp"), CelebratedTimeStamp = q.U32("CelebratedTimeStamp") });
-                            }
+                        var qs = AcmQuestSystem.From(p);
+                        r.CurrentQuest = qs.CurrentQuest; r.CurrentQuestFlow = qs.CurrentQuestFlow; r.LastCompletedQuest = qs.LastCompletedQuest; r.QuestOperators = qs.QuestOperators;
                         break;
                     case "CustomDifficultySettings":
                         foreach (var name in DifficultyNames) r.CustomDifficulty[name] = p.Enum(name);
