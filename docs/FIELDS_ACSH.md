@@ -33,28 +33,23 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 - Accomplishments, statistics, settlement, community members, ally/associate data, universe and world data stay in the node tree.
 
 ## Unnamed keys
-25 distinct keys over the seven saves (not counting the keys `00000016`, `00000019` and `0000002d`, which are raw blobs inside variable values and are not named), with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
+20 distinct keys over the seven saves (not counting the keys `00000016`, `00000019` and `0000002d`, which are raw blobs inside variable values and are not named), with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
 
 | key | count | example path |
 | --- | --- | --- |
 | `01646901` | 1 | `(only in other saves)` |
 | `057508c7` | 5 | `/be9e6a5e[0]/057508c7 = 1295788368` |
-| `280c79bb` | 1 | `/280c79bb = 0` |
 | `2ad5378e` | 1 | `(only in other saves)` |
 | `38b42fdb` | 1 | `(only in other saves)` |
 | `39322ef4` | 1 | `(only in other saves)` |
 | `3c605486` | 1 | `(only in other saves)` |
 | `480ac0dd` | 1 | `/SaveData/480ac0dd = 1842962400` |
-| `4a78f412` | 1 | `/4a78f412 = 0` |
 | `54b6fad7` | 1 | `/SaveData/54b6fad7 = 1` |
 | `59caf086` | 1 | `(only in other saves)` |
-| `68f6b550` | 1 | `/68f6b550 = 1` |
 | `69735ecb` | 1 | `(only in other saves)` |
 | `6c057fd7` | 114 | `(only in other saves)` |
 | `6d0e8278` | 1 | `/6d0e8278 = 0` |
-| `7cf77b6d` | 1 | `/7cf77b6d = 0` |
 | `85e523d4` | 1 | `/85e523d4 = 18446744073709551615` |
-| `88146f1d` | 1 | `/88146f1d = 5822195221928083457` |
 | `9a103e27` | 5 | `/be9e6a5e[0]/9a103e27 = 2226923763314` |
 | `ba791feb` | 1 | `/SaveData/ba791feb = packed[2]` |
 | `be9e6a5e` | 1 | `/be9e6a5e[0]/9a103e27 = 2226923763314` |

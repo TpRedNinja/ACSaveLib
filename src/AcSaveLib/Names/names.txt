@@ -3633,3 +3633,8 @@ NotorietyOperationSaveDataArray
 Property_0x559E8867
 StockpileEntityID
 CompletedObjectID
+Property_0x88146F1D
+Property_0x7CF77B6D
+Property_0x280C79BB
+FirstTimeUserExperienceDone
+UbisoftConnectWelcomeDone
