@@ -2943,3 +2943,8 @@ ItemLevel
 StackingStonesSaveData
 EntityObjectID
 LastCompleteLayers
+
+# Valhalla (ACViewer screenshots of AssassinSaveGameData, InquiryManagerSaveData and QuestActivitiesSaveData)
+ClueWasKnown
+ClueWasFound
+QuestInstantiationHandle
