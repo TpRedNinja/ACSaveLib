@@ -3572,3 +3572,9 @@ CurrentLevelIdx
 Modificators
 DefinitionObjectID
 Property_0x6AAC8540
+OptionsSaveGameData
+ScoutCount
+SurfacingMode
+SurfacingType
+WasQueuedInCurrentRefresh
+Property_0xCCFC4148
