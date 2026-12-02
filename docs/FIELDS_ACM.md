@@ -30,4 +30,4 @@ Typed models in `src/AcSaveLib/Games/Acm/` (`AcmSaveFile.Header`, `.Game`, `.Opt
 
 ## Not typed
 - Everything else stays in the node tree; 47 distinct keys are unnamed.
-- Typed models: quests in `AcmQuestModels.cs` (`AcmQuestSystem`, `AcmQuestOperator` with completed and in-progress checkpoint counts), collectibles in `AcmCollectibleModels.cs` (`AcmExploration`: territories with each completion and its exploration state, locations with activities, intels with entity and raw position, RHPs; `AcmCollectedItem`). [confirmed]
+- Typed models: quests in `AcmQuestModels.cs` (`AcmQuestSystem`, `AcmQuestOperator` with completed and in-progress checkpoint counts), collectibles in `AcmCollectibleModels.cs` (`AcmExploration`: territories with each completion and its exploration state, locations with activities, intels with entity and raw position, RHPs). The `InventoryItemDataList` entries are `AcmCollectedItem` in `AcmProgressionModels.cs`. [confirmed]

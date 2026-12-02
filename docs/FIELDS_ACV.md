@@ -19,6 +19,7 @@ Typed models in `src/AcSaveLib/Games/Acv/` (`AcvSaveFile.Header`, `.Game`, `.Opt
 
 ## Progression (`AcvProgression`)
 - `ProgressionSaveData`: `InventoryItemDataRepository.InventoryItemDataList` (1661 in `ManualSave01`), `ProgressionCharacterData` (3 entries), `DataInitialized`, `InventoryItemUnicityCounter`, `ProgressionPower` (537), `ProgressionCharacter`, `CurrentCharacter`. [likely]
+- ACViewer shows `InventoryItemDataRepository.InventoryItemDataList` (3203 entries in `ManualSave01_1`) as `InventoryItemData` objects with `Item` (a handle to an `InventoryItemSettings`, the first is `ACK_Fist`), `New`, `Acknowledged` and `CollectableState` (enum `InventoryItemCollectableState`, value `2` is `Collected`). [confirmed]
 - Each `ProgressionCharacterData` entry has the Mirage fields plus `AdrenalinPoints` (400 in the first entry). The first character (`0x1932A82ACE5`, the `SelectedCharacter`) has 696 acquired skills, 536 skill points, max life 327, XP 991250, master level 132, renown 3500 and 643 inventory entries; the other two have max life 10. [likely]
 
 ## Options (`AcvOptionsData`)
@@ -27,4 +28,4 @@ Typed models in `src/AcSaveLib/Games/Acv/` (`AcvSaveFile.Header`, `.Game`, `.Opt
 
 ## Not typed
 - Everything else stays in the node tree; 40 distinct keys are unnamed in the ten game saves (34 property names and 6 tiny value keys).
-- Typed models: quests in `AcvQuestModels.cs` (`AcvQuestSystem`, `AcvQuestOperator` with completed and in-progress checkpoint counts), collectibles in `AcvCollectibleModels.cs` (`AcvExploration`: territories with each completion and its exploration state, locations with activities, intels with entity and raw position, RHPs; `AcvCollectedItem`). [confirmed]
+- Typed models: quests in `AcvQuestModels.cs` (`AcvQuestSystem`, `AcvQuestOperator` with completed and in-progress checkpoint counts), collectibles in `AcvCollectibleModels.cs` (`AcvExploration`: territories with each completion and its exploration state, locations with activities, intels with entity and raw position, RHPs). The `InventoryItemDataList` entries are `AcvCollectedItem` in `AcvProgressionModels.cs`. [confirmed]

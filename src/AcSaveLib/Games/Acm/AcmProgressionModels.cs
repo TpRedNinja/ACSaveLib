@@ -71,6 +71,18 @@ namespace AcSaveLib.Games.Acm
         public uint MaxPower { get; init; }
     }
 
+    /// <summary>An InventoryItemData entry (collectable bookkeeping per item).</summary>
+    public sealed class AcmCollectedItem
+    {
+        public ulong Item { get; init; }
+        public bool New { get; init; }
+        public bool Acknowledged { get; init; }
+        public bool AlreadyPossessed { get; init; }
+        /// <summary>Low 32 bits of the InventoryItemData CollectableState enum (2 = Collected).</summary>
+        public uint CollectableState { get; init; }
+        public bool IsCollected => CollectableState == 2;
+    }
+
     /// <summary>ProgressionSaveData.</summary>
     public sealed class AcmProgression
     {
