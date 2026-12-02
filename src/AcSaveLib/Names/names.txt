@@ -2955,3 +2955,7 @@ DeliveredItems
 
 # Valhalla (ACViewer screenshot of AssassinSaveGameData, MetaAISaveDatas SpawnerData DeadUnits)
 UnusedDead3UbiU8
+
+# Valhalla (ACViewer screenshot of AssassinProgressionSaveData, InventoryLoadout rune attributes)
+Challenge
+IsChallengeNewlyCompleted
