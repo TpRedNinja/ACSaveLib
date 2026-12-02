@@ -3615,3 +3615,9 @@ InactiveBossEncounterComponentsEntities
 PlayedInstances
 InstanceData
 Property_0xC9DE8433
+PersistentData
+GameplayScriptPersistentDataItems
+StateValue
+DiscoveryIndex
+Property_0x7207B81F
+Property_0x7C8923E6
