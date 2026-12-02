@@ -33,7 +33,7 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 - Accomplishments, statistics, settlement, community members, ally/associate data, universe and world data stay in the node tree.
 
 ## Unnamed keys
-78 distinct keys over the seven saves, with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
+70 distinct keys over the seven saves, with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
 
 | key | count | example path |
 | --- | --- | --- |
@@ -54,11 +54,9 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `3fd5ddda` | 1 | `/ExplorationWorldSaveData[0]/ExplorationSaveData[1]/3fd5ddda = packed[0]` |
 | `41a2a906` | 1 | `/41a2a906/Entities[0]/Entity = 2289612697422` |
 | `468d57a2` | 18 | `/UniverseSaveData/WorldSaveDataList[0]/CompletedObjectSaveDataList[0]/468d57a2 = 2178804098294` |
-| `47c55cff` | 41 | `/UniverseSaveData/WorldSaveDataList[0]/RuntimeSaveDataList[0]/47c55cff = 0` |
 | `480ac0dd` | 1 | `/SaveData/480ac0dd = 1842962400` |
 | `48477ca4` | 42 | `/UniverseSaveData/WorldSaveDataList[0]/InstanceSaveDataList[0]/ExtraSaveData/48477ca4 = packed[0]` |
 | `487f52aa` | 1 | `/Playthrough/487f52aa = 0` |
-| `493c2b8f` | 8 | `/UniverseSaveData/WorldSaveDataList[0]/ContextContainerSaveDataList[0]/6fb74772[0]/493c2b8f = 0` |
 | `4a78f412` | 1 | `/4a78f412 = 0` |
 | `4bae58a9` | 1 | `/4bae58a9/OasisLineID = 12438107875066500908` |
 | `4c870b14` | 1 | `/SaveData/4c870b14/RegisteredIcons = packed[72]` |
@@ -81,13 +79,10 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `670a2b66` | 42 | `/UniverseSaveData/WorldSaveDataList[0]/InstanceSaveDataList[0]/ReservationData/670a2b66 = 18127506039430447104` |
 | `68f6b550` | 1 | `/68f6b550 = 1` |
 | `69735ecb` | 1 | `(only in other saves)` |
-| `6a613a22` | 83 | `/UniverseSaveData/WorldSaveDataList[0]/InstanceSaveDataList[0]/6a613a22 = 46` |
 | `6a7b943e` | 1 | `(only in other saves)` |
 | `6bc91322` | 2 | `/4934c2a2/ULCsSaveData[0]/6bc91322[0]/ObjectID = 2240850728508` |
 | `6c057fd7` | 114 | `(only in other saves)` |
 | `6d0e8278` | 1 | `/6d0e8278 = 0` |
-| `6e4543b6` | 1 | `(only in other saves)` |
-| `6fb74772` | 12 | `/UniverseSaveData/WorldSaveDataList[0]/ContextContainerSaveDataList[0]/6fb74772[0]/Tag = raw 37` |
 | `700f307f` | 1 | `/700f307f = raw 29` |
 | `713e1bc8` | 152 | `/InquiryObjectSaveDataArray[0]/713e1bc8 = 65535` |
 | `71acd8a7` | 111 | `/MetaAISaveDatas[0]/SpawnerData[0]/71acd8a7 = 1161463668` |
@@ -98,13 +93,11 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `763816ac` | 1 | `/763816ac = 2226064266055` |
 | `79325ed3` | 3 | `/ProgressionSaveData/CharacterData[8]/ChildrenData[7]/ProgressionData/ResourceVaultSaveDatas[0]/79325ed3 = 546` |
 | `7994f9d5` | 1 | `/SaveData/7994f9d5 = packed[0]` |
-| `79bfb2fe` | 8 | `/UniverseSaveData/WorldSaveDataList[0]/ContextContainerSaveDataList[0]/6fb74772[0]/79bfb2fe = 10` |
 | `7c8923e6` | 4 | `/SaveEntries[0]/ProceduralQuestSaveData/QuestSaveData/ExtensionContainer/QuestExtensionSaveDataList[0]/7c8923e` |
 | `7cf77b6d` | 1 | `/7cf77b6d = 0` |
 | `85e523d4` | 1 | `/85e523d4 = 18446744073709551615` |
 | `88146f1d` | 1 | `/88146f1d = 5822195221928083457` |
 | `9a103e27` | 5 | `/be9e6a5e[0]/9a103e27 = 2226923763314` |
-| `aed62872` | 1 | `/UniverseSaveData/WorldSaveDataList[0]/aed62872[0]/Identifier = raw 37` |
 | `b0e4db76` | 2 | `/MetaAISaveDatas[0]/b0e4db76/AliveUnits[0]/CommunityMember = 2281676513999` |
 | `ba791feb` | 1 | `/SaveData/ba791feb = packed[2]` |
 | `be9e6a5e` | 1 | `/be9e6a5e[0]/9a103e27 = 2226923763314` |
@@ -112,6 +105,5 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `d2f94d03` | 1 | `(only in other saves)` |
 | `d40731c4` | 1 | `(only in other saves)` |
 | `de7722a5` | 1 | `(only in other saves)` |
-| `df18907a` | 1 | `/UniverseSaveData/WorldSaveDataList[0]/aed62872[0]/df18907a = packed[5]` |
 | `e963098a` | 1 | `/Playthrough/e963098a = 0` |
 | `fe5efc6c` | 1 | `(only in other saves)` |

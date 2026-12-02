@@ -3583,3 +3583,11 @@ IsDialogueCompleted
 IsStarted
 TitleDisplayHelperAtCompletion
 Property_0x0232A77E
+IsSystemic
+ReservationID
+TagScoreSaveDataList
+ModifiersScore
+PeriodicContinuousModifierProgressTime
+RequestSaveDataList
+Property_0xAED62872
+Property_0xDF18907A
