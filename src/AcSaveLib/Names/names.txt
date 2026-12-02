@@ -2923,3 +2923,12 @@ InventoryIds
 ModifTimestampInSec
 RecruitedOrDismissedPawns
 RecruitedOrDismissedPawn
+
+# Valhalla (ACViewer screenshots of AssassinSaveGameData, UIMenuSaveData)
+IsMainQuestCategoryCollapsed
+IsSideQuestCategoryCollapsed
+IsMainQuestCompletedCategoryCollapsed
+IsSideQuestCompletedCategoryCollapsed
+NbNewPOIRevealed
+LastDisclosureSpentThresholdCelebrated
+HasMasteryNodesCelebrated
