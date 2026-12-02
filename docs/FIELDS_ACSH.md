@@ -33,7 +33,7 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 - Accomplishments, statistics, settlement, community members, ally/associate data, universe and world data stay in the node tree.
 
 ## Unnamed keys
-54 distinct keys over the seven saves (not counting the keys `00000016`, `00000019` and `0000002d`, which are raw blobs inside variable values and are not named), with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
+50 distinct keys over the seven saves (not counting the keys `00000016`, `00000019` and `0000002d`, which are raw blobs inside variable values and are not named), with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
 
 | key | count | example path |
 | --- | --- | --- |
@@ -45,10 +45,8 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `38b42fdb` | 1 | `(only in other saves)` |
 | `39322ef4` | 1 | `(only in other saves)` |
 | `3c605486` | 1 | `(only in other saves)` |
-| `3d4fb9d8` | 1 | `/Playthrough/3d4fb9d8 = 0` |
 | `468d57a2` | 18 | `/UniverseSaveData/WorldSaveDataList[0]/CompletedObjectSaveDataList[0]/468d57a2 = 2178804098294` |
 | `480ac0dd` | 1 | `/SaveData/480ac0dd = 1842962400` |
-| `487f52aa` | 1 | `/Playthrough/487f52aa = 0` |
 | `4a78f412` | 1 | `/4a78f412 = 0` |
 | `4bae58a9` | 1 | `/4bae58a9/OasisLineID = 12438107875066500908` |
 | `4c870b14` | 1 | `/SaveData/4c870b14/RegisteredIcons = packed[72]` |
@@ -63,7 +61,6 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `5a2d8d3d` | 152 | `/InquiryObjectSaveDataArray[0]/5a2d8d3d = 1` |
 | `5ac909de` | 1 | `/PlayerDeedWorldSaveDataArray[0]/52faaa89/TugOfWarAccumulatedNotorietyModifierSaveDataArray[0]/5ac909de[0]/Mod` |
 | `61e7245a` | 11 | `/NotorietySystemSaveData/NotorietyContainerSaveData[0]/61e7245a = 2145610602047` |
-| `62f6ac22` | 1 | `(only in other saves)` |
 | `68f6b550` | 1 | `/68f6b550 = 1` |
 | `69735ecb` | 1 | `(only in other saves)` |
 | `6a7b943e` | 1 | `(only in other saves)` |
@@ -89,5 +86,4 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `d2f94d03` | 1 | `(only in other saves)` |
 | `d40731c4` | 1 | `(only in other saves)` |
 | `de7722a5` | 1 | `(only in other saves)` |
-| `e963098a` | 1 | `/Playthrough/e963098a = 0` |
 | `fe5efc6c` | 1 | `(only in other saves)` |

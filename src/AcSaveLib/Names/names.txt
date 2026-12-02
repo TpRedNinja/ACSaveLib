@@ -3604,3 +3604,7 @@ AssignationStateClassId
 LastLootedQuality
 RewardDefinition
 VaultPass
+DataObjects
+OriginalID
+Property_0x3D4FB9D8
+Property_0xE963098A
