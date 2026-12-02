@@ -2952,3 +2952,6 @@ QuestInstantiationHandle
 # Valhalla (ACViewer screenshots of AssassinProgressionSaveData, ShopDataList[7] CollectorShopData)
 DeliveriesData
 DeliveredItems
+
+# Valhalla (ACViewer screenshot of AssassinSaveGameData, MetaAISaveDatas SpawnerData DeadUnits)
+UnusedDead3UbiU8
