@@ -63,6 +63,8 @@ namespace AcSaveLib.Games.Acb
         /// <summary>Enum PlayerCharacter, low 32 bits (6 = PlayerCharacter_ACR_EzioUltimate in the 100% saves).</summary>
         public uint PlayerCharacterIndex { get; init; }
         public ulong PlayerCharacterRaw { get; init; }
+        /// <summary>High 32 bits of PlayerCharacter: the CRC32 of the enum value name.</summary>
+        public uint PlayerCharacterHash => (uint)(PlayerCharacterRaw >> 32);
         public List<AcbInventoryContainer> Containers { get; init; } = new();
         /// <summary>InventoryItemSettings handles of every item gained.</summary>
         public List<ulong> GainedInventoryItems { get; init; } = new();
@@ -151,6 +153,15 @@ namespace AcSaveLib.Games.Acb
         public static AcbHorse From(Props p) => new() { Mounted = p.Bool("Mounted"), EntityBuilder = p.U64("EntityBuilder"), SelectedColourRow = p.U32("SelectedColourRow") };
     }
 
+    /// <summary>PlayerCharacter enum indices seen in Brotherhood saves (low 32 bits of the stored value; the high 32 bits are the CRC32 of the name).</summary>
+    public static class AcbPlayerCharacter
+    {
+        /// <summary>PlayerCharacter_Ezio (0). [confirmed] ACViewer shows it, CRC32 of the name equals the high 32 bits.</summary>
+        public const uint Ezio = 0;
+        /// <summary>PlayerCharacter_ACR_EzioUltimate (6). [confirmed] CRC32 of the name equals the high 32 bits.</summary>
+        public const uint EzioUltimate = 6;
+    }
+
     public sealed class AcbPlayerProgression
     {
         public List<ulong> UncollectedInventoryItemsOnMap { get; init; } = new();
@@ -174,6 +185,15 @@ namespace AcSaveLib.Games.Acb
 
         /// <summary>The player's own character data (the first PlayerCharacterData entry).</summary>
         public AcbCharacter? Player => Characters.Count > 0 ? Characters[0] : null;
+
+        /// <summary>First character in PlayerCharacterData whose PlayerCharacter enum index equals <paramref name="enumIndex"/>, or null.</summary>
+        public AcbCharacter? FindCharacter(uint enumIndex) => Characters.FirstOrDefault(c => c.PlayerCharacterIndex == enumIndex);
+        /// <summary>First character in PlayerCharacterData whose enum value name matches (for example "PlayerCharacter_Ezio"), or null.</summary>
+        public AcbCharacter? FindCharacter(string enumName) { var h = AcSaveLib.Names.PropertyNames.Crc32(enumName); return Characters.FirstOrDefault(c => c.PlayerCharacterHash == h); }
+        /// <summary>Same as FindCharacter(uint) for PlayerCharacterDataSnapshots.</summary>
+        public AcbCharacter? FindSnapshot(uint enumIndex) => CharacterSnapshots.FirstOrDefault(c => c.PlayerCharacterIndex == enumIndex);
+        /// <summary>True when any character (not only the main one) has the item handle in GainedInventoryItems.</summary>
+        public bool HasGainedItem(ulong item) => Characters.Any(c => c.GainedInventoryItems.Contains(item));
 
         public static AcbPlayerProgression From(Props p)
         {

@@ -78,8 +78,9 @@ namespace AcSaveLib.Games.Acm
         public bool New { get; init; }
         public bool Acknowledged { get; init; }
         public bool AlreadyPossessed { get; init; }
-        /// <summary>Low 32 bits of the CollectableState enum.</summary>
+        /// <summary>Low 32 bits of the InventoryItemData CollectableState enum (2 = Collected).</summary>
         public uint CollectableState { get; init; }
+        public bool IsCollected => CollectableState == 2;
     }
 
     /// <summary>ProgressionSaveData.</summary>

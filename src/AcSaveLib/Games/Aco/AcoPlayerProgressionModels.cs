@@ -81,18 +81,32 @@ namespace AcSaveLib.Games.Aco
         }
     }
 
+    /// <summary>An InventoryItemData entry of ProgressionSaveData.InventoryItemDataRepository (collectable bookkeeping per item).</summary>
+    public sealed class AcoCollectedItem
+    {
+        public ulong Item { get; init; }
+        public bool Locked { get; init; }
+        public bool New { get; init; }
+        public bool Available { get; init; }
+        /// <summary>Low 32 bits of the InventoryItemData CollectableState enum (the high 32 bits hold the hash of the value's name; 0 = UnDiscovered).</summary>
+        public uint CollectableState { get; init; }
+    }
+
     /// <summary>ProgressionSaveData (and, with the same layout, the progression of the second progression object).</summary>
     public sealed class AcoPlayerProgression
     {
         public bool DataInitialized { get; init; }
         public List<AcoProgressionCharacter> Characters { get; init; } = new();
         public List<ulong> QuestItemsCollectedAmounts { get; init; } = new();
+        public List<AcoCollectedItem> CollectedItems { get; init; } = new();
 
         public static AcoPlayerProgression From(Node n)
         {
             var p = new Props(n.Children);
             var r = new AcoPlayerProgression { DataInitialized = p.Bool("DataInitialized"), QuestItemsCollectedAmounts = p.Packed("QuestItemsCollectedAmounts") };
             foreach (var e in p.Elements("ProgressionCharacterData")) r.Characters.Add(AcoProgressionCharacter.From(e));
+            foreach (var e in p.Obj("InventoryItemDataRepository").Elements("InventoryItemDataList"))
+                r.CollectedItems.Add(new AcoCollectedItem { Item = e.U64("Item"), Locked = e.Bool("Locked"), New = e.Bool("New"), Available = e.Bool("Available"), CollectableState = e.Enum("CollectableState") });
             return r;
         }
     }

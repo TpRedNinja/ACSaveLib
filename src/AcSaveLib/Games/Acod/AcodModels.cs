@@ -18,15 +18,6 @@ namespace AcSaveLib.Games.Acod
         public float StatValue { get; init; }
     }
 
-    public sealed class AcodInventoryItem
-    {
-        public ulong Item { get; init; }
-        public bool New { get; init; }
-        public bool Acknowledged { get; init; }
-        /// <summary>Low 32 bits of the CollectableState enum (the high 32 bits hold the hash of the value's name).</summary>
-        public uint CollectableState { get; init; }
-    }
-
     public sealed class AcodItemLock
     {
         public ulong ObjectId { get; init; }

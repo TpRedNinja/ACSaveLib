@@ -11,7 +11,7 @@ Reader: `Games/Acm/AcmSaveFile.cs` (read-only: key recovery, decryption, decompr
 ## Encryption
 - From offset `0x28` to the end the data is XORed with a 16 byte key: byte `i` uses `key[(i - fileLength) mod 16]` (`XorTailCipher`). [confirmed]
 - One key decrypts all fourteen saves. [confirmed]
-- The key is not the MD5 of the folder id or of the header ids. Its derivation is not known. [confirmed]
+- The key is the MD5 of the Ubisoft account id read backwards (byte `i` of the file uses `md5[(fileLength - i) mod 16]`): the Mirage key equals the Valhalla key, which equals that value for the account folder id (see `docs/FORMAT_ACV.md`). It is not the MD5 of the header ids. [confirmed]
 - The reader recovers the key from known plaintext and never fixes it in code: version `52`, magic `0x00FEDBAC`, the constant `71 18 01 AA 7F 2C F2 C4` at `0x38`, then the container signature and header. One key position is not covered and is found by search (every container must decode and parse). [confirmed]
 
 ## Stream and containers
@@ -44,4 +44,5 @@ Reader: `Games/Acm/AcmSaveFile.cs` (read-only: key recovery, decryption, decompr
 - `LocalizedString`, `UnlocalizedString`, `Modifiers`, `CompletedModifiers`, `ScenariosSaveData`, `ArmorTintSaveDatas`, `ArmorySaveData`, `ArmoryProgressionSaveDatas`, `SkipPrologue`, `BrushWithDeathDurationSetting`, `PerfectDodgeTimingSetting` and `ProgressionCharacterWorldSnapshot` are named from ACViewer screenshots (CRC32 of the name equals the key). [confirmed]
 - `QuestID`, `TryCount`, `ReplaySaveData`, `ReplayMissionSaveData`, `AccountRewards`, `PlayedDialogues`, `LockIds`, `TerritoryPanelSaveData`, `SkillsPageSaveData`, `SmokeFireZoneSaveData`, `PersistenceObject`, `BurnBoxes`, `BountyDifficulty`, `SearchDifficulty`, `Loadouts`, `AttackResistance`, `CriticalBonus`, `SourceInfo`, `GlobalPosition`, `ExplorationState` and `ItemQuality` are named by CRC32 from the ACViewer schema files (`ItemQuality` from the enum type shown in the viewer); ACViewer was not seen showing these rows. [likely]
 - `Played` (in `QuestResourceDialogueSaveData` entries of `QuestSystemSaveData`) is named from ACViewer screenshots. [confirmed]
-- 48 distinct keys across the fourteen saves have no name: 1 in the options save (`6ea9d726`), 7 in the account save (the viewer lists only its header), the rest in game saves. [confirmed]
+- `AttributesBool` (key `670e87f9`, list of `AttributeID` and `AttributeValue` entries in `OnlineGameSaveData/OnlineCoreGameSaveData/DataPlatformAttributesSaveData`) is named by CRC32 of a schema token pair, with the same list found in the Valhalla saves; the row was not seen in ACViewer. [likely]
+- 47 distinct keys across the fourteen saves have no name: 1 in the options save (`6ea9d726`), 7 in the account save (the viewer lists only its header), the rest in game saves. [confirmed]

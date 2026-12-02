@@ -11,7 +11,7 @@ Typed models in `src/AcSaveLib/Games/Acm/` (`AcmSaveFile.Header`, `.Game`, `.Opt
 
 ## Game data (`AcmGameData`)
 - `AccomplishmentManagerData.AccomplishmentEntries`: `ObjectID`, `Inactive`, `Completed`, `CurrentCount`; 156 entries in `ManualSave` saves, 182 in `AutoSave` saves. [confirmed]
-- `ExplorationSaveData`: `Territories` (`Territory`, `Allegiance`, `Discovered`, `ProgressState`, `Completions` of `CompletionObject` and `ExplorationState`), `Locations` (`Location`, `State`, `Activities`, `Trust`), `RHPs`, `Intels` (counted only). [confirmed]
+- `ExplorationSaveData`: `Territories` (`Territory`, `Allegiance`, `Discovered`, `ProgressState`, `Completions` of `CompletionObject` and `ExplorationState`), `Locations` (`Location`, `State`, `Activities`, `Trust`), `RHPs` (`RHPEntity`, `Synchronized`, `KnownTerritoryCompletionsSynced`), `Intels` (`Entity`, `EntityPosition` as raw bytes). [confirmed]
 - `QuestSystemSaveData`: `QuestFlowSaveData[].QuestOperators` (`QuestOperator`, `QuestSaveData.Quest`, `Status` enum with 4 = Completed, `IsNew`, `StartTimeStamp`, `CelebratedTimeStamp`), `CurrentQuest`, `CurrentQuestFlow`, `LastCompletedQuest`. [confirmed]
 - `CustomDifficultySettings`: 11 enum settings (`BrushWithDeathTimingSetting`, `BrushWithDeathDurationSetting`, `DetectionEscape`, `DetectionWhileAiming`, `NPCDamageModifierSetting`, `PlayerDamageModifierSetting`, `HealRationRatioSetting`, `AdrenalineRationRatioSetting`, `ParryTimingWindowSetting`, `PerfectDodgeTimingSetting`, `PerfectDodgeDurationSetting`), stored as the low 32 bits. [confirmed]
 - `MeteorBoostSaveData` (`IsActive`, `IsApplied`) and `MeteorBoostSaveData2.StatsBoostingSkillLevel`; `SkipPrologue`, `SaveDataMergeDone`, `DLCPlaythroughSaveData.DLCPlaythroughStatus`. [confirmed]
@@ -29,4 +29,5 @@ Typed models in `src/AcSaveLib/Games/Acm/` (`AcmSaveFile.Header`, `.Game`, `.Opt
 - `AccountSave01` holds the replay data: `ReplayMissionSaveData.ReplaySaveData` entries of `QuestID`, `IsCompleted`, `IsNew`, `TryCount` (25 entries, all completed) and challenge entries of `MissionID`, `ChallengeID`, `IsCompleted` (100 entries), plus `AccountRewards`. The three container keys `06c03216`, `21ca0792`, `87de9be5` and `987a4f2f` are unnamed and read by key. [likely]
 
 ## Not typed
-- Everything else stays in the node tree; 48 distinct keys are unnamed (waiting for Valhalla names).
+- Everything else stays in the node tree; 47 distinct keys are unnamed.
+- Typed models: quests in `AcmQuestModels.cs` (`AcmQuestSystem`, `AcmQuestOperator` with completed and in-progress checkpoint counts), collectibles in `AcmCollectibleModels.cs` (`AcmExploration`: territories with each completion and its exploration state, locations with activities, intels with entity and raw position, RHPs). The `InventoryItemDataList` entries are `AcmCollectedItem` in `AcmProgressionModels.cs`. [confirmed]

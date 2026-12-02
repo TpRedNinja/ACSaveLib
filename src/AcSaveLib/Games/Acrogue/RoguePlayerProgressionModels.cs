@@ -112,6 +112,8 @@ namespace AcSaveLib.Games.Acrogue
     public sealed class PlayerProgression
     {
         public List<ulong> UncollectedInventoryItemsOnMap { get; init; } = new();
+        /// <summary>QuestItemsCollectedAmounts counters (empty in the saves read).</summary>
+        public List<uint> QuestItemsCollectedAmounts { get; init; } = new();
         public List<ProgressionCharacterData> Characters { get; init; } = new();
         public List<ProgressionCharacterData> CharacterSnapshots { get; init; } = new();
         public bool DataInitialized { get; init; }
@@ -153,6 +155,7 @@ namespace AcSaveLib.Games.Acrogue
             var d = new PlayerProgression
             {
                 UncollectedInventoryItemsOnMap = p.Packed("UncollectedInventoryItemsOnMap"),
+                QuestItemsCollectedAmounts = p.PackedU32("QuestItemsCollectedAmounts"),
                 DataInitialized = p.Bool("DataInitialized"),
                 WantedLevelMeter = notor.U32("WantedLevelMeter"), WantedLevel = notor.Enum("WantedLevel"), LastWantedLevel = notor.Enum("LastWantedLevel"),
                 OverridePlayerEntityBuilder = p.U64("OverridePlayerEntityBuilder"),

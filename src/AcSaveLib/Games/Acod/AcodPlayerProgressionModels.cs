@@ -49,6 +49,17 @@ namespace AcSaveLib.Games.Acod
         public List<AcodPerkChallenge> PerkChallenges { get; init; } = new();
     }
 
+    /// <summary>An InventoryItemData entry of ProgressionSaveData.InventoryItemDataRepository (collectable bookkeeping per item).</summary>
+    public sealed class AcodInventoryItem
+    {
+        public ulong Item { get; init; }
+        public bool New { get; init; }
+        public bool Acknowledged { get; init; }
+        /// <summary>Low 32 bits of the InventoryItemData CollectableState enum (the high 32 bits hold the hash of the value's name; 2 = Collected).</summary>
+        public uint CollectableState { get; init; }
+        public bool IsCollected => CollectableState == 2;
+    }
+
     public sealed class AcodPlayerProgression
     {
         public bool DataInitialized { get; private set; }
