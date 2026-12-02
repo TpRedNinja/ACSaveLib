@@ -26,4 +26,4 @@ Typed models in `src/AcSaveLib/Games/Acv/` (`AcvSaveFile.Header`, `.Game`, `.Opt
 - `PlayerOptionsSaveData` in the options save, read as in Mirage. Enum options are stored as U64 with the value in the low 32 bits. [likely]
 
 ## Not typed
-- Everything else stays in the node tree; 96 distinct keys are unnamed in the nine game saves (90 property names and 6 tiny value keys).
+- Everything else stays in the node tree; 92 distinct keys are unnamed in the nine game saves (86 property names and 6 tiny value keys).

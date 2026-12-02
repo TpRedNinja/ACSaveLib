@@ -2977,6 +2977,7 @@ UsedDeathContext
 WorldRewardsMappingSaveData
 RewardMappingSaveData
 OnlineGameSettingsSaveDataEntryBool
+PlayerPositionInWorld
 
 # Valhalla (ACViewer screenshots of ManualSave02: RiverRaidGameModeSaveData, FireManagerSaveDatas BurnBoxes, SmokeFireZoneSaveDatas items, OnlineGameSettingsSaveData)
 WorldProgression
@@ -2994,3 +2995,8 @@ TotalVolume
 MilitaryNodes
 SettingName
 SettingValue
+
+# Valhalla (ACViewer screenshot of ManualSave02 AssassinSaveGameDataS3, PlayerSpawnPositionOverrideSaveData)
+Matrix
+Portal
+RRSeasonalSaveData
