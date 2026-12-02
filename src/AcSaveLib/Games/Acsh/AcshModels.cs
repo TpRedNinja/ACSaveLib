@@ -1,0 +1,226 @@
+using System.Collections.Generic;
+using AcSaveLib.Stream;
+
+namespace AcSaveLib.Games.Acsh
+{
+    internal static class AcshHelp
+    {
+        /// <summary>Elements of an array addressed by raw key (for properties without a known name).</summary>
+        public static IEnumerable<Props> ElementsByKey(Props p, uint key)
+        {
+            var n = p.GetByKey(key);
+            if (n == null) yield break;
+            foreach (var e in n.Elements) yield return new Props(e.Children);
+        }
+
+        public static int CountByKey(Props p, uint key) => p.GetByKey(key)?.Elements.Count ?? 0;
+        public static ulong U64ByKey(Props p, uint key) => p.GetByKey(key)?.Value ?? 0;
+    }
+
+    /// <summary>Quest status, low 32 bits of the QuestStatus enum (high 32 bits are the CRC32 of the value name).</summary>
+    public static class AcshQuestStatus
+    {
+        public const uint InProgress = 1;
+        public const uint Completed = 2;
+    }
+
+    /// <summary>One entry of QuestSystemSaveData.DatabaseSaveData (key 697788ac): a quest with its state, sub states and parts.</summary>
+    public sealed class AcshQuestState
+    {
+        /// <summary>QuestState.Key.Key, the quest id.</summary>
+        public ulong Quest { get; init; }
+        /// <summary>Low 32 bits of the status enum (1 = InProgress, 2 = Completed).</summary>
+        public uint Status { get; init; }
+        /// <summary>Key 4f887805, a timestamp (0 when never set).</summary>
+        public ulong Timestamp { get; init; }
+        /// <summary>Key 6c0e26f6, enum whose value 1 is Revealed (B704C6F0).</summary>
+        public uint Revealed { get; init; }
+        public int PartCount { get; init; }
+        /// <summary>Key 52079d4a: sub states (each has Key, Status, 4f887805, Parts).</summary>
+        public List<AcshQuestSubState> SubStates { get; init; } = new();
+        /// <summary>Number of key 5a899c0d entries (QuestResourceState).</summary>
+        public int ResourceCount { get; init; }
+
+        public bool IsCompleted => Status == AcshQuestStatus.Completed;
+        public bool IsInProgress => Status == AcshQuestStatus.InProgress;
+    }
+
+    public sealed class AcshQuestSubState
+    {
+        public ulong Key { get; init; }
+        public uint Status { get; init; }
+        public ulong Timestamp { get; init; }
+        public bool IsCompleted => Status == AcshQuestStatus.Completed;
+    }
+
+    /// <summary>QuestSystemSaveData: every quest state of the save.</summary>
+    public sealed class AcshQuestSystem
+    {
+        public List<AcshQuestState> Quests { get; private set; } = new();
+
+        public int CompletedCount { get { int c = 0; foreach (var q in Quests) if (q.IsCompleted) c++; return c; } }
+
+        public AcshQuestState? Find(ulong quest) => Quests.Find(q => q.Quest == quest);
+
+        public static AcshQuestSystem From(Props root)
+        {
+            var r = new AcshQuestSystem();
+            var db = root.Obj("QuestSystemSaveData").Obj("DatabaseSaveData");
+            foreach (var q in AcshHelp.ElementsByKey(db, 0x697788ac))
+            {
+                var s = new AcshQuestState
+                {
+                    Quest = q.Obj("Key").U64("Key"), Status = q.Enum("Status"), Timestamp = AcshHelp.U64ByKey(q, 0x4f887805),
+                    Revealed = (uint)AcshHelp.U64ByKey(q, 0x6c0e26f6), PartCount = q.ElementCount("Parts"),
+                    ResourceCount = AcshHelp.CountByKey(q, 0x5a899c0d),
+                    SubStates = new List<AcshQuestSubState>(),
+                };
+                foreach (var sub in AcshHelp.ElementsByKey(q, 0x52079d4a))
+                    s.SubStates.Add(new AcshQuestSubState { Key = sub.Obj("Key").U64("Key"), Status = sub.Enum("Status"), Timestamp = AcshHelp.U64ByKey(sub, 0x4f887805) });
+                r.Quests.Add(s);
+            }
+            return r;
+        }
+    }
+
+    /// <summary>One entry of ExplorationSaveData.Locations.</summary>
+    public sealed class AcshLocation
+    {
+        public ulong Location { get; init; }
+        /// <summary>Low 32 bits of the location state enum (2 = Known, 4 = Discovered, 7 = Completed).</summary>
+        public uint State { get; init; }
+        public uint Trust { get; init; }
+        public bool IsCompleted => State == 7;
+        public bool IsDiscovered => State >= 4;
+    }
+
+    public sealed class AcshDistrict
+    {
+        public ulong District { get; init; }
+        public bool IsDiscovered { get; init; }
+    }
+
+    /// <summary>One entry of ExplorationSaveData.Territories.</summary>
+    public sealed class AcshTerritory
+    {
+        public ulong Territory { get; init; }
+        /// <summary>Low 32 bits of the allegiance enum (0 = Neutral).</summary>
+        public uint Allegiance { get; init; }
+        public bool Discovered { get; init; }
+        /// <summary>Low 32 bits of the progress state enum (1 = Unknown).</summary>
+        public uint ProgressState { get; init; }
+        public List<AcshDistrict> Districts { get; init; } = new();
+    }
+
+    public sealed class AcshExploration
+    {
+        public List<AcshTerritory> Territories { get; private set; } = new();
+        public List<AcshLocation> Locations { get; private set; } = new();
+
+        public int CompletedLocations { get { int c = 0; foreach (var l in Locations) if (l.IsCompleted) c++; return c; } }
+
+        public static AcshExploration From(Props root)
+        {
+            var r = new AcshExploration();
+            var e = root.Obj("ExplorationSaveData");
+            foreach (var t in e.Elements("Territories"))
+            {
+                var ter = new AcshTerritory { Territory = t.U64("Territory"), Allegiance = t.Enum("Allegiance"), Discovered = t.Bool("Discovered"), ProgressState = t.Enum("ProgressState") };
+                foreach (var d in t.Elements("Districts")) ter.Districts.Add(new AcshDistrict { District = d.U64("District"), IsDiscovered = d.Bool("IsDiscovered") });
+                r.Territories.Add(ter);
+            }
+            foreach (var l in e.Elements("Locations"))
+                r.Locations.Add(new AcshLocation { Location = l.U64("Location"), State = l.Enum("State"), Trust = l.U32("Trust") });
+            return r;
+        }
+    }
+
+    /// <summary>One inventory item (Item.ItemSettings with the quantity).</summary>
+    public sealed class AcshInventoryItem
+    {
+        public ulong ItemSettings { get; init; }
+        public uint ItemId { get; init; }
+        public uint Level { get; init; }
+        public uint Quantity { get; init; }
+        public ulong Timestamp { get; init; }
+        public bool IsNew { get; init; }
+    }
+
+    /// <summary>One loadout slot.</summary>
+    public sealed class AcshLoadoutEntry
+    {
+        public uint ItemId { get; init; }
+        public ulong Slot { get; init; }
+    }
+
+    /// <summary>One entry of ProgressionSaveData.CharacterData.</summary>
+    public sealed class AcshProgressionCharacter
+    {
+        public ulong Character { get; init; }
+        /// <summary>ChildrenData entry type 4f46a9b0 AcquiredSkills (packed ids).</summary>
+        public List<ulong> AcquiredSkills { get; init; } = new();
+        public uint AcquiredSkillPoints { get; init; }
+        public uint AcquiredSpecialSkillPoints { get; init; }
+        /// <summary>Items of InventoryProgressionSaveData.Data.</summary>
+        public List<AcshInventoryItem> Items { get; init; } = new();
+        /// <summary>Items of InventoryProgressionSaveData key 51ffa18a (second list).</summary>
+        public List<AcshInventoryItem> SecondItems { get; init; } = new();
+        public List<AcshLoadoutEntry> Loadout { get; init; } = new();
+
+        public bool HasItem(ulong itemSettings)
+        {
+            foreach (var i in Items) if (i.ItemSettings == itemSettings) return true;
+            foreach (var i in SecondItems) if (i.ItemSettings == itemSettings) return true;
+            return false;
+        }
+
+        public bool HasSkill(ulong skill) => AcquiredSkills.Contains(skill);
+    }
+
+    public sealed class AcshProgression
+    {
+        public ulong CurrentCharacter { get; private set; }
+        public uint ProgressionPower { get; private set; }
+        public List<AcshProgressionCharacter> Characters { get; private set; } = new();
+
+        public AcshProgressionCharacter? FindCharacter(ulong character) => Characters.Find(c => c.Character == character);
+
+        private static List<AcshInventoryItem> Items(Props list)
+        {
+            var r = new List<AcshInventoryItem>();
+            foreach (var d in list.Elements("Data"))
+            {
+                var it = d.Obj("Item"); var st = d.Obj("State");
+                r.Add(new AcshInventoryItem { ItemSettings = it.U64("ItemSettings"), ItemId = it.U32("ItemID"), Level = it.U32("Level"), Quantity = d.U32("Quantity"), Timestamp = st.U64("Timestamp"), IsNew = st.Bool("New") });
+            }
+            return r;
+        }
+
+        public static AcshProgression From(Props root)
+        {
+            var p = root.Obj("ProgressionSaveData");
+            var r = new AcshProgression { CurrentCharacter = p.Obj("GlobalData").Obj("CurrentCharacter").U64("Character"), ProgressionPower = p.Obj("GlobalData").U32("ProgressionPower") };
+            foreach (var c in p.Elements("CharacterData"))
+            {
+                var ch = new AcshProgressionCharacter();
+                var skills = new List<ulong>(); uint pts = 0, spts = 0;
+                var items = new List<AcshInventoryItem>(); var second = new List<AcshInventoryItem>(); var loadout = new List<AcshLoadoutEntry>();
+                foreach (var child in c.Elements("ChildrenData"))
+                {
+                    var sk = child.Get("AcquiredSkills");
+                    if (sk != null) { skills = sk.Packed ?? new List<ulong>(); pts = child.U32("AcquiredSkillPoints"); spts = child.U32("AcquiredSpecialSkillPoints"); }
+                    var data = child.Obj("Data");
+                    if (child.Get("Loadout") != null || child.Get("Data") != null)
+                    {
+                        items.AddRange(Items(data));
+                        var sec = new Props(child.GetByKey(0x51ffa18a)?.Children);
+                        second.AddRange(Items(sec));
+                        foreach (var l in child.Obj("Loadout").Elements("Data")) loadout.Add(new AcshLoadoutEntry { ItemId = l.U32("ItemID"), Slot = l.U64("Slot") });
+                    }
+                }
+                r.Characters.Add(new AcshProgressionCharacter { Character = c.U64("ProgressionCharacter"), AcquiredSkills = skills, AcquiredSkillPoints = pts, AcquiredSpecialSkillPoints = spts, Items = items, SecondItems = second, Loadout = loadout });
+            }
+            return r;
+        }
+    }
+}
