@@ -29,4 +29,4 @@ Typed models in `src/AcSaveLib/Games/Acm/` (`AcmSaveFile.Header`, `.Game`, `.Opt
 - `AccountSave01` holds the replay data: `ReplayMissionSaveData.ReplaySaveData` entries of `QuestID`, `IsCompleted`, `IsNew`, `TryCount` (25 entries, all completed) and challenge entries of `MissionID`, `ChallengeID`, `IsCompleted` (100 entries), plus `AccountRewards`. The three container keys `06c03216`, `21ca0792`, `87de9be5` and `987a4f2f` are unnamed and read by key. [likely]
 
 ## Not typed
-- Everything else stays in the node tree; 48 distinct keys are unnamed (waiting for Valhalla names).
+- Everything else stays in the node tree; 47 distinct keys are unnamed.
