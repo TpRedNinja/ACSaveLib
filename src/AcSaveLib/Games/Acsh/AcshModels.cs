@@ -24,21 +24,21 @@ namespace AcSaveLib.Games.Acsh
         public const uint Completed = 2;
     }
 
-    /// <summary>One entry of QuestSystemSaveData.DatabaseSaveData (key 697788ac): a quest with its state, sub states and parts.</summary>
+    /// <summary>One entry of QuestSystemSaveData.DatabaseSaveData.QuestStates: a quest with its status, objective states and resource states.</summary>
     public sealed class AcshQuestState
     {
         /// <summary>QuestState.Key.Key, the quest id.</summary>
         public ulong Quest { get; init; }
         /// <summary>Low 32 bits of the status enum (1 = InProgress, 2 = Completed).</summary>
         public uint Status { get; init; }
-        /// <summary>Key 4f887805, a timestamp (0 when never set).</summary>
-        public ulong Timestamp { get; init; }
-        /// <summary>Key 6c0e26f6, enum whose value 1 is Revealed (B704C6F0).</summary>
-        public uint Revealed { get; init; }
+        /// <summary>AchievedOutcome, a handle to a QuestOutcome (0 when none).</summary>
+        public ulong AchievedOutcome { get; init; }
+        /// <summary>QuestPhase enum, low 32 bits (1 = Revealed).</summary>
+        public uint Phase { get; init; }
         public int PartCount { get; init; }
-        /// <summary>Key 52079d4a: sub states (each has Key, Status, 4f887805, Parts).</summary>
+        /// <summary>ObjectiveStates (QuestObjectiveState: Key, Status, AchievedOutcome, Parts).</summary>
         public List<AcshQuestSubState> SubStates { get; init; } = new();
-        /// <summary>Number of key 5a899c0d entries (QuestResourceState).</summary>
+        /// <summary>Number of ResourceStates entries (QuestResourceState).</summary>
         public int ResourceCount { get; init; }
 
         public bool IsCompleted => Status == AcshQuestStatus.Completed;
@@ -49,7 +49,7 @@ namespace AcSaveLib.Games.Acsh
     {
         public ulong Key { get; init; }
         public uint Status { get; init; }
-        public ulong Timestamp { get; init; }
+        public ulong AchievedOutcome { get; init; }
         public bool IsCompleted => Status == AcshQuestStatus.Completed;
     }
 
@@ -66,17 +66,17 @@ namespace AcSaveLib.Games.Acsh
         {
             var r = new AcshQuestSystem();
             var db = root.Obj("QuestSystemSaveData").Obj("DatabaseSaveData");
-            foreach (var q in AcshHelp.ElementsByKey(db, 0x697788ac))
+            foreach (var q in db.Elements("QuestStates"))
             {
                 var s = new AcshQuestState
                 {
-                    Quest = q.Obj("Key").U64("Key"), Status = q.Enum("Status"), Timestamp = AcshHelp.U64ByKey(q, 0x4f887805),
-                    Revealed = (uint)AcshHelp.U64ByKey(q, 0x6c0e26f6), PartCount = q.ElementCount("Parts"),
-                    ResourceCount = AcshHelp.CountByKey(q, 0x5a899c0d),
+                    Quest = q.Obj("Key").U64("Key"), Status = q.Enum("Status"), AchievedOutcome = q.U64("AchievedOutcome"),
+                    Phase = q.Enum("QuestPhase"), PartCount = q.ElementCount("Parts"),
+                    ResourceCount = q.ElementCount("ResourceStates"),
                     SubStates = new List<AcshQuestSubState>(),
                 };
-                foreach (var sub in AcshHelp.ElementsByKey(q, 0x52079d4a))
-                    s.SubStates.Add(new AcshQuestSubState { Key = sub.Obj("Key").U64("Key"), Status = sub.Enum("Status"), Timestamp = AcshHelp.U64ByKey(sub, 0x4f887805) });
+                foreach (var sub in q.Elements("ObjectiveStates"))
+                    s.SubStates.Add(new AcshQuestSubState { Key = sub.Obj("Key").U64("Key"), Status = sub.Enum("Status"), AchievedOutcome = sub.U64("AchievedOutcome") });
                 r.Quests.Add(s);
             }
             return r;

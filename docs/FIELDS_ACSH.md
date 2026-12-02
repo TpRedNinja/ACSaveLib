@@ -9,8 +9,10 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 - Units of `TimePlayed` and `GlobalTimePlayed` are not known. The options save has all of them 0.
 
 ## Quests (`AcshQuestSystem`)
-- `QuestSystemSaveData.DatabaseSaveData` key `697788ac` holds 231 `QuestState` entries (`Key.Key` quest id, `Status`, `4f887805` timestamp, `6c0e26f6` revealed, `Parts`, `52079d4a` sub states, `5a899c0d` resources). [likely]
-- Status low 32 bits: 1 = InProgress, 2 = Completed. `ManualSave01` has 91 completed, `AutoSave01` 89, `AutoSave05` 87. [confirmed]
+- `QuestSystemSaveData` (viewer class `QuestSystemSaveData`): `DatabaseSaveData` (`QuestStateDatabaseSaveData`) with `QuestStates` (231 `QuestState` entries), `GlobalVariablesSaveData` (`ContainerSaves`, 461 entries), `QuestSaveData` (83), `QuestFlowSaveData` (5), `CurrentQuest`, `CurrentQuestKey`, `ActiveQuestFlows` (2), `ActiveQuests` (36), `SwitchStoryQuest`, `SwitchPoint` and `SwitchStorySaveData`. [confirmed]
+- `QuestState`: `Key.Key` (quest id, `QuestKey`), `Status` (`QuestStatus` enum), `AchievedOutcome` (handle), `QuestPhase` (enum), `Parts` (`LiveQuestStatePart`), `ObjectiveStates` (`QuestObjectiveState`: `Key.Key`, `Status` as `QuestObjectiveStatus`, `AchievedOutcome`, `Parts`) and `ResourceStates` (`QuestResourceState`: `Key.Key`, `Parts`). [confirmed]
+- Status low 32 bits: 1 = InProgress, 2 = Completed; `ManualSave01` has 91 completed quests, `AutoSave01` 89, `AutoSave05` 87. [confirmed]
+- `QuestPhase` 1 = Revealed. [confirmed]
 - Quest ids are the raw `Key.Key` values; no id table exists yet.
 
 ## Exploration (`AcshExploration`)
@@ -29,7 +31,7 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 - Accomplishments, statistics, settlement, community members, ally/associate data, universe and world data stay in the node tree.
 
 ## Unnamed keys
-147 distinct keys over the seven saves, with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
+139 distinct keys over the seven saves, with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
 
 | key | count | example path |
 | --- | --- | --- |
@@ -44,11 +46,9 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `280c79bb` | 1 | `/280c79bb = 0` |
 | `2ad5378e` | 1 | `(only in other saves)` |
 | `2e82ffae` | 1 | `/ExplorationWorldSaveData[0]/ExplorationSaveData[1]/2e82ffae = packed[5]` |
-| `32591d3d` | 610 | `(only in other saves)` |
 | `3347f784` | 13 | `(only in other saves)` |
 | `366eaf59` | 7 | `(only in other saves)` |
 | `36702e0d` | 14 | `/Groups[0]/36702e0d = packed[1]` |
-| `3877c4f6` | 1 | `/QuestSystemSaveData/3877c4f6/ContainerSaves[0]/Key/Key = 2315304388911955968` |
 | `38b42fdb` | 1 | `(only in other saves)` |
 | `39322ef4` | 1 | `(only in other saves)` |
 | `3c605486` | 1 | `(only in other saves)` |
@@ -82,15 +82,12 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `4d36c371` | 63 | `(only in other saves)` |
 | `4dbc7768` | 2 | `(only in other saves)` |
 | `4f46a9b0` | 12 | `(only in other saves)` |
-| `4f887805` | 918 | `/QuestSystemSaveData/DatabaseSaveData/697788ac[0]/4f887805 = 0` |
 | `4ff787fb` | 2 | `/6f170ed7/WorldSaveDataArray[0]/4ff787fb[0]/Notoriety = 2298154554466` |
 | `5073cb67` | 1 | `/InstanceRunnerSaveData/5073cb67[0]/Memory/VisitedChoices = packed[0]` |
 | `50a047b9` | 116 | `/UniverseSaveData/WorldSaveDataList[0]/InstanceSaveDataList[0]/LayoutQuestSaveData/AdditionalSaveData[0]/Quest` |
 | `50ebe2d0` | 6 | `(only in other saves)` |
 | `51621014` | 4 | `/Playthrough/51621014 = 1742486737` |
 | `51ffa18a` | 12 | `/ProgressionSaveData/CharacterData[0]/ChildrenData[2]/51ffa18a/Data[0]/Item/ItemSettings = 2152722494469` |
-| `52079d4a` | 303 | `/QuestSystemSaveData/DatabaseSaveData/697788ac[0]/52079d4a[0]/Key/Key = 16106127360` |
-| `52491135` | 1 | `/52491135/Character = 2108411092570` |
 | `52ee6a12` | 63 | `(only in other saves)` |
 | `52faaa89` | 1 | `/PlayerDeedWorldSaveDataArray[0]/52faaa89/AccumulatedNotorietyModifierSaveDataArray[0]/Notoriety = 21849373928` |
 | `53d30202` | 54 | `(only in other saves)` |
@@ -103,7 +100,6 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `599e94ec` | 1 | `(only in other saves)` |
 | `59caf086` | 1 | `(only in other saves)` |
 | `5a2d8d3d` | 152 | `/InquiryObjectSaveDataArray[0]/5a2d8d3d = 1` |
-| `5a899c0d` | 303 | `/QuestSystemSaveData/DatabaseSaveData/697788ac[0]/5a899c0d[0]/Key/Key = 16642998272` |
 | `5aa5ce43` | 9 | `/UniverseSaveData/WorldSaveDataList[0]/GeneratorsSaveDataList[0]/5aa5ce43 = 1` |
 | `5ac909de` | 1 | `/PlayerDeedWorldSaveDataArray[0]/52faaa89/TugOfWarAccumulatedNotorietyModifierSaveDataArray[0]/5ac909de[0]/Mod` |
 | `5e00b739` | 1 | `(only in other saves)` |
@@ -122,7 +118,6 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `670a2b66` | 42 | `/UniverseSaveData/WorldSaveDataList[0]/InstanceSaveDataList[0]/ReservationData/670a2b66 = 18127506039430447104` |
 | `68f6b550` | 1 | `/68f6b550 = 1` |
 | `69735ecb` | 1 | `(only in other saves)` |
-| `697788ac` | 1 | `/QuestSystemSaveData/DatabaseSaveData/697788ac[0]/Key/Key = 15569256448` |
 | `698ec12e` | 1 | `/698ec12e/SStoreItemsSaveData[0]/ItemId = raw 54` |
 | `6a38eada` | 573 | `(only in other saves)` |
 | `6a613a22` | 83 | `/UniverseSaveData/WorldSaveDataList[0]/InstanceSaveDataList[0]/6a613a22 = 46` |
@@ -131,7 +126,6 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `6bc91322` | 2 | `/4934c2a2/ULCsSaveData[0]/6bc91322[0]/ObjectID = 2240850728508` |
 | `6c057fd7` | 114 | `(only in other saves)` |
 | `6c0aa0f8` | 666 | `/AllyExplorationWorldSaveDataArray[0]/AllyExplorationSaveDataArray[0]/OpportunitySaveDataArray[0]/6c0aa0f8 = 0` |
-| `6c0e26f6` | 303 | `/QuestSystemSaveData/DatabaseSaveData/697788ac[0]/6c0e26f6 = 13187884342942105601` |
 | `6d0e8278` | 1 | `/6d0e8278 = 0` |
 | `6e4543b6` | 1 | `(only in other saves)` |
 | `6e800a23` | 4 | `(only in other saves)` |
