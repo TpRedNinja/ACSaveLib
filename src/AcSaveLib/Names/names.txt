@@ -3614,3 +3614,4 @@ EncounterPhaseID
 InactiveBossEncounterComponentsEntities
 PlayedInstances
 InstanceData
+Property_0xC9DE8433
