@@ -2932,3 +2932,9 @@ IsSideQuestCompletedCategoryCollapsed
 NbNewPOIRevealed
 LastDisclosureSpentThresholdCelebrated
 HasMasteryNodesCelebrated
+
+# Valhalla (ACViewer screenshots of AssassinSaveGameData, CrewManagerSaveData item attributes)
+FireBuildUpResistanceBonus
+FireDamageResistanceBonus
+HeavyAttackResistance
+ItemLevel
