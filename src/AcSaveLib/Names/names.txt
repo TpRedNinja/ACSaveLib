@@ -3519,3 +3519,15 @@ QuestPhase
 ResourceStates
 GlobalVariablesSaveData
 SwitchStorySaveData
+
+# Shadows ACViewer screenshots of AssassinProgressionSaveData in ManualSave01 (confirmed: CRC32 of the name equals the key at the viewer row)
+Gained
+MaxSpentSkillPoints
+NewlyUnlockedSkills
+InventoryTags
+NextID
+CurrentID
+MultiLoadoutSaveData
+SkillProgressionSaveData
+LoadoutItemSaveData
+InventoryItemInstanceSaveData

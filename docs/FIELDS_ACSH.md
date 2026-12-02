@@ -20,9 +20,11 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 - Location `State` low 32 bits: 2 = Known, 4 = Discovered, 7 = Completed; 360 locations are completed in `ManualSave01`. [likely]
 
 ## Progression (`AcshProgression`)
-- `ProgressionSaveData.GlobalData` (`ProgressionCharacter`, `CurrentCharacter`, `ProgressionPower`) and 12 `CharacterData` entries. Each entry has a `ProgressionCharacter` handle and five `ChildrenData` objects: skills (type `4f46a9b0`: `AcquiredSkills`, `AcquiredSkillPoints`, `AcquiredSpecialSkillPoints`), inventory (`InventoryProgressionSaveData`: `Data`, key `51ffa18a`, `Loadout`, `HiddenSlots`) and generic data. [likely]
-- Items are `Data[].Item.ItemSettings` (a handle), `ItemID`, `Level`, `State.Timestamp`, `State.New` and `Quantity`. Test for an item with `AcshProgressionCharacter.HasItem(itemSettings)`, which checks both lists. [likely]
-- The current character `0x1EAE7181E5A` (the one in `GlobalData`) has 271 plus 426 items, 229 skills and 453 skill points in `ManualSave01`. Which of `Data` and `51ffa18a` is the main list is not known. [guess]
+- `ProgressionSaveData` (`ProgressionSaveDataContainer`): `GlobalData` (`ProgressionGlobalData`: `ProgressionCharacter`, `CurrentCharacter`, `ProgressionPower`), `CharacterData` (12 `ProgressionPlayerSaveData`, each with a `ProgressionCharacter` handle and `ChildrenData`), `Data` (3) and `ProgressionWorldSnapshotContainer`. [confirmed]
+- `ChildrenData` of a player (11 entries for the current character, 5 for the first): `ProgressionGenericSaveData` with `XPProgressionData` (`XP`, `MasterXP`, `MasterLevel`), `SkillProgressionSaveData` (`UnlockedSkills`, `AcquiredSkills`, `AcquiredSkillPoints`, `AcquiredSpecialSkillPoints`, `MaxSpentSkillPoints`, `NewlyAcquiredSkills`, `NewlyUnlockedSkills`), `InventoryProgressionSaveData` (`Data`, `Gained`, `Loadout`, `HiddenSlots`), generic data with `ProgressionRealizationData` (`SelectedPrimaryWeaponSlot`, `SelectedSecondaryWeaponSlot`) and `SpecialAbilityProgressionData` (`MappedSpecialAbilities` of `Slot`, `WheelTag`, `Ability.SpecialAbility`), `PlayerCachedProgressionSaveData`, `HealthProgressionData`, `ResourceBankProgressionData`, `MultiLoadoutProgressionSaveData` (`DataEntries`, `NextID`, `CurrentID`), `PersistentModifiersProgressionData` and `ShopProgressionSaveData`. [confirmed]
+- `Data`, `Gained` and `Loadout`: `InventorySaveData.Data` is a list of `ItemDataSaveData` (`Item` as `InventoryItemInstanceSaveData`: `ItemSettings` handle, `ItemID`, `Level`, `AdditionalCategorization.InventoryTags.TagIds`, `AttributesSaveData` with `Quality`; `State`: `Timestamp`, `New`; `Quantity`); `Loadout.Data` is a list of `LoadoutItemSaveData` (`ItemID`, `Slot` handle). [confirmed]
+- The first character `0x22F7AB576E1` shows 95 items in `Data`, 95 in `Gained` and 216 acquired skills with 438 skill points (the viewer shows the same); the current character `0x1EAE7181E5A` has 271 items in `Data`, 426 in `Gained`, 229 acquired skills, 300 unlocked skills and `MaxSpentSkillPoints` 287. [confirmed]
+- `AcshProgressionCharacter.Items` is `Data` (the current inventory) and `GainedItems` is `Gained`; `HasGained(itemSettings)` tests the gained list and `HasItem` tests both. Whether `Gained` lists every item ever obtained is not verified. [guess]
 
 ## Options
 - The options save has `PlayerOptionsSaveData`-style objects; the option list is `48071ad4/PropertyValues[]` with `55345fc6` (option id hash) and `721754d3` (value), 380 entries. Not typed; names unknown. [guess]
@@ -31,7 +33,7 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 - Accomplishments, statistics, settlement, community members, ally/associate data, universe and world data stay in the node tree.
 
 ## Unnamed keys
-139 distinct keys over the seven saves, with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
+129 distinct keys over the seven saves, with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
 
 | key | count | example path |
 | --- | --- | --- |
@@ -62,13 +64,11 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `46d9f3fb` | 3 | `(only in other saves)` |
 | `46f776bd` | 3311 | `/SettlementManagerSaveData/SettlementManagerDatas[0]/ElementsSaveData[0]/ElementFallbackSaveData/46f776bd = 10` |
 | `4719c88c` | 229 | `/UIEncyclopediaSaveData/ItemsSaveData[0]/6fb2825d[0]/4719c88c = 0` |
-| `47bdefc0` | 3 | `(only in other saves)` |
 | `47c55cff` | 41 | `/UniverseSaveData/WorldSaveDataList[0]/RuntimeSaveDataList[0]/47c55cff = 0` |
 | `48071ad4` | 1 | `/48071ad4/PropertyValues[0]/55345fc6 = 3891440868` |
 | `480ac0dd` | 1 | `/SaveData/480ac0dd = 1842962400` |
 | `48477ca4` | 42 | `/UniverseSaveData/WorldSaveDataList[0]/InstanceSaveDataList[0]/ExtraSaveData/48477ca4 = packed[0]` |
 | `487f52aa` | 1 | `/Playthrough/487f52aa = 0` |
-| `48f10673` | 1842 | `/ProgressionSaveData/CharacterData[0]/ChildrenData[2]/Data/Data[0]/Item/AdditionalCategorization/48f10673/TagI` |
 | `4934c2a2` | 1 | `/4934c2a2/ULCsSaveData[0]/ULCId = 4049637896469086213` |
 | `493c2b8f` | 8 | `/UniverseSaveData/WorldSaveDataList[0]/ContextContainerSaveDataList[0]/6fb74772[0]/493c2b8f = 0` |
 | `49438e57` | 3439 | `/SettlementManagerSaveData/SettlementManagerDatas[0]/ElementsSaveData[0]/49438e57 = 4` |
@@ -81,14 +81,10 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `4c9d2455` | 186 | `(only in other saves)` |
 | `4d36c371` | 63 | `(only in other saves)` |
 | `4dbc7768` | 2 | `(only in other saves)` |
-| `4f46a9b0` | 12 | `(only in other saves)` |
 | `4ff787fb` | 2 | `/6f170ed7/WorldSaveDataArray[0]/4ff787fb[0]/Notoriety = 2298154554466` |
 | `5073cb67` | 1 | `/InstanceRunnerSaveData/5073cb67[0]/Memory/VisitedChoices = packed[0]` |
 | `50a047b9` | 116 | `/UniverseSaveData/WorldSaveDataList[0]/InstanceSaveDataList[0]/LayoutQuestSaveData/AdditionalSaveData[0]/Quest` |
 | `50ebe2d0` | 6 | `(only in other saves)` |
-| `51621014` | 4 | `/Playthrough/51621014 = 1742486737` |
-| `51ffa18a` | 12 | `/ProgressionSaveData/CharacterData[0]/ChildrenData[2]/51ffa18a/Data[0]/Item/ItemSettings = 2152722494469` |
-| `52ee6a12` | 63 | `(only in other saves)` |
 | `52faaa89` | 1 | `/PlayerDeedWorldSaveDataArray[0]/52faaa89/AccumulatedNotorietyModifierSaveDataArray[0]/Notoriety = 21849373928` |
 | `53d30202` | 54 | `(only in other saves)` |
 | `53e08e90` | 3303 | `(only in other saves)` |
@@ -143,14 +139,10 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `72b4497b` | 1 | `/InstanceRunnerSaveData/72b4497b[0]/Instance = 2189601589900` |
 | `732e7fc0` | 5 | `(only in other saves)` |
 | `733ae989` | 1 | `/SaveData/733ae989 = 0` |
-| `73a55f7d` | 12 | `/ProgressionSaveData/CharacterData[8]/ChildrenData[1]/73a55f7d[0]/Level = 0` |
 | `7452aa4c` | 1 | `(only in other saves)` |
-| `74e1abbb` | 12 | `/ProgressionSaveData/CharacterData[0]/ChildrenData[1]/74e1abbb = 0` |
 | `7507c0a0` | 1 | `(only in other saves)` |
 | `763816ac` | 1 | `/763816ac = 2226064266055` |
 | `765b49b8` | 3 | `(only in other saves)` |
-| `783b0bb8` | 3 | `/ProgressionSaveData/CharacterData[8]/ChildrenData[8]/783b0bb8 = 1` |
-| `78b29320` | 288 | `(only in other saves)` |
 | `79325ed3` | 3 | `/ProgressionSaveData/CharacterData[8]/ChildrenData[7]/ProgressionData/ResourceVaultSaveDatas[0]/79325ed3 = 546` |
 | `7968bdab` | 666 | `/AllyExplorationWorldSaveDataArray[0]/AllyExplorationSaveDataArray[0]/OpportunitySaveDataArray[0]/7968bdab = 1` |
 | `7994f9d5` | 1 | `/SaveData/7994f9d5 = packed[0]` |
@@ -162,7 +154,7 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `88146f1d` | 1 | `/88146f1d = 5822195221928083457` |
 | `9a103e27` | 5 | `/be9e6a5e[0]/9a103e27 = 2226923763314` |
 | `aed62872` | 1 | `/UniverseSaveData/WorldSaveDataList[0]/aed62872[0]/Identifier = raw 37` |
-| `b0e4db76` | 2 | `/MetaAISaveDatas[0]/b0e4db76/AliveUnits[0]/CommunityMember = 2281676513999` |
+| `b0e4db76` | 2 | `/MetaAISaveDatas[0]/b0e4db76/AliveUnits[0]/CommunityMember = 2281676512999` |
 | `ba791feb` | 1 | `/SaveData/ba791feb = packed[2]` |
 | `be9e6a5e` | 1 | `/be9e6a5e[0]/9a103e27 = 2226923763314` |
 | `c9de8433` | 1 | `/ExplorationSaveData[0]/c9de8433 = packed[4]` |

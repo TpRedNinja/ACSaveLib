@@ -161,16 +161,22 @@ namespace AcSaveLib.Games.Acsh
         public List<ulong> AcquiredSkills { get; init; } = new();
         public uint AcquiredSkillPoints { get; init; }
         public uint AcquiredSpecialSkillPoints { get; init; }
-        /// <summary>Items of InventoryProgressionSaveData.Data.</summary>
+        /// <summary>Items of InventoryProgressionSaveData.Data (the current inventory).</summary>
         public List<AcshInventoryItem> Items { get; init; } = new();
-        /// <summary>Items of InventoryProgressionSaveData key 51ffa18a (second list).</summary>
-        public List<AcshInventoryItem> SecondItems { get; init; } = new();
+        /// <summary>Items of InventoryProgressionSaveData.Gained (an InventorySaveData of every item gained).</summary>
+        public List<AcshInventoryItem> GainedItems { get; init; } = new();
         public List<AcshLoadoutEntry> Loadout { get; init; } = new();
 
         public bool HasItem(ulong itemSettings)
         {
             foreach (var i in Items) if (i.ItemSettings == itemSettings) return true;
-            foreach (var i in SecondItems) if (i.ItemSettings == itemSettings) return true;
+            return HasGained(itemSettings);
+        }
+
+        /// <summary>True when the item is in the Gained list.</summary>
+        public bool HasGained(ulong itemSettings)
+        {
+            foreach (var i in GainedItems) if (i.ItemSettings == itemSettings) return true;
             return false;
         }
 
@@ -204,7 +210,7 @@ namespace AcSaveLib.Games.Acsh
             {
                 var ch = new AcshProgressionCharacter();
                 var skills = new List<ulong>(); uint pts = 0, spts = 0;
-                var items = new List<AcshInventoryItem>(); var second = new List<AcshInventoryItem>(); var loadout = new List<AcshLoadoutEntry>();
+                var items = new List<AcshInventoryItem>(); var gained = new List<AcshInventoryItem>(); var loadout = new List<AcshLoadoutEntry>();
                 foreach (var child in c.Elements("ChildrenData"))
                 {
                     var sk = child.Get("AcquiredSkills");
@@ -213,12 +219,11 @@ namespace AcSaveLib.Games.Acsh
                     if (child.Get("Loadout") != null || child.Get("Data") != null)
                     {
                         items.AddRange(Items(data));
-                        var sec = new Props(child.GetByKey(0x51ffa18a)?.Children);
-                        second.AddRange(Items(sec));
+                        gained.AddRange(Items(child.Obj("Gained")));
                         foreach (var l in child.Obj("Loadout").Elements("Data")) loadout.Add(new AcshLoadoutEntry { ItemId = l.U32("ItemID"), Slot = l.U64("Slot") });
                     }
                 }
-                r.Characters.Add(new AcshProgressionCharacter { Character = c.U64("ProgressionCharacter"), AcquiredSkills = skills, AcquiredSkillPoints = pts, AcquiredSpecialSkillPoints = spts, Items = items, SecondItems = second, Loadout = loadout });
+                r.Characters.Add(new AcshProgressionCharacter { Character = c.U64("ProgressionCharacter"), AcquiredSkills = skills, AcquiredSkillPoints = pts, AcquiredSpecialSkillPoints = spts, Items = items, GainedItems = gained, Loadout = loadout });
             }
             return r;
         }

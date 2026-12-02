@@ -24,7 +24,7 @@ public static class AcshCli
                     Console.WriteLine($"quests: {q.Quests.Count} (completed {q.CompletedCount})");
                     Console.WriteLine($"territories: {ex.Territories.Count}  locations: {ex.Locations.Count} (completed {ex.CompletedLocations})");
                     Console.WriteLine($"characters: {pr.Characters.Count}  current 0x{pr.CurrentCharacter:x}");
-                    foreach (var c in pr.Characters) Console.WriteLine($"  0x{c.Character:x}: items {c.Items.Count}+{c.SecondItems.Count} skills {c.AcquiredSkills.Count} points {c.AcquiredSkillPoints} loadout {c.Loadout.Count}");
+                    foreach (var c in pr.Characters) Console.WriteLine($"  0x{c.Character:x}: items {c.Items.Count}+{c.GainedItems.Count} skills {c.AcquiredSkills.Count} points {c.AcquiredSkillPoints} loadout {c.Loadout.Count}");
                 }
                 var h = save.Header;
                 Console.WriteLine($"options: {h.IsOptions}  build: {h.BuildVersion}  modified: {DateTimeOffset.FromUnixTimeSeconds(h.FileModifiedTime):u}");
