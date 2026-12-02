@@ -2974,3 +2974,23 @@ AttributesInt
 # Valhalla (class names shown by ACViewer on array element rows; the key of an element object equals the CRC32 of its class name; likely)
 AddtionalOnlineSaveData
 UsedDeathContext
+WorldRewardsMappingSaveData
+RewardMappingSaveData
+OnlineGameSettingsSaveDataEntryBool
+
+# Valhalla (ACViewer screenshots of ManualSave02: RiverRaidGameModeSaveData, FireManagerSaveDatas BurnBoxes, SmokeFireZoneSaveDatas items, OnlineGameSettingsSaveData)
+WorldProgression
+RewardsMapping
+Reward
+DifficultyLevel
+CooldownDecreaseDifficulty
+TransformationMatrix
+HalfExtent
+FadeOutLength
+Radius
+CumulatedTime
+DestroyedVolume
+TotalVolume
+MilitaryNodes
+SettingName
+SettingValue
