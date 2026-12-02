@@ -3638,3 +3638,6 @@ Property_0x7CF77B6D
 Property_0x280C79BB
 FirstTimeUserExperienceDone
 UbisoftConnectWelcomeDone
+Property_0xBA791FEB
+Property_0x54B6FAD7
+Property_0x480AC0DD
