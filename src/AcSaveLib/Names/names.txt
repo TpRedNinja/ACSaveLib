@@ -2948,3 +2948,7 @@ LastCompleteLayers
 ClueWasKnown
 ClueWasFound
 QuestInstantiationHandle
+
+# Valhalla (ACViewer screenshots of AssassinProgressionSaveData, ShopDataList[7] CollectorShopData)
+DeliveriesData
+DeliveredItems
