@@ -3580,3 +3580,6 @@ WasQueuedInCurrentRefresh
 Property_0xCCFC4148
 RecruitmentState
 IsDialogueCompleted
+IsStarted
+TitleDisplayHelperAtCompletion
+Property_0x0232A77E
