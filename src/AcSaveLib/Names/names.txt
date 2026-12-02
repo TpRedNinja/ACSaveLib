@@ -3599,3 +3599,4 @@ UnconditionalValue
 HasPlayerCompletedContract
 Property_0x3FD5DDDA
 Property_0x2E82FFAE
+EntityContainer
