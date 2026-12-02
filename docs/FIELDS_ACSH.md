@@ -33,7 +33,7 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 - Accomplishments, statistics, settlement, community members, ally/associate data, universe and world data stay in the node tree.
 
 ## Unnamed keys
-50 distinct keys over the seven saves (not counting the keys `00000016`, `00000019` and `0000002d`, which are raw blobs inside variable values and are not named), with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
+44 distinct keys over the seven saves (not counting the keys `00000016`, `00000019` and `0000002d`, which are raw blobs inside variable values and are not named), with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
 
 | key | count | example path |
 | --- | --- | --- |
@@ -48,11 +48,9 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `468d57a2` | 18 | `/UniverseSaveData/WorldSaveDataList[0]/CompletedObjectSaveDataList[0]/468d57a2 = 2178804098294` |
 | `480ac0dd` | 1 | `/SaveData/480ac0dd = 1842962400` |
 | `4a78f412` | 1 | `/4a78f412 = 0` |
-| `4bae58a9` | 1 | `/4bae58a9/OasisLineID = 12438107875066500908` |
 | `4c870b14` | 1 | `/SaveData/4c870b14/RegisteredIcons = packed[72]` |
 | `4dbc7768` | 2 | `(only in other saves)` |
 | `4ff787fb` | 2 | `/6f170ed7/WorldSaveDataArray[0]/4ff787fb[0]/Notoriety = 2298154554466` |
-| `5073cb67` | 1 | `/InstanceRunnerSaveData/5073cb67[0]/Memory/VisitedChoices = packed[0]` |
 | `54b6fad7` | 1 | `/SaveData/54b6fad7 = 1` |
 | `559e8867` | 1 | `/559e8867 = packed[1]` |
 | `57eb5d08` | 2 | `/64e56ec8/SmugglingSaveData[0]/57eb5d08 = 2281691450066` |
@@ -70,10 +68,6 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `700f307f` | 1 | `/700f307f = raw 29` |
 | `713e1bc8` | 152 | `/InquiryObjectSaveDataArray[0]/713e1bc8 = 65535` |
 | `7207b81f` | 4 | `/SaveEntries[0]/ProceduralQuestSaveData/QuestSaveData/ExtensionContainer/QuestExtensionSaveDataList[0]/7207b81` |
-| `72b4497b` | 1 | `/InstanceRunnerSaveData/72b4497b[0]/Instance = 2189601589900` |
-| `733ae989` | 1 | `/SaveData/733ae989 = 0` |
-| `763816ac` | 1 | `/763816ac = 2226064266055` |
-| `7994f9d5` | 1 | `/SaveData/7994f9d5 = packed[0]` |
 | `7c8923e6` | 4 | `/SaveEntries[0]/ProceduralQuestSaveData/QuestSaveData/ExtensionContainer/QuestExtensionSaveDataList[0]/7c8923e` |
 | `7cf77b6d` | 1 | `/7cf77b6d = 0` |
 | `85e523d4` | 1 | `/85e523d4 = 18446744073709551615` |
