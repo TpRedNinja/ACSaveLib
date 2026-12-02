@@ -3621,3 +3621,9 @@ StateValue
 DiscoveryIndex
 Property_0x7207B81F
 Property_0x7C8923E6
+LastFlashbackEntityPosition
+LegendSaveData
+SeenSequences
+NotorietyAlertsSaveDataArray
+DominantNotoriety
+Property_0xB0E4DB76
