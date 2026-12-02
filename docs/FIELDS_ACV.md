@@ -22,7 +22,8 @@ Typed models in `src/AcSaveLib/Games/Acv/` (`AcvSaveFile.Header`, `.Game`, `.Opt
 - Each `ProgressionCharacterData` entry has the Mirage fields plus `AdrenalinPoints` (400 in the first entry). The first character (`0x1932A82ACE5`, the `SelectedCharacter`) has 696 acquired skills, 536 skill points, max life 327, XP 991250, master level 132, renown 3500 and 643 inventory entries; the other two have max life 10. [likely]
 
 ## Options (`AcvOptionsData`)
+- `OnlineProfileSaveData` of the options save holds `PawnSaveData` (`SpawnedPawns`: 23 entries of `PawnOnlineId`, `PawnProfileId` (`LowWord`, `HighWord`), `CustomizationIds` (14 ObjectIDs), `InventoryIds` (8 ObjectIDs), `ModifTimestampInSec`; `RecruitedOrDismissedPawns`: 1 entry of `PawnOnlineId`, `PawnProfileId`, `IsRecruited`). These are not typed. [confirmed]
 - `PlayerOptionsSaveData` in the options save, read as in Mirage. Enum options are stored as U64 with the value in the low 32 bits. [likely]
 
 ## Not typed
-- Everything else stays in the node tree; 74 distinct keys are unnamed (68 property names and 6 tiny value keys).
+- Everything else stays in the node tree; 64 distinct keys are unnamed (58 property names and 6 tiny value keys).

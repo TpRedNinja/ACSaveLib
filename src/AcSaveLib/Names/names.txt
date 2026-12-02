@@ -2911,3 +2911,15 @@ AssociatedCharacter
 CosmeticStructure
 HighestScore
 TargetCount
+
+# Valhalla (ACViewer screenshots of the options save, OnlineProfileSaveData)
+PawnSaveData
+SpawnedPawns
+SpawnedPawn
+PawnOnlineId
+PawnProfileId
+CustomizationIds
+InventoryIds
+ModifTimestampInSec
+RecruitedOrDismissedPawns
+RecruitedOrDismissedPawn
