@@ -3596,3 +3596,4 @@ RemainingPersistencyTime
 SpawningBehavior
 Property_0x14C0E207
 UnconditionalValue
+HasPlayerCompletedContract
