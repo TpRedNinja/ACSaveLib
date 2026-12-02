@@ -33,7 +33,7 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 - Accomplishments, statistics, settlement, community members, ally/associate data, universe and world data stay in the node tree.
 
 ## Unnamed keys
-57 distinct keys over the seven saves (not counting the keys `00000016`, `00000019` and `0000002d`, which are raw blobs inside variable values and are not named), with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
+54 distinct keys over the seven saves (not counting the keys `00000016`, `00000019` and `0000002d`, which are raw blobs inside variable values and are not named), with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
 
 | key | count | example path |
 | --- | --- | --- |
@@ -62,9 +62,7 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `59caf086` | 1 | `(only in other saves)` |
 | `5a2d8d3d` | 152 | `/InquiryObjectSaveDataArray[0]/5a2d8d3d = 1` |
 | `5ac909de` | 1 | `/PlayerDeedWorldSaveDataArray[0]/52faaa89/TugOfWarAccumulatedNotorietyModifierSaveDataArray[0]/5ac909de[0]/Mod` |
-| `5f3377e8` | 1 | `/ProgressionSaveData/Data[0]/ProgressionData/5f3377e8 = raw 37` |
 | `61e7245a` | 11 | `/NotorietySystemSaveData/NotorietyContainerSaveData[0]/61e7245a = 2145610602047` |
-| `62a7f9cb` | 3 | `/ProgressionSaveData/Data[1]/ProgressionData/ChildrenData[0]/Entries[0]/62a7f9cb = 2352614206968` |
 | `62f6ac22` | 1 | `(only in other saves)` |
 | `68f6b550` | 1 | `/68f6b550 = 1` |
 | `69735ecb` | 1 | `(only in other saves)` |
@@ -78,7 +76,6 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `72b4497b` | 1 | `/InstanceRunnerSaveData/72b4497b[0]/Instance = 2189601589900` |
 | `733ae989` | 1 | `/SaveData/733ae989 = 0` |
 | `763816ac` | 1 | `/763816ac = 2226064266055` |
-| `79325ed3` | 3 | `/ProgressionSaveData/CharacterData[8]/ChildrenData[7]/ProgressionData/ResourceVaultSaveDatas[0]/79325ed3 = 546` |
 | `7994f9d5` | 1 | `/SaveData/7994f9d5 = packed[0]` |
 | `7c8923e6` | 4 | `/SaveEntries[0]/ProceduralQuestSaveData/QuestSaveData/ExtensionContainer/QuestExtensionSaveDataList[0]/7c8923e` |
 | `7cf77b6d` | 1 | `/7cf77b6d = 0` |
