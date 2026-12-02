@@ -2970,3 +2970,7 @@ AvengeSaveData
 UsedDeathContexts
 ExpirationDate
 AttributesInt
+
+# Valhalla (class names shown by ACViewer on array element rows; the key of an element object equals the CRC32 of its class name; likely)
+AddtionalOnlineSaveData
+UsedDeathContext
