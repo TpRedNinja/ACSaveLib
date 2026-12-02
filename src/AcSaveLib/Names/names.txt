@@ -3501,3 +3501,11 @@ WorldLogicCompletionWorldSaveData
 WorldPinSaveDataGroup
 WorldSaveDataArray
 WorldSaveDataList
+
+# Shadows ACViewer screenshot of the options save (SaveGameFile; confirmed: CRC32 of the name equals the key at the viewer row)
+Descriptors
+Sound
+EntryNameCrc
+EnumDataDesc
+# [likely] PropertyID: viewer row name in the type descriptors; key also in the options PropertyValues entries
+PropertyID

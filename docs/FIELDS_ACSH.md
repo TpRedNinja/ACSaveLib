@@ -29,7 +29,7 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 - Accomplishments, statistics, settlement, community members, ally/associate data, universe and world data stay in the node tree.
 
 ## Unnamed keys
-151 distinct keys over the seven saves, with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
+147 distinct keys over the seven saves, with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
 
 | key | count | example path |
 | --- | --- | --- |
@@ -51,13 +51,11 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `3877c4f6` | 1 | `/QuestSystemSaveData/3877c4f6/ContainerSaves[0]/Key/Key = 2315304388911955968` |
 | `38b42fdb` | 1 | `(only in other saves)` |
 | `39322ef4` | 1 | `(only in other saves)` |
-| `394fec80` | 5 | `/BuildVersion/394fec80 = 248820` |
 | `3c605486` | 1 | `(only in other saves)` |
 | `3d4fb9d8` | 1 | `/Playthrough/3d4fb9d8 = 0` |
 | `3e32370e` | 5 | `(only in other saves)` |
 | `3fd5ddda` | 1 | `/ExplorationWorldSaveData[0]/ExplorationSaveData[1]/3fd5ddda = packed[0]` |
 | `41a2a906` | 1 | `/41a2a906/Entities[0]/Entity = 2289612697422` |
-| `42f781a2` | 624 | `/739fb386/ObjectModelDescriptors/Enums[0]/Entries[0]/42f781a2 = 4220638899` |
 | `441988fc` | 7 | `(only in other saves)` |
 | `4601c3f1` | 1 | `(only in other saves)` |
 | `468d57a2` | 18 | `/UniverseSaveData/WorldSaveDataList[0]/CompletedObjectSaveDataList[0]/468d57a2 = 2178804098294` |
@@ -93,13 +91,11 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `51ffa18a` | 12 | `/ProgressionSaveData/CharacterData[0]/ChildrenData[2]/51ffa18a/Data[0]/Item/ItemSettings = 2152722494469` |
 | `52079d4a` | 303 | `/QuestSystemSaveData/DatabaseSaveData/697788ac[0]/52079d4a[0]/Key/Key = 16106127360` |
 | `52491135` | 1 | `/52491135/Character = 2108411092570` |
-| `52cfd584` | 39 | `(only in other saves)` |
 | `52ee6a12` | 63 | `(only in other saves)` |
 | `52faaa89` | 1 | `/PlayerDeedWorldSaveDataArray[0]/52faaa89/AccumulatedNotorietyModifierSaveDataArray[0]/Notoriety = 21849373928` |
 | `53d30202` | 54 | `(only in other saves)` |
 | `53e08e90` | 3303 | `(only in other saves)` |
 | `54b6fad7` | 1 | `/SaveData/54b6fad7 = 1` |
-| `55345fc6` | 380 | `/48071ad4/PropertyValues[0]/55345fc6 = 3891440868` |
 | `559e8867` | 1 | `/559e8867 = packed[1]` |
 | `57b33eb2` | 2 | `(only in other saves)` |
 | `57eb5d08` | 2 | `/64e56ec8/SmugglingSaveData[0]/57eb5d08 = 2281691450066` |
@@ -153,7 +149,6 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `72b4497b` | 1 | `/InstanceRunnerSaveData/72b4497b[0]/Instance = 2189601589900` |
 | `732e7fc0` | 5 | `(only in other saves)` |
 | `733ae989` | 1 | `/SaveData/733ae989 = 0` |
-| `739fb386` | 1 | `/739fb386/ObjectModelDescriptors/Classes = raw 439977` |
 | `73a55f7d` | 12 | `/ProgressionSaveData/CharacterData[8]/ChildrenData[1]/73a55f7d[0]/Level = 0` |
 | `7452aa4c` | 1 | `(only in other saves)` |
 | `74e1abbb` | 12 | `/ProgressionSaveData/CharacterData[0]/ChildrenData[1]/74e1abbb = 0` |
