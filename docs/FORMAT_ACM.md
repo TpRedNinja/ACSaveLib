@@ -11,7 +11,7 @@ Reader: `Games/Acm/AcmSaveFile.cs` (read-only: key recovery, decryption, decompr
 ## Encryption
 - From offset `0x28` to the end the data is XORed with a 16 byte key: byte `i` uses `key[(i - fileLength) mod 16]` (`XorTailCipher`). [confirmed]
 - One key decrypts all fourteen saves. [confirmed]
-- The key is not the MD5 of the folder id or of the header ids. Its derivation is not known. [confirmed]
+- The key is the MD5 of the Ubisoft account id read backwards (byte `i` of the file uses `md5[(fileLength - i) mod 16]`): the Mirage key equals the Valhalla key, which equals that value for the account folder id (see `docs/FORMAT_ACV.md`). It is not the MD5 of the header ids. [confirmed]
 - The reader recovers the key from known plaintext and never fixes it in code: version `52`, magic `0x00FEDBAC`, the constant `71 18 01 AA 7F 2C F2 C4` at `0x38`, then the container signature and header. One key position is not covered and is found by search (every container must decode and parse). [confirmed]
 
 ## Stream and containers
