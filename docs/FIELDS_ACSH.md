@@ -33,7 +33,7 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 - Accomplishments, statistics, settlement, community members, ally/associate data, universe and world data stay in the node tree.
 
 ## Unnamed keys
-31 distinct keys over the seven saves (not counting the keys `00000016`, `00000019` and `0000002d`, which are raw blobs inside variable values and are not named), with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
+25 distinct keys over the seven saves (not counting the keys `00000016`, `00000019` and `0000002d`, which are raw blobs inside variable values and are not named), with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
 
 | key | count | example path |
 | --- | --- | --- |
@@ -44,18 +44,12 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `38b42fdb` | 1 | `(only in other saves)` |
 | `39322ef4` | 1 | `(only in other saves)` |
 | `3c605486` | 1 | `(only in other saves)` |
-| `468d57a2` | 18 | `/UniverseSaveData/WorldSaveDataList[0]/CompletedObjectSaveDataList[0]/468d57a2 = 2178804098294` |
 | `480ac0dd` | 1 | `/SaveData/480ac0dd = 1842962400` |
 | `4a78f412` | 1 | `/4a78f412 = 0` |
 | `54b6fad7` | 1 | `/SaveData/54b6fad7 = 1` |
-| `559e8867` | 1 | `/559e8867 = packed[1]` |
-| `57eb5d08` | 2 | `/64e56ec8/SmugglingSaveData[0]/57eb5d08 = 2281691450066` |
-| `597de4cf` | 25 | `/698ec12e/SStoreItemsSaveData[0]/597de4cf = 0` |
 | `59caf086` | 1 | `(only in other saves)` |
-| `5ac909de` | 1 | `/PlayerDeedWorldSaveDataArray[0]/52faaa89/TugOfWarAccumulatedNotorietyModifierSaveDataArray[0]/5ac909de[0]/Mod` |
 | `68f6b550` | 1 | `/68f6b550 = 1` |
 | `69735ecb` | 1 | `(only in other saves)` |
-| `6bc91322` | 2 | `/4934c2a2/ULCsSaveData[0]/6bc91322[0]/ObjectID = 2240850728508` |
 | `6c057fd7` | 114 | `(only in other saves)` |
 | `6d0e8278` | 1 | `/6d0e8278 = 0` |
 | `7cf77b6d` | 1 | `/7cf77b6d = 0` |

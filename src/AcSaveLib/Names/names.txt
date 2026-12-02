@@ -3627,3 +3627,9 @@ SeenSequences
 NotorietyAlertsSaveDataArray
 DominantNotoriety
 Property_0xB0E4DB76
+IsConsumable
+ULCItemsSaveData
+NotorietyOperationSaveDataArray
+Property_0x559E8867
+StockpileEntityID
+CompletedObjectID
