@@ -2965,3 +2965,8 @@ FactionRelationStatus
 PlayerRank
 TimerSaveDatas
 AvengeSaveData
+
+# Valhalla (ACViewer screenshots of AssassinSaveGameData, OnlineGameSaveData AvengeSaveData and DataPlatformAttributesSaveData)
+UsedDeathContexts
+ExpirationDate
+AttributesInt
