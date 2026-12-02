@@ -3065,31 +3065,42 @@ Cooldown
 # Valhalla (ManualSave01_1; strings in ACValhalla.exe whose CRC32 equals an unnamed key: class names and the words Source, Threshold and Duration; likely)
 WatchedZoneSaveData
 SpawnerSaveData
-ArenaScenarioSaveData
 LocatedStaticEntitySaveData
 OdinPowerIsNewAttribute
 OdinPowerEntry
 OdinPowerUpgradeEntry
 OdinPowerSlotEntry
-WorldProgressionValue
 PlayerPersistentModifiers
-WorldProgressionValueRewardSaveDataTU7_3
-WorldProgressionValueSaveDataTU7_3
-RebelMissionTemplateSaveData
-RebelMissionWorldSaveData
-KingsTributeControllerSaveData
 Source
-Threshold
 Duration
 
 # Valhalla (ManualSave01_1; CRC32 of words combined from the exe strings and other names; fit the position, no source string and no viewer row; guess)
 TimeRemaining
 UpgradeEnum
-ExtraSaveData
-LocationData
 GlobalOrientation
-MissionType
-ScenarioID
 IsActivated
+# Valhalla (ACViewer screenshots of ManualSave01_1: AssassinSaveGameDataArena, TU8 RebelMissionSystemSaveData, TU7_3 WorldProgressionValueSaveDataContainers, TU7 KingsTributeControllersSaveData)
+MissionSaveDatas
+TemplateSaveDatas
+HistorySaveDatas
+WorldProgressionValuesSaveData
+LevelUpRewardsSaveData
+LevelDownRewardsSaveData
+HasRewardBeenGiven
+ProposalsSaveData
+TrackedProposalStringID
+CompletedFlareOfDayModifiers
+ArenaScenarioSaveData
+ExtraSaveData
+KingsTributeControllerSaveData
+LocationData
+MissionType
+RebelMissionTemplateSaveData
+RebelMissionWorldSaveData
 SavedValue
+ScenarioID
+Threshold
 UIInfo
+WorldProgressionValue
+WorldProgressionValueRewardSaveDataTU7_3
+WorldProgressionValueSaveDataTU7_3
