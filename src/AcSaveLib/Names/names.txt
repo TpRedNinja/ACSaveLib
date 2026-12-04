@@ -3654,3 +3654,6 @@ Property_0x01B4354D
 Property_0xE3917477
 Property_0xE71C08C5
 Property_0x8D0B0BFC
+# ACS ProgressionLogSaveGameData (ACViewer XML export)
+Property_0x4EDE1E24
+Property_0x711DA661
