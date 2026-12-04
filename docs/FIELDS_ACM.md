@@ -29,5 +29,5 @@ Typed models in `src/AcSaveLib/Games/Acm/` (`AcmSaveFile.Header`, `.Game`, `.Opt
 - `AccountSave01` holds the replay data: `ReplayMissionSaveData.ReplaySaveData` entries of `QuestID`, `IsCompleted`, `IsNew`, `TryCount` (25 entries, all completed) and challenge entries of `MissionID`, `ChallengeID`, `IsCompleted` (100 entries), plus `AccountRewards`. The three container keys `06c03216`, `21ca0792`, `87de9be5` and `987a4f2f` are unnamed and read by key. [likely]
 
 ## Not typed
-- Everything else stays in the node tree; 22 distinct keys are unnamed (18 property names and 4 tiny value keys).
+- Everything else stays in the node tree; 17 distinct keys are unnamed (13 property names and 4 tiny value keys). `324d5d2d` is `AfflictionSpawnData`, `441aec84` is `ReplayRewardProgressSaveData`, and `5a87b460`, `f8cd3505` and `53b5eacc` are `Property_0x` rows in the ACViewer XML export of `AutoSave01` [confirmed].
 - Typed models: quests in `AcmQuestModels.cs` (`AcmQuestSystem`, `AcmQuestOperator` with completed and in-progress checkpoint counts), collectibles in `AcmCollectibleModels.cs` (`AcmExploration`: territories with each completion and its exploration state, locations with activities, intels with entity and raw position, RHPs). The `InventoryItemDataList` entries are `AcmCollectedItem` in `AcmProgressionModels.cs`. [confirmed]

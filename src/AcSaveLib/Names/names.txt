@@ -3700,3 +3700,9 @@ VoiceChatVolume
 VoiceChatButtonActionType
 # ACRogue options (name shown by ACViewer in the AC4 profile PlayerOptionsSaveData at the same position)
 SourceMusicVolume
+# ACM (ACViewer XML of AutoSave01: AfflictionSpawnData, AssassinReplayMissionSaveData, AssassinSaveGameDLCQuickStartMetaData)
+AfflictionSpawnData
+ReplayRewardProgressSaveData
+Property_0x5A87B460
+Property_0xF8CD3505
+Property_0x53B5EACC
