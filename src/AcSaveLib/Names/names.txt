@@ -3649,3 +3649,8 @@ Property_0x55C432C6
 Property_0x9ED74287
 Property_0xD99BBFDE
 Property_0xDFAA4E68
+# ACRogue profile save (ACViewer XML export)
+Property_0x01B4354D
+Property_0xE3917477
+Property_0xE71C08C5
+Property_0x8D0B0BFC
