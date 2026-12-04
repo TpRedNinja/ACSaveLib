@@ -28,7 +28,6 @@ Mainline games in release order. Short name, full name, then progress.
 | ACM | Assassin's Creed Mirage | XOR with a 16 byte key anchored to the file end (recovered from known plaintext) | Oodle Kraken chunked containers (managed C# decoder, container version 3, stored chunks) | CRC32-keyed property stream, read-only reader with typed header, game, options and account models (`acm` CLI, `Games/Acm`) | done; 33 distinct keys unnamed; see docs/FORMAT_ACM.md, docs/FIELDS_ACM.md |
 | ACSH | Assassin's Creed Shadows | XOR with a 16 byte key anchored to the file end (the MD5 of the Ubisoft account id, recovered from known plaintext) | Oodle Kraken chunked containers (managed C# decoder, container version 3) | CRC32-keyed property stream, read-only reader with typed header, quest, exploration, progression, game data and options models (`acsh` CLI, `Games/Acsh`) | done; 17 distinct keys unnamed in the seven saves; see docs/FORMAT_ACSH.md, docs/FIELDS_ACSH.md |
 | ACBFR | Assassin's Creed IV Black Flag Resynced | XOR with a 16 byte key anchored to the file end (the MD5 of the Ubisoft account id, recovered from known plaintext) | Oodle Kraken chunked containers (managed C# decoder, container version 3) | CRC32-keyed property stream, read-only reader with typed header, quest, exploration, progression, game data and options models (`acbfr` CLI, `Games/Acbfr`) | done; 7 distinct property keys unnamed |
-| ACBFR | Assassin's Creed Black Flag Resynced | - | - | - | not started |
 
 ## Quick start
 ```
