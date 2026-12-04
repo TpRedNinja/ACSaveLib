@@ -3657,3 +3657,8 @@ Property_0x8D0B0BFC
 # ACS ProgressionLogSaveGameData (ACViewer XML export)
 Property_0x4EDE1E24
 Property_0x711DA661
+# ACOd (names from ACViewer XML of 7.save; CRC32 of the name equals the key)
+ProceduralQuestOperatorWorldSpecificSaveData
+MetaAICageSaveData
+CageState
+Property_0x3A23A542
