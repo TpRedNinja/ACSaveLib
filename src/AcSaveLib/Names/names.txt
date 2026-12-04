@@ -454,6 +454,7 @@ WorldEconomyShopSettings
 CurrentGoldChestAmount
 GenericContractAssignementSaveData
 WorldEconomyShopSaveData
+WorldEconomyShopSaveDataList
 TraineeSettingsSaveData
 ContractHistoryParams
 BuildingSaveData
