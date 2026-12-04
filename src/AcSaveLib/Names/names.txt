@@ -3695,3 +3695,8 @@ QuestEventLocationMapping
 LocationSpawnInfos
 ExitRunReason
 TotalBossKilled
+# ACR options save (CRC32 of names in the ACR MP ini; order VoiceChatEnabled, VoiceChatVolume, VoiceChatButtonActionType matches the ini)
+VoiceChatVolume
+VoiceChatButtonActionType
+# ACRogue options (name shown by ACViewer in the AC4 profile PlayerOptionsSaveData at the same position)
+SourceMusicVolume

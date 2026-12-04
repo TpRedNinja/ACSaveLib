@@ -11,7 +11,7 @@ Layout, encryption and containers are in `FORMAT_ACR.md`. The reader is `Games/A
 - Not seen in a viewer yet: no Revelations field is confirmed against the game.
 
 ## Open
-- Unnamed keys (`acr <file> unknown`): 0 in the two game saves, 40 in the options save. ACViewer XML exports of the game saves and the profile do not contain the options containers 3-5 and show no `Property_0x` rows, so they name none of them.
+- Unnamed keys (`acr <file> unknown`): 0 in the two game saves, 38 in the options save (`cf74fe85` VoiceChatVolume and `096ba47c` VoiceChatButtonActionType are named by CRC32 of the keys in `ACRevelationsMP.ini`; they sit right after `VoiceChatEnabled`, in the ini order) [likely]. ACViewer XML exports of the game saves and the profile do not contain the options containers 3-5 and show no `Property_0x` rows, so they name none of them.
 - Meaning of containers 2 and 3 in game saves (roots `0x409E7FAE`, `0x3EBD922B`).
 - Options save containers 3-5 (roots `0xC9876D66`, `0xB4B55039`, `0xDBEB7469`) are unnamed.
 - Typed models for Revelations-only structures (bombs, crafting, Den defence, Penrose, dice game).
