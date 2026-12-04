@@ -3947,3 +3947,9 @@ Property_0x803B6293
 Property_0x48DD936F
 Property_0x90C335BF
 Property_0x531A26A9
+# ACBFR (CRC32 of word combinations from schema words, guess)
+IsLocal
+IsDestroyed
+MaxHealth
+PreviousHealth
+Transform
