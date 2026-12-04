@@ -26,6 +26,7 @@ if (args.Length >= 3 && args[0] == "aco") return AcoCli.Run(args);
 if (args.Length >= 3 && args[0] == "acod") return AcodCli.Run(args);
 if (args.Length >= 3 && args[0] == "acm") return AcmCli.Run(args);
 if (args.Length >= 3 && args[0] == "acsh") return AcshCli.Run(args);
+if (args.Length >= 3 && args[0] == "acbfr") return AcbfrCli.Run(args);
 if (args.Length >= 3 && args[0] == "acv") return AcvCli.Run(args);
 if (args.Length >= 3 && args[0] == "acr") return AcrCli.Run(args);
 if (args.Length < 3 || args[0] != "ac4") { Console.WriteLine("usage: AcSaveLib.Cli ac4 <file.save> summary|missions|tree [depth] [name]|unknown"); return 1; }
