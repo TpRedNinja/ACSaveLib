@@ -3953,3 +3953,17 @@ IsDestroyed
 MaxHealth
 PreviousHealth
 Transform
+# ACBFR (ACViewer XML export of AutoSave01, PropertyName rows)
+CanDeactivateOnlyWhenPlayerIsFarAway
+IsBoardingActive
+SpatialTargetHandle
+Replaces
+IsConditionVerified
+HasCelebrated
+# ACBFR (ACViewer XML export of AutoSave01, PropertyID rows)
+Property_0x22338F32
+Property_0x718AC147
+Property_0xD4C775C5
+Property_0xA43C9D33
+Property_0x192E5235
+Property_0xEBC3B40F
