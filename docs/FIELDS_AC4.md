@@ -34,7 +34,7 @@ The owner's ACViewer exports `DataPC*.index.txt` (lines `0x<16 hex>: Name.Type`,
 `ForgeIndex.LoadFolder(dir)` (Names/ForgeIndex.cs) maps any u64 ID in a save to its name; CLI: `ac4 <file> named <index-folder>`.
 Verified: Sequence 3 CurrentMission = SQ03_M05_Hunting.Mission, World = CaribbeanSea.World, PlayerPortal = ...SQ03_M05_Hunting_MissionStart.WorldTransitionPortal,
 mission and group IDs resolve to names (e.g. SQ02M10_Havana.Mission).
-This names ID VALUES only. Property NAMES (the CRC keys) are still unnamed.
+This names ID VALUES only; the property names (the CRC keys) are all resolved.
 ID types found inside the other top-level fields (scan of 5 saves): Accomplishment, Entity (collectibles/world objects),
 InventoryItemSettings, AnimusDatabaseEntry, EntityGroup, EntityBuilder, World, WorldTransitionPortal, ShipHealthData,
 MapIconWorldManager, UIProgressTrackerSubCategory. Which field holds which type is not yet mapped (GUESS: AccomplishmentManagerData->Accomplishment,
