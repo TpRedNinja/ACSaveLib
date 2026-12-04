@@ -46,7 +46,7 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 - Settlement, community members, ally/associate data, encyclopedia and the other universe and world data stay in the node tree.
 
 ## Unnamed keys
-17 distinct keys over the seven saves (not counting the keys `00000016`, `00000019` and `0000002d`, which are raw blobs inside variable values and are not named), with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
+8 distinct keys over the seven saves (not counting the keys `00000016`, `00000019` and `0000002d`, which are raw blobs inside variable values and are not named), with the highest occurrence count in one save and an example path (taken from `ManualSave01` or the options save).
 
 | key | count | example path |
 | --- | --- | --- |
@@ -67,3 +67,5 @@ Typed models in `src/AcSaveLib/Games/Acsh/` (`AcshSaveFile.Header`, `.Quests`, `
 | `d40731c4` | 1 | `(only in other saves)` |
 | `de7722a5` | 1 | `(only in other saves)` |
 | `fe5efc6c` | 1 | `/fe5efc6c[0]` (options save, array of 3 `ModifierSetterContainerPhotoModeItemSetting`) |
+
+Keys named from ACViewer XML (`PropertyID` rows, shown as `Property_0x`): `be9e6a5e` (list of `TemperamentAwarenessSaveEntry`), `9a103e27` (handle) and `057508c7` (Single) inside those entries, `2ad5378e` (list), `01646901` (list) and `69735ecb` (handle) in `SwitchStorySaveData`, `39322ef4` (UInt32, last value of `AssassinSaveGameData`), `6d0e8278` (UInt32, last value of `HubRedSaveMetaData`), `85e523d4` (UInt64, the only value of `UIOpportunitySaveGameData`) [confirmed].

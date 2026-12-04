@@ -3706,3 +3706,13 @@ ReplayRewardProgressSaveData
 Property_0x5A87B460
 Property_0xF8CD3505
 Property_0x53B5EACC
+# ACSH (ACViewer XML export, PropertyID rows)
+Property_0x01646901
+Property_0x69735ECB
+Property_0x39322EF4
+Property_0x6D0E8278
+Property_0x85E523D4
+Property_0xBE9E6A5E
+Property_0x057508C7
+Property_0x9A103E27
+Property_0x2AD5378E
