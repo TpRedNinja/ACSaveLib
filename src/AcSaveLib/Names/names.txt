@@ -3686,3 +3686,12 @@ TotalRunCompletions
 UsedFountains
 ResetModuleSaveData
 WorldDistributorSaveData
+# ACV (ACViewer XML of AutoSave: named rows)
+HeatZoneSaveDataObjects
+TotalDeathsByBoss
+FavorUses
+CurrentProgressRatio
+QuestEventLocationMapping
+LocationSpawnInfos
+ExitRunReason
+TotalBossKilled
