@@ -3676,3 +3676,13 @@ Property_0xE53454AD
 Property_0x4A2607EB
 Property_0xDECB15FC
 Property_0x04F7084D
+# ACV (ACViewer screenshot of RogueLikeSaveDataObject)
+OverAllTrackers
+HelCastleKnownRooms
+TimePlayedOutsideRSA
+TotalRunAbandonments
+TotalRunAttempts
+TotalRunCompletions
+UsedFountains
+ResetModuleSaveData
+WorldDistributorSaveData
