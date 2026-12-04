@@ -3662,3 +3662,17 @@ ProceduralQuestOperatorWorldSpecificSaveData
 MetaAICageSaveData
 CageState
 Property_0x3A23A542
+# ACV (ACViewer XML exports: RogueLikeSaveDataObject, AssassinSaveGameMetaData, FishingSaveData, AssassinQuestSaveData)
+Property_0x0C5A9A2D
+Property_0x35EA462A
+Property_0x3B7AB52F
+Property_0x4B051C60
+Property_0x66C052BC
+Property_0x779C1937
+Property_0xA193CF0F
+Property_0xA66A326F
+Property_0xCF92E315
+Property_0xE53454AD
+Property_0x4A2607EB
+Property_0xDECB15FC
+Property_0x04F7084D
