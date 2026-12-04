@@ -20,4 +20,5 @@ Reader: `Games/Acbfr/AcbfrSaveFile.cs` (read-only: key recovery, decryption, dec
 
 ## Names
 - 105 keys are named by CRC32 of a name in `ACViewer/schema/AC_BF_Resync_1_0_7.schema` (the rows were not seen in ACViewer). [likely]
-- 146 distinct property keys and 7 tiny value keys (`00000016`, `00000019`, `0000001a`, `0000001d`, `0000001e`, `00000025`, `0000002d`) are unnamed over the 17 saves; none of them matches a name in any schema in the ACViewer `schema` folder. [confirmed]
+- 25 keys are named by CRC32 of class name strings in `ACBlackFlag.exe` (`FortSaveData`, `KenwayFleetSaveData`, `KenwayFleetSectorSaveData`, `ConditionalEventSaveData`, `HarpooningSaveData`, `TemperamentGameSaveData`, `CrewRoleGameSaveData`, `CrewSpawnRecordSaveData`, `RestrictedSaveData` and 16 more; the exe holds class names, not field names). [likely]
+- 121 distinct property keys and 7 tiny value keys (`00000016`, `00000019`, `0000001a`, `0000001d`, `0000001e`, `00000025`, `0000002d`) are unnamed over the 17 saves; none of them matches a name in any schema in the ACViewer `schema` folder. [confirmed]
