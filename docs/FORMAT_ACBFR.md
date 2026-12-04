@@ -1,6 +1,6 @@
 # Assassin's Creed IV Black Flag Resynced (PC) save format
 
-Reader: `Games/Acbfr/AcbfrSaveFile.cs` (read-only: key recovery, decryption, decompression, property stream; no typed models yet), CLI verb `acbfr <file> summary|tree [depth] [name]|flat|unknown`.
+Reader: `Games/Acbfr/AcbfrSaveFile.cs` (read-only: key recovery, decryption, decompression, property stream, typed header, quest, exploration, progression, game data and options models, see `docs/FIELDS_ACBFR.md`), CLI verb `acbfr <file> summary|tree [depth] [name]|flat|unknown`.
 
 ## Files
 - 17 saves read, from the game's Ubisoft `savegames\<account id>\66088` folder: `ACBlackFlag[AutoSave01..10].save`, `ACBlackFlag[ManualSave01..06].save`, `ACBlackFlag[Options].save`. [confirmed]

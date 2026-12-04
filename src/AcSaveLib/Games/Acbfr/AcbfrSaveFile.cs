@@ -44,6 +44,17 @@ namespace AcSaveLib.Games.Acbfr
         /// <summary>Items of all containers, concatenated.</summary>
         public List<Node> Root { get; private set; } = new();
 
+        /// <summary>Typed header (first container fields).</summary>
+        public AcbfrHeader Header => AcbfrHeader.From(Root);
+
+        public AcbfrQuestSystem Quests => AcbfrQuestSystem.From(new Props(Root));
+        public AcbfrExploration Exploration => AcbfrExploration.From(new Props(Root));
+        public AcbfrProgression Progression => AcbfrProgression.From(new Props(Root));
+        /// <summary>Accomplishments, statistics, notoriety, season and world logic completion (game saves).</summary>
+        public AcbfrGameData GameData => AcbfrGameData.From(Root);
+        /// <summary>Typed options (options save).</summary>
+        public AcbfrOptionsData Options => AcbfrOptionsData.From(Root);
+
         public static AcbfrSaveFile Load(string path) => Parse(File.ReadAllBytes(path));
 
         public static AcbfrSaveFile Parse(byte[] file)

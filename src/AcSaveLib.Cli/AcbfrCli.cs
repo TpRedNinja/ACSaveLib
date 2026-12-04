@@ -15,10 +15,35 @@ public static class AcbfrCli
         switch (args[2])
         {
             case "summary":
+                Console.WriteLine($"header id: {save.HeaderId}");
                 Console.WriteLine($"key:   {BitConverter.ToString(save.Key)}");
                 Console.WriteLine($"containers: {save.Containers.Count} [{string.Join(", ", save.Containers.Select(c => c.Length))}]");
                 Console.WriteLine($"top level items: {save.Root.Count}");
-                Console.WriteLine($"header id: {save.HeaderId}");
+                if (!save.Header.IsOptions)
+                {
+                    var q = save.Quests; var ex = save.Exploration; var pr = save.Progression;
+                    Console.WriteLine($"quests: {q.Quests.Count} (completed {q.CompletedCount})");
+                    Console.WriteLine($"territories: {ex.Territories.Count}  locations: {ex.Locations.Count} (completed {ex.CompletedLocations})");
+                    Console.WriteLine($"characters: {pr.Characters.Count}  current 0x{pr.CurrentCharacter:x}");
+                    foreach (var c in pr.Characters) Console.WriteLine($"  0x{c.Character:x}: items {c.Items.Count}+{c.GainedItems.Count} skills {c.AcquiredSkills.Count} points {c.AcquiredSkillPoints} loadout {c.Loadout.Count}");
+                    var g = save.GameData;
+                    Console.WriteLine($"accomplishments: {g.Accomplishments.Count} (completed {g.Accomplishments.Count(a => a.Completed)})  notoriety entries: {g.Notoriety.Count}");
+                    Console.WriteLine($"season: 0x{g.Season:x} progression {g.SeasonProgression}  mode {g.SeasonProgressionMode}  world logic objects: {g.WorldLogicCompletions.Sum(w => w.CompletedObjects.Count)}  icons: {g.IconOwners.Count}");
+                    Console.WriteLine($"distance: {g.Statistics.PlayerCumulatedDistance}  ran {g.Statistics.PlayerRanCumulatedDistance}  rode {g.Statistics.PlayerRodeCumulatedDistance}  swam {g.Statistics.PlayerSwamCumulatedDistance}");
+                }
+                else
+                {
+                    var o = save.Options;
+                    Console.WriteLine($"option values: {o.OptionValueCount}  accomplishments: {o.Accomplishments.Count}  unlocked dlc ids: {string.Join(",", o.UnlockedDlcIds)}");
+                    Console.WriteLine($"boot flow: video {o.LastSeenVideoVersion}  first time done {o.FirstTimeUserExperienceDone}  prologue done {o.NarrativePrologueDone}");
+                }
+                var h = save.Header;
+                Console.WriteLine($"options: {h.IsOptions}  build: {h.BuildVersion}  modified: {DateTimeOffset.FromUnixTimeSeconds(h.FileModifiedTime):u}");
+                Console.WriteLine($"time played: {h.TimePlayed}  global: {h.GlobalTimePlayed}  app: {h.AppPlayTime}");
+                Console.WriteLine($"iteration: {h.CurrentIteration}  saves: {h.TotalSaveCount}  builds: {h.BuildHistory.Count}");
+                foreach (var d in h.DlcDependencies) Console.WriteLine($"dlc: {d.PackageId} {d.Name}");
+                if (h.HasMetadata)
+                    Console.WriteLine($"chapter {h.CurrentChapter}  level {h.PlayerLevel}  power {h.PlayerPower}  knowledge {h.KnowledgeLevel}  difficulty 0x{h.DifficultyMode:x}  '{h.LocationValue}'  '{h.TrackedQuestValue}'");
                 break;
             case "tree":
             {
