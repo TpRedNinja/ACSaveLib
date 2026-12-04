@@ -454,6 +454,7 @@ WorldEconomyShopSettings
 CurrentGoldChestAmount
 GenericContractAssignementSaveData
 WorldEconomyShopSaveData
+WorldEconomyShopSaveDataList
 TraineeSettingsSaveData
 ContractHistoryParams
 BuildingSaveData
@@ -3641,3 +3642,77 @@ UbisoftConnectWelcomeDone
 Property_0xBA791FEB
 Property_0x54B6FAD7
 Property_0x480AC0DD
+# ACB (keys the ACViewer XML export shows as PropertyID hashes; the viewer has no name for them, so this is their name)
+Property_0x0900AA54
+Property_0x4F436D86
+Property_0x55C432C6
+Property_0x9ED74287
+Property_0xD99BBFDE
+Property_0xDFAA4E68
+# ACRogue profile save (ACViewer XML export)
+Property_0x01B4354D
+Property_0xE3917477
+Property_0xE71C08C5
+Property_0x8D0B0BFC
+# ACS ProgressionLogSaveGameData (ACViewer XML export)
+Property_0x4EDE1E24
+Property_0x711DA661
+# ACOd (names from ACViewer XML of 7.save; CRC32 of the name equals the key)
+ProceduralQuestOperatorWorldSpecificSaveData
+MetaAICageSaveData
+CageState
+Property_0x3A23A542
+# ACV (ACViewer XML exports: RogueLikeSaveDataObject, AssassinSaveGameMetaData, FishingSaveData, AssassinQuestSaveData)
+Property_0x0C5A9A2D
+Property_0x35EA462A
+Property_0x3B7AB52F
+Property_0x4B051C60
+Property_0x66C052BC
+Property_0x779C1937
+Property_0xA193CF0F
+Property_0xA66A326F
+Property_0xCF92E315
+Property_0xE53454AD
+Property_0x4A2607EB
+Property_0xDECB15FC
+Property_0x04F7084D
+# ACV (ACViewer screenshot of RogueLikeSaveDataObject)
+OverAllTrackers
+HelCastleKnownRooms
+TimePlayedOutsideRSA
+TotalRunAbandonments
+TotalRunAttempts
+TotalRunCompletions
+UsedFountains
+ResetModuleSaveData
+WorldDistributorSaveData
+# ACV (ACViewer XML of AutoSave: named rows)
+HeatZoneSaveDataObjects
+TotalDeathsByBoss
+FavorUses
+CurrentProgressRatio
+QuestEventLocationMapping
+LocationSpawnInfos
+ExitRunReason
+TotalBossKilled
+# ACR options save (CRC32 of names in the ACR MP ini; order VoiceChatEnabled, VoiceChatVolume, VoiceChatButtonActionType matches the ini)
+VoiceChatVolume
+VoiceChatButtonActionType
+# ACRogue options (name shown by ACViewer in the AC4 profile PlayerOptionsSaveData at the same position)
+SourceMusicVolume
+# ACM (ACViewer XML of AutoSave01: AfflictionSpawnData, AssassinReplayMissionSaveData, AssassinSaveGameDLCQuickStartMetaData)
+AfflictionSpawnData
+ReplayRewardProgressSaveData
+Property_0x5A87B460
+Property_0xF8CD3505
+Property_0x53B5EACC
+# ACSH (ACViewer XML export, PropertyID rows)
+Property_0x01646901
+Property_0x69735ECB
+Property_0x39322EF4
+Property_0x6D0E8278
+Property_0x85E523D4
+Property_0xBE9E6A5E
+Property_0x057508C7
+Property_0x9A103E27
+Property_0x2AD5378E

@@ -27,5 +27,5 @@ Typed models in `src/AcSaveLib/Games/Acv/` (`AcvSaveFile.Header`, `.Game`, `.Opt
 - `PlayerOptionsSaveData` in the options save, read as in Mirage. Enum options are stored as U64 with the value in the low 32 bits. [likely]
 
 ## Not typed
-- Everything else stays in the node tree; 40 distinct keys are unnamed in the ten game saves (34 property names and 6 tiny value keys).
+- Everything else stays in the node tree; 10 distinct keys are unnamed in the ten game saves (4 property names and 6 tiny value keys).
 - Typed models: quests in `AcvQuestModels.cs` (`AcvQuestSystem`, `AcvQuestOperator` with completed and in-progress checkpoint counts), collectibles in `AcvCollectibleModels.cs` (`AcvExploration`: territories with each completion and its exploration state, locations with activities, intels with entity and raw position, RHPs). The `InventoryItemDataList` entries are `AcvCollectedItem` in `AcvProgressionModels.cs`. [confirmed]
