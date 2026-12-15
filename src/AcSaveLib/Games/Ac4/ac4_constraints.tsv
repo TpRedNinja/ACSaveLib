@@ -1,0 +1,139 @@
+constraint_id	mission_id	mission_name	optional	text_line	text	condition_ids	condition_kinds	details
+0x91E81BB44	0x669E09DC0	SQ02M10_Havana	True	458626	tackle the pickpocket	0x91E81BF16	DominoOutput	entity=SQ10_M10_Constraint_Chase
+0x91E81BB4B	0x669E09DC0	SQ02M10_Havana	True	458627	use smoke bombs to escape combat	0x91F900304	DominoOutput	entity=SQ02_M10_Constraint_UseSmokeBomb
+0x91F90036D	0x669E09DC1	SQ02_M20_Help_Stede_Bonnet	True	458641	hire dancers to distract guards	0xCC48DAE60	DominoOutput	entity=SQ02_M20_dancer_constraint
+0x91F90036F	0x669E09DC1	SQ02_M20_Help_Stede_Bonnet	True	458642	stay out of combat	0x91F90037B	PlayerStealth	
+0xC7E75BB19	0x669E09DC1	SQ02_M20_Help_Stede_Bonnet	False			0xC7E75BB1B	DominoOutput	entity=SQ02_M20_Domino_FailCondition
+0xC7E75BD4B	0x669E09DC1	SQ02_M20_Help_Stede_Bonnet	False			0xC7E75BD4C	DominoOutput	entity=SQ02_M20_Domino_FailCondition02
+0xE82148CF7	0x669E09DC1	SQ02_M20_Help_Stede_Bonnet	False			0xE82148CF8	DominoOutput	entity=SQ02_M20_stage_desynch_domino
+0x8C0D2282F	0x669E09DC2	SQ02M30_Meet_Torres	True	458656	complete Rogers' shooting challenge	0x8C0D22830	DominoOutput	entity=SQ02_M30_woodes_challenge
+0x8C0D22832	0x669E09DC2	SQ02M30_Meet_Torres	True	458657	pickpocket all Templars: %d/%d	0xCAC5F1752	DisplayedCountSub	count=3; entity=SQ02_M30_pickpocket_constraint
+0x8C0D22848	0x669E09DC3	SQ02M40_The_Sage	True	458687	tackle the Sage from above	0x8C0D2284B	DominoOutput	entity=SQ02_M40_tackle_constraint
+0x8C0D2284A	0x669E09DC3	SQ02M40_The_Sage	True	458686	use the pistol in combat	0x8C0D2285B	DominoOutput	entity=SQ02_M40_head_shot_constraint
+0xDB11E95C3	0x669E09DC3	SQ02M40_The_Sage	False			0xDB11E95C4	DominoOutput	entity=SQ02_M40_Sage_fight_domino
+0x8BEF1B4AA	0x669E09DC4	SQ02M50_Save_the_Sage	True	458701	stay out of combat	0x8BEF1B4AB	PlayerStealth	
+0x8BEF1B4AD	0x669E09DC4	SQ02M50_Save_the_Sage	True	458702	kill guards from stalking zones: %d/%d	0x8BEF1BAB7	DisplayedCountSub	count=3
+0x839E2B8A9	0x669E09DC5	SQ02M60_Spanish_Wreck	True	458671	free 23 pirates	0x839E2B8AA	DominoOutput	entity=SQ02_M60_StealElDorado
+0xA04E32E54	0x669E09DC5	SQ02M60_Spanish_Wreck	True	458672	kill guards from behind corners: %d/%d	0xCB5872971	DisplayedCountSub	count=3; entity=SQ02_M60_DetectionConstraint
+0xCA6CBFA02	0x8F9362F2C	SQ03_M05_Hunting	True	458793	shoot an iguana	0xCA6CBFA08	DominoOutput	entity=SQ03_M05_Domino_Constraint_Gun_Iguana
+0xCA721E1CB	0x8F9362F2C	SQ03_M05_Hunting	True	458794	air assassinate an ocelot	0xCA6CBFA08	DominoOutput	entity=SQ03_M05_Domino_Constraint_AirAssassinate_Ocelot
+0x9097E992F	0x669E09E2D	SQ03_M10_Nassau	True	458734	disarm and kill guards: %d/%d	0xCC07164A5	DisplayedCountSub	count=3; entity=SQ03_M10_OC_Disarm
+0x9097E992D	0x669E09E2D	SQ03_M10_Nassau	True	458733	shoot the rope to save the pirate	0x9097E9930	DominoOutput	entity=SQ03_M10_OC_ShootRope
+0xD788EC5F7	0x669E09E2D	SQ03_M10_Nassau	False			0xD788EC5F8	DominoOutput	entity=SQ03_M10_LeadPlayerToHanging
+0x8509108A6	0x6BB638CCE	SQ03_M20_I_am_a_Pirate	True	458748	use a swivel to kill sailors: %d/%d	0xCC010829B	DisplayedCountSub	count=3
+0x8509108A9	0x6BB638CCE	SQ03_M20_I_am_a_Pirate	True	458749	plunder 20 rum	0x8509108AA	DominoOutput	entity=SQ03_M20_Domino_PlunderConstraint
+0x850C4FD8C	0x669E09E2F	SQ03M30_Edward_the_Pirate	True	458763	plunder a hunter ship	0xC1D7D1B92	DominoOutput	entity=SQ03_M30_Domino_PlunderHunter
+0x850C4FD9F	0x669E09E2F	SQ03M30_Edward_the_Pirate	True	458764	plunder 30 sugar	0x850C4FDA0	DominoOutput	entity=SQ03_M30_Domino_GatherSugar
+0xCB5ECA45D	0x78611BF7C	SQ03_M35_Plantation	True	515975	sabotage alarm bells: %d/%d	0xCBC9CA23F	DisplayedCountSub	count=2; entity=SQ03_M35_AlarmBell_Constraint
+0x8AF5D82E8	0x78611BF7C	SQ03_M35_Plantation	True	515974	stay out of combat	0x8AF5D8382	DominoOutput	entity=SQ03_M35_NavalOptionalConstraints
+0x8553908C3	0x78611BF7C	SQ03_M35_Plantation	False			0x8553908C4	DominoOutput	entity=SQ03_M35_AbacoFailConditions
+0x855391DDC	0x78611BF7C	SQ03_M35_Plantation	False	526048	do not get detected.	0x855391DDD	DominoOutput	entity=SQ03_M35_AbacoFailConditions
+0x9DA0D69B9	0x78611BF7C	SQ03_M35_Plantation	False			0x9DA0D69BA	DominoOutput	entity=SQ03_M35_CatIsland_FailConditions
+0xC7DBB82BD	0x78611BF7C	SQ03_M35_Plantation	False			0xC7DBB82BE	DominoOutput	entity=SQ03_M35_Locate_FailureConditions
+0xC7DBB82C2	0x78611BF7C	SQ03_M35_Plantation	False	526048	do not get detected.	0xC7DBB82BE	DominoOutput	entity=SQ03_M35_Locate_FailureConditions
+0xC805EAEAB	0x78611BF7C	SQ03_M35_Plantation	False	526048	do not get detected.	0xC9FDF7E04	DominoOutput	entity=SQ03_M35_Locate_FailureConditions
+0xCA1F761C8	0x78611BF7C	SQ03_M35_Plantation	False	526048	do not get detected.	0xCA1F761CA	DominoOutput	entity=SQ03_M35_NavalTail_End
+0xCA4D753CF	0x78611BF7C	SQ03_M35_Plantation	False			0xCA4D753D3	DominoOutput	entity=SQ03_M35_Goto_Timer
+0xD3C2EF5A2	0x78611BF7C	SQ03_M35_Plantation	False			0xD3C2EF5A3	DominoOutput	entity=SQ03_M35_Eavesdrop_Domino_Plantation
+0xD3EA7AA0F	0x78611BF7C	SQ03_M35_Plantation	False			0xD3EA7AA10	DominoOutput	entity=SQ03_M35_CatIsland_EavesdropFailure
+0xD4E9AF61F	0x78611BF7C	SQ03_M35_Plantation	False			0xD4E9AF620	DominoOutput	entity=SQ03_M35_NavalTail_End
+0xD7977F393	0x78611BF7C	SQ03_M35_Plantation	False			0xD7977F394	DominoOutput	entity=SQ03_M35_NavalTail_Intro
+0xDEDD83A29	0x78611BF7C	SQ03_M35_Plantation	False			0xDEDD83A2B	DominoOutput	entity=SQ03_M35_Domino_WalkandTalk
+0xE2CDC60E4	0x78611BF7C	SQ03_M35_Plantation	False			0xE2CDC60E5	DominoOutput	entity=SQ03_M35_PlayerOnSwindlerShip
+0xCC612834F	0x669E09E30	SQ03M40_Blackbeard	True	552728	use one broadside to sink 2 boats	0xCC6128354	DominoOutput	entity=SQ03_M40_Constraint_Broadside_domino
+0xCC6128351	0x669E09E30	SQ03M40_Blackbeard	True	552729	use heavy shot to sink ships: %d/%d	0xCD94DEFB0	DisplayedCountSub	count=2; entity=SQ03_M40_HeavyShot_constraint_domino
+0x84082A0D8	0x669E09E31	SQ03M50_Kill_Ducasse	True	458642	stay out of combat	0xD4ECD45D5	PlayerNotDetected	
+0x84082A107	0x669E09E31	SQ03M50_Kill_Ducasse	True	458809	air assassinate Du Casse	0x84082A108	DominoOutput	entity=HID_ACGA_SQ03_M50_DucasseManager_DOM
+0x9CEACC2B1	0x669E09E39	SQ04M20_Cozumel	False	526048	do not get detected.	0xE04153F82	PlayerNotDetected	
+0x9CEACC2BC	0x669E09E39	SQ04M20_Cozumel	False	459198	do not kill any anyone	0x9CEACC2BE	DominoOutput	entity=SQ04_M20_Domino_FailureCondition_Kills
+0x9CEACC39C	0x669E09E39	SQ04M20_Cozumel	True	459200	knock out assassins: %d/%d	0xCA9351ECF	DisplayedCountSub	count=3; entity=SQ04_M20_Domino_SynchCondition_DisableAssassins
+0xCA9353239	0x669E09E39	SQ04M20_Cozumel	True	459353	loot treasure chests: %d/%d	0xDCDC01B9F	DisplayedCountSub	count=4; entity=SQ04_M20_Domino_SynchCondition_LootTreasureChest
+0xBEB92E8F0	0x669E09E3A	SQ04M30_The_Temple	False	341629	DESYNCHRONIZED: ally dead	0x970D63350	Distance	distance outside 55
+0x970D6334F	0x669E09E3A	SQ04M30_The_Temple	False	341629	DESYNCHRONIZED: ally dead	0x970D63350	Distance	distance outside 45
+0x8A0B298CB	0x669E09E3B	SQ04M40_Reach_Your_Ship	False	459231		0x8A0B298CD	DominoOutput	entity=SQ04_M40_Domino_Big_Counter_Hostages
+0x8A0B298CF	0x669E09E3B	SQ04M40_Reach_Your_Ship	True	537019	use sleep darts on guards: %d/%d	0xB7CAF7D32	DisplayedCountSub	count=8; entity=SQ04_M40_BlowPipeConstraint_Dominio
+0x9123928A0	0x669E09E3B	SQ04M40_Reach_Your_Ship	True	537020	use berserk darts on guards: %d/%d	0xCC1F06F00	DisplayedCountSub	count=2; entity=SQ04_M40_BlowPipeConstraint_Dominio_002
+0xADDE2BBEE	0x669E09E42	SQ05M10_The_Forts	True	459261	use the mortar to damage the fort	0xADDE2BC50	DominoOutput	entity=SQ05_M10_The_Forts_Naval_Optional_Constraint
+0xADDE2BC4E	0x669E09E42	SQ05M10_The_Forts	True	459262	use a running assassinate to kill the officer	0xCB2F8CF4B	KillTargetMethod	Run; entity=CAR_f_PotG_CaptainA
+0x7FD675E47	0x669E09E43	SQ05M20_Find_the_Sage	True	459276	kill gunners: %d/%d	0xCA79C914B	DisplayedCountSub	count=4; entity=SQ05_M20_Domino_Constraint_Gunners
+0xCA9979B7E	0x669E09E43	SQ05M20_Find_the_Sage	True	459277	kill guards stunned by smoke bombs: %d/%d	0xCA79C914B	DisplayedCountSub	count=5
+0xD65A71285	0x669E09E43	SQ05M20_Find_the_Sage	False			0xD65A71286	DominoOutput	entity=SQ05_M20_Ambush_Failure_Distance_Check
+0xDE61C3BAB	0x669E09E43	SQ05M20_Find_the_Sage	False			0xDE61C3BAC	DominoOutput	entity=SQ05_M20_Domino_Desynch_Player_Kill_Prins
+0xE205C502F	0x669E09E43	SQ05M20_Find_the_Sage	False			0xE205C5030	DominoOutput	entity=SQ05_M20_Eavesdrop_Controller
+0x7E779FA9C	0x669E09E44	SQ05M30_Kill_Laurens_Prins	True	459292	use berserk darts on brutes: %d/%d	0xCC2091F0E	DisplayedCountSub	count=2; entity=SQ05_M30_Domino_SynchCondition_BerserkGuard
+0x7F2B6DE4C	0x669E09E44	SQ05M30_Kill_Laurens_Prins	True	459291	use sleep darts on gunners: %d/%d	0xCC2091F14	DisplayedCountSub	count=2; entity=SQ05_M30_Domino_SynchCondition_SleepGuard
+0x884D85521	0x669E09F8A	SQ09M10_Templars_Meeting	True	459586	kill brutes: %d/%d	0xCA9F053DA	DisplayedCountSub	count=4
+0x884D8552B	0x669E09F8A	SQ09M10_Templars_Meeting	True	459585	sabotage alarm bells: %d/%d	0xCBE044E33	DisplayedCountSub	count=2; entity=SQ09_M10_Domino_OptionalConstraint_SabotageBells
+0x8A2C4605F	0x669E09F8A	SQ09M10_Templars_Meeting	False	341628	DESYNCHRONIZED: detected	0x8A2C46060	DominoOutput	entity=SQ09_M10_Domino_MovingOddZone
+0xC80BF572A	0x669E09F8A	SQ09M10_Templars_Meeting	False	341630	DESYNCHRONIZED: target died	0xC80BF5730;0xC80BF5731	CharacterTakeDamage;CharacterTakeDamage	entity=SQ09_M10_Coord_Animate_Static_Tail_Torres; entity=SQ09_M10_Coord_Animate_Static_Tail_ElTiburon
+0xD01974611	0x669E09F8A	SQ09M10_Templars_Meeting	False	341630	DESYNCHRONIZED: target died	0xD01974612;0xD01974612	CharacterTakeDamage;CharacterTakeDamage	entity=SQ09_M10_Coord_Animate_Static_Locate_Hornigold; entity=SQ09_M10_Coord_Animate_Static_Locate_Rogers
+0xDD7D786FE	0x669E09F8A	SQ09M10_Templars_Meeting	False	341628	DESYNCHRONIZED: detected	0xDD83ED81B	DominoOutput	entity=SQ09_M10_Domino_FailureDetected_Locate
+0xEF987E14B	0x669E09F8A	SQ09M10_Templars_Meeting	False			0xEF987E14F	DominoOutput	entity=SQ09_M10_EavesdropFailSafe_Domino
+0xEF987E14D	0x669E09F8A	SQ09M10_Templars_Meeting	False			0xEF987E150	DominoOutput	entity=SQ09_M10_EavesdropFailSafe_Domino
+0x8DA4DB4AA	0x669E09F8B	SQ09M20_Kill_Cockram_and_Burgess	True	459600	double assassinate Cockram and Burgess	0xCCBB369FC	DominoOutput	entity=SQ09_M20_double_assassinate_constraint
+0x8DA4DB4AD	0x669E09F8B	SQ09M20_Kill_Cockram_and_Burgess	True	459601	free pirates: %d/%d	0xCAC5F07E4	DisplayedCountSub	count=2; entity=SQ09_M20_save_pirate_constraint_001
+0xB15B262C3	0x40DA6747F	SQ06M20_Florida_Treasures	True	459353	loot treasure chests: %d/%d	0xCB0F6C870	DisplayedCountSub	count=3; entity=CAR_U_S06_M20_Chest_Constraint_Domino
+0xB15B262C5	0x40DA6747F	SQ06M20_Florida_Treasures	True	459354	avoid being attacked by a shark	0xB15B26776	DominoOutput	entity=SQ06_M20_Shark_Constraint_Domino
+0x7C3CFA089	0x669E09E4E	SQ06M30_Defend_Blackbeard	True	459368	rescue survivors: %d/%d	0xCB60413AC	DisplayedCountSub	count=5; entity=SQ06_M30_Domino_RescueSurvivors
+0xC635C9894	0x669E09E4E	SQ06M30_Defend_Blackbeard	True	459369	kill guards stunned by smoke bombs: %d/%d	0xCD94DEFB0	DisplayedCountSub	count=3
+0x784E07DB0	0x669E09E4F	SQ06M40_Charleston	False	10002429	don't let the soldiers ring the alarm bell	0xDA1796F65	DominoOutput	entity=SQ06_M40_AlarmBell_Detection
+0xBBA994CDD	0x669E09E4F	SQ06M40_Charleston	False	459384	WARNING: return to the Jackdaw	0xBBA994CDE	DominoOutput	entity=SQ06_M40_TRG_Warning_01
+0xC981AD8A0	0x669E09E4F	SQ06M40_Charleston	True	10002232	use sleep darts on crocodiles: %d/%d	0xD80534F88	DisplayedCountSub	count=3
+0xC98FEEB43	0x669E09E4F	SQ06M40_Charleston	True	10002234	skin a crocodile	0xD80534F8D	AccomplishmentEvent	
+0x8FCEAD796	0x669E09E56	SQ07_M10_The_Kings_Pardon	False			0x8FCEACF9A	DominoOutput	entity=SQ07_M10_MonitorAlarmBell_Fail
+0x8FDA75E74	0x669E09E56	SQ07_M10_The_Kings_Pardon	True	459399	sabotage the alarm bell	0x9E5238584	DominoOutput	entity=SQ07_M10_Monitor_DisableAlarmBell_OC
+0x8FDA75FA0	0x669E09E56	SQ07_M10_The_Kings_Pardon	True	459400	kill guards while hanging from a ledge: %d/%d	0xCAD248C64	DisplayedCountSub	count=3; entity=SQ07_M10_MonitorLedgeKills
+0xE2DA6DF92	0x669E09E56	SQ07_M10_The_Kings_Pardon	False			0xE2DA6DF93	DominoOutput	entity=SQ07_M010_SC070_Domino_CS_WoodesEntersFort
+0xE2DA6DF99	0x669E09E56	SQ07_M10_The_Kings_Pardon	False			0xE2DA6DF9A	DominoOutput	entity=SQ07_M010_SC070_Domino_CS_WoodesEntersFort
+0xE2DA6DF9C	0x669E09E56	SQ07_M10_The_Kings_Pardon	False			0xE2DA6DF9D	DominoOutput	entity=SQ07_M010_SC070_Domino_CS_WoodesEntersFort
+0xE53980272	0x669E09E56	SQ07_M10_The_Kings_Pardon	False			0xE53980273	DominoOutput	entity=SQ07_M010_SC070_Domino_CS_WoodesEntersFort
+0x8FDA75EBB	0x669E09E58	SQ07_M20_Get_Gunpowder	True	551954	kill 4 guards in one kill streak	0xD3E37E74A	DominoOutput	entity=SQ07_M20_OC_KillStreak
+0x9106B36A1	0x669E09E58	SQ07_M20_Get_Gunpowder	True	459415	use blowpipe darts on guards: %d/%d	0xCAD248C03	DisplayedCountSub	count=10; entity=SQ07_M20_OC_SleepingDarts
+0x8CA34B73F	0x669E09E57	SQ07_M30_Kill_Chamberlain	True	459429	kill guards from stalking zones: %d/%d	0xD7925152A	DisplayedCountSub	count=3
+0x8BF0ED06D	0x669E09E57	SQ07_M30_Kill_Chamberlain	True	459430	air assassinate Chamberlaine	0x8BF0ED06E	DominoOutput	entity=SQ07_M30_OC_AirAssassinate
+0xAAD40A6B8	0x669E09E59	SQ07_M40_Pirates_Escape	True	459444	use the mortar to sink ships: %d/%d	0xCEEB24D57	DisplayedCountSub	count=3
+0xAAD40A6BA	0x669E09E59	SQ07_M40_Pirates_Escape	True	459445	use barrels to sink a ship	0xE7F5E13D5	AccomplishmentEvent	
+0x9DDAB2C53	0x669E09F81	SQ08M10_Blackbeards_Death	False	503387	reach the Jackdaw	0x9FC1E97B7;0xBD6366FA1	DisplayedTimer;Timed	
+0xB0558FD96	0x669E09F81	SQ08M10_Blackbeards_Death	True	459525	use heavy shot to incapacitate the Man O' War: %d/%d	0xCAD56D364	DisplayedCountSub	count=1; entity=NOR_SQ08M10_NavalConstraint_Domino
+0xB0558FDA6	0x669E09F81	SQ08M10_Blackbeards_Death	True	459524	kill guards: %d/%d	0xCAD56D362	DisplayedCountSub	count=4
+0xBF14E9DAA	0x669E09F81	SQ08M10_Blackbeards_Death	False			0xBF14E9DDE	DominoOutput	entity=NOR_SQ08M10_MoWDeathConstraint_RELOAD_Domino
+0xBF200AC56	0x669E09F81	SQ08M10_Blackbeards_Death	False			0xBF200AC57	DominoOutput	entity=NOR_SQ08M10_Forestdesync_Domino
+0xC3C8E233B	0x669E09F81	SQ08M10_Blackbeards_Death	False			0xC3C8E231B;0xD346392CD	DominoOutput;DominoOutput	entity=NOR_SQ08M10_Eavesdrop_DesyncConditions; entity=NOR_SQ08M10_EavesDrop_GunDesyncCondition
+0xC735DAE76	0x669E09F81	SQ08M10_Blackbeards_Death	False			0xC735DAE7C	DominoOutput	entity=NOR_SQ08M10_SpyMeetup_Desync_Domino
+0xC735DB32D	0x669E09F81	SQ08M10_Blackbeards_Death	False			0xC735DB32E	DominoOutput	entity=NOR_SQ08M10_Desync_SwimtoJackDaw_Domino
+0xD6BD47988	0x669E09F81	SQ08M10_Blackbeards_Death	False			0xD6BD479E4	DominoOutput	entity=NOR_SQ08M10_TargetDeathDesync_Domino
+0x9BC162662	0x669E09F82	SQ08M20_The_Crazy_Vane	True	459539	damage the Royal African Pearl with an upgraded ram	0xCD71AF961	DominoOutput	entity=SQ08_M20_Ramming_constraint_domino
+0x9BC162665	0x669E09F82	SQ08M20_The_Crazy_Vane	True	459540	use the fort’s defenses to sink a ship	0x9BC162666	DominoOutput	entity=SQ08_M20_HealthConstraint_Domino
+0xC947220A6	0x669E09F83	SQ08M30_Marooned	True	459554	skin animals: %d/%d	0xCA63EEED3	DisplayedCountSub	count=3; entity=SQ08_M30_Domino_OptionalConstraint_SkinAnimals
+0xC96FC5FF4	0x669E09F83	SQ08M30_Marooned	True	552731	air assassinate Vane	0xC96FC5FF5	KillTargetMethod	Air; entity=SQ08_M30_Domino_BossFight_Ruins
+0xCBA27FC27	0x669E09F83	SQ08M30_Marooned	False			0xCBA27FC28	Distance	distance outside 75; entity=SQ08_M30_Domino_Vane_Bossfight_Mangrove
+0xCBA758702	0x669E09F83	SQ08M30_Marooned	False			0xCBA75871D	Distance	distance outside 75; entity=SQ08_M30_Domino_BossFight_Ruins
+0x804D8CBE7	0x669E09F8C	SQ10M10_42_Ships	False	549133	WARNING: do not get detected by Portuguese ships	0x804D8CBE8	DominoOutput	entity=SQ10_M10_DetectionFailure
+0xA3E5C1642	0x669E09F8C	SQ10M10_42_Ships	True	459631	stay out of combat	0xCBD8458A4	PlayerNotDetected	
+0xA3E5C1684	0x669E09F8C	SQ10M10_42_Ships	True	459632	use a rope swing to kill the captain	0xA3E5C1685	DominoOutput	entity=SQ10_M10_Bell_OpCon
+0xD4DA3E39C	0x669E09F8C	SQ10M10_42_Ships	False	341629	DESYNCHRONIZED: ally dead	0xD4DA3E39D	DominoOutput	entity=SQ10_M10_NavalGameplay
+0x91F900381	0x669E09FF4	SQ10M20_Kill_Hornigold	True	459646	stay out of combat while finding Hornigold	0xA558D7852	DominoOutput	entity=SQ10_M20_ShipHealth_Constraint_domino
+0x91F900383	0x669E09FF4	SQ10M20_Kill_Hornigold	True	459647	air assassinate Hornigold	0x91F90038E	KillTargetMethod	Air; entity=SQ10_M20_Domino_SpawnHornigold
+0x6E19AB4F6	0x669E09FF3	SQ10M30_In_the_Observatory	True	551953	incapacitate all guardians while unarmed	0xD76CD4733	DominoOutput	entity=SQ10_M30_Unarmed_Constraint_Domino
+0x6E19AB4F8	0x669E09FF3	SQ10M30_In_the_Observatory	True	461069	incapacitate guardians from stalking zones: %d/%d	0xCAF0626DC	DisplayedCountSub	count=5; entity=SQ10_M30_Unarmed_Constraint_Domino
+0xB801576CE	0x669E09FF3	SQ10M30_In_the_Observatory	False			0xB801576CF	DominoOutput	entity=SQ10_M30_SC40_WalkTalk_Domino
+0x8B083ED8B	0x669E09FFB	SQ11M10_Prison_Break	True	546893	sabotage alarm bells: %d/%d	0xCACA7DBD6	DisplayedCountSub	count=3; entity=SQ11_M10_Domino_SuccessConstraint_BellDeactivation
+0x8A9C53FB8	0x669E09FFB	SQ11M10_Prison_Break	True	459679	visit old friends: %d/%d	0xCACA7DBD6	DisplayedCountSub	count=2; entity=SQ11_M10_Domino_Success_Condition_OldFriend
+0x845C2F7FC	0x669E0A004	SQ11M30_Join_the_Assassins	True	461084	use the rope dart to hang guards: %d/%d	0xCC1987DC5	DisplayedCountSub	count=2; entity=SQ11_M30_Domino_Rope_Assassination_Constraint
+0xCA20D9ED3	0x669E0A004	SQ11M30_Join_the_Assassins	True	461085	use the rope dart to pull guards: %d/%d	0xCC1987DCC	DisplayedCountSub	count=3; entity=SQ11_M30_Domino_Constraint_Pull_RopeDart
+0x7B52FA8B7	0x669E0A005	SQ12_M10_Kill_Woodes_Roger	False			0x78BF4412D	DominoOutput	entity=SQ12_M10_Foreigner_Escaped_Fail
+0x7B8042D0F	0x669E0A005	SQ12_M10_Kill_Woodes_Roger	False			0x7B83281C2	DominoOutput	entity=SQ12_M10_LocateFailure_Condition
+0x805CDFD71	0x669E0A005	SQ12_M10_Kill_Woodes_Roger	True	459710	kill the diplomat from a haystack	0x80870A4A8;0x80870A4A8	KillTargetMethod;KillTargetMethod	HayStack; entity=SQ12_M10_Domino_Foreigner_S1; HayStack; entity=SQ12_M10_Domino_Foreigner_S3
+0x80870A484	0x669E0A005	SQ12_M10_Kill_Woodes_Roger	True	552732	kill Rogers from a bench	0xB1E776639	KillTargetMethod	Bench; entity=SQ12_M10_AnimatePatol_KillRogers_Woods_Rogers
+0xCBD5D5B87	0x669E0A005	SQ12_M10_Kill_Woodes_Roger	False			0xCD795801C	PlayerNotDetected	
+0xCD43FADF0	0x669E0A005	SQ12_M10_Kill_Woodes_Roger	False			0xCBD5D5B86	PlayerNotInOpenConflict	
+0xDEFA8E91A	0x669E0A005	SQ12_M10_Kill_Woodes_Roger	False	341623	DESYNCHRONIZED: target lost.	0xCBA75871D;0xCBA75871D	Distance;Distance	distance outside 50; entity=SQ12_M10_Domino_SE_SC050_Rogers_reveal; distance outside 50; entity=SQ12_M10_AnimatePatol_KillRogers_Woods_Rogers
+0xA1584D028	0x669E0A085	SQ12M20_Kill_Bartholomew_Roberts	True	459755	use the rope dart to kill Roberts	0xA48CE075F	DominoOutput	entity=SQ12_M20_Health_Constraint_Domino
+0xCAC276CD8	0x669E0A085	SQ12M20_Kill_Bartholomew_Roberts	True	459754	kill guards by destroying powder barrels: %d/%d	0xDBA6FE67D	DisplayedCountSub	count=8
+0x7631F6FB0	0x669E0A00C	SQ12M30_Kill_El_Tiburon	True	459740	use guards as a human shield: %d/%d	0x767286F40	DisplayedCountSub	count=2; entity=SQ12_M30_Corner_Constraint
+0x7631F7053	0x669E0A00C	SQ12M30_Kill_El_Tiburon	True	459739	stay out of combat	0xCAE23B8D4	PlayerStealth	
+0x9328D204D	0x669E0A00C	SQ12M30_Kill_El_Tiburon	False	459737	DESYNCHRONIZED: one of your targets detected you	0x9328D204E	DominoOutput	entity=SQ12_M30_LocateFail_Domino
+0x9328D2050	0x669E0A00C	SQ12M30_Kill_El_Tiburon	False	459738	DESYNCHRONIZED: you killed a target you were meant to locate	0x9328D2051	DominoOutput	entity=SQ12_M30_LocateFail_Domino
+0xDC19B8615	0x669E0A00C	SQ12M30_Kill_El_Tiburon	False			0xDC19B8616	DominoOutput	entity=SQ12_M30_Tail_RopeDart_Failure
+0xCBEED0193	0x669E0A084	SQ12M50_Kill_Torres	True	459723	free the guardian hostages: %d/%d	0xCBEED0196	DisplayedCountSub	count=7; entity=SQ12_M50_Hostage_Constraint
+0xCBEED0194	0x669E0A084	SQ12M50_Kill_Torres	True	459724	use the Observatory's defenses to kill guards: %d/%d	0xCBEED01E4	DisplayedCountSub	count=4; entity=SQ12_M50_DeathWall_Constraint_Domino
